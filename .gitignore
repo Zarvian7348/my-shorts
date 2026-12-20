@@ -1,0 +1,5 @@
+node_modules/
+remotion/out/
+remotion/public/
+shorts/*/out/
+shorts/*/check_*.png

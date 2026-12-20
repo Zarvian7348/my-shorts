@@ -189,7 +189,7 @@ ffmpeg -y -f lavfi -i "aevalsrc='0.9*sin(2*PI*(70-35*t/2.5)*t)*exp(-1.1*t)':s=48
 # Whoosh for cuts (0.35 s of filtered noise)
 ffmpeg -y -f lavfi -i "anoisesrc=d=0.35:c=pink:a=0.6" -af "highpass=f=600,lowpass=f=5000,afade=t=in:d=0.12,afade=t=out:st=0.15:d=0.2" audio/sfx_whoosh.wav
 # Phone buzz for her text (0.5 s)
-ffmpeg -y -f lavfi -i "aevalsrc='0.5*sin(2*PI*180*t)*(sin(2*PI*25*t)>0)':s=48000:d=0.5" audio/sfx_buzz.wav
+ffmpeg -y -f lavfi -i "aevalsrc='0.5*sin(2*PI*180*t)*gt(sin(2*PI*25*t),0)':s=48000:d=0.5" audio/sfx_buzz.wav
 ```
 Optional background bed: a low, tense synth pulse. Use only royalty-free or generated audio. Keep it at −22 dB under the VO and duck it at the freeze.
 

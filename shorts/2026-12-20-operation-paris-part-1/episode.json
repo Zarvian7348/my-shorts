@@ -1,0 +1,1159 @@
+{
+ "slug": "2026-12-20-operation-paris-part-1",
+ "series": "OPERATION PARIS",
+ "part": "PART 1",
+ "nextPart": "PART 2",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1456,
+ "freezeFrame": 1306,
+ "cast": {
+  "mike": {
+   "design": "mike",
+   "track": "track_mike.wav"
+  },
+  "dev": {
+   "design": "dev",
+   "track": "track_dev.wav"
+  },
+  "chloe": {
+   "design": "chloe",
+   "track": "track_chloe.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "room",
+   "from": 0,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 226
+  },
+  {
+   "id": "paris",
+   "from": 226,
+   "background": "cafe",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 560,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "chloe"
+   },
+   "to": 597
+  },
+  {
+   "id": "room2",
+   "from": 597,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 770
+  },
+  {
+   "id": "mirror",
+   "from": 770,
+   "background": "bathroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 360,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 800,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 1456
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "She replied! The Paris model actually replied!",
+   "start": 0.15,
+   "end": 2.784
+  },
+  {
+   "speaker": "dev",
+   "text": "Bro, you sent her a photo of an underwear model.",
+   "start": 3.064,
+   "end": 5.978,
+   "shot": {
+    "type": "medium",
+    "on": "dev"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Slightly edited.",
+   "start": 6.258,
+   "end": 7.326,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "chloe",
+   "text": "Mike! I just booked my flight. I land in thirty days!",
+   "start": 7.876,
+   "end": 12.82
+  },
+  {
+   "speaker": "chloe",
+   "text": "My friends say you look like a Greek god.",
+   "start": 13.1,
+   "end": 16.478
+  },
+  {
+   "speaker": "chloe",
+   "text": "I cannot wait to see those abs in person.",
+   "start": 16.758,
+   "end": 19.707,
+   "shot": {
+    "type": "close",
+    "on": "chloe"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Thirty days?!",
+   "start": 20.257,
+   "end": 20.907,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "dev",
+   "text": "Dude, your abs are a family-size pizza.",
+   "start": 21.187,
+   "end": 23.846,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "I get winded opening the fridge.",
+   "start": 24.126,
+   "end": 25.461
+  },
+  {
+   "speaker": "mike",
+   "text": "Okay. Day one. Look at this.",
+   "start": 26.011,
+   "end": 27.762,
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "My skincare routine is Dorito dust.",
+   "start": 28.042,
+   "end": 30.143
+  },
+  {
+   "speaker": "dev",
+   "text": "Something just crawled out of your hoodie.",
+   "start": 30.423,
+   "end": 32.362,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "I need a miracle, Dev.",
+   "start": 32.642,
+   "end": 33.942
+  },
+  {
+   "speaker": "dev",
+   "text": "Two options. Thirty days of gym and salad...",
+   "start": 34.222,
+   "end": 37.228,
+   "shot": {
+    "type": "medium",
+    "on": "dev"
+   }
+  },
+  {
+   "speaker": "dev",
+   "text": "or my cousin's underground looksmaxxing clinic. Cash only.",
+   "start": 37.508,
+   "end": 41.268
+  },
+  {
+   "speaker": "mike",
+   "text": "Cash only?! That's my rent money!",
+   "start": 41.548,
+   "end": 43.173,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 184,
+    "expr": "smug",
+    "pose": "shrug"
+   },
+   {
+    "f": 228,
+    "pose": "idle"
+   },
+   {
+    "f": 604,
+    "expr": "panicked",
+    "pose": "panicHead",
+    "jump": true
+   },
+   {
+    "f": 635,
+    "pose": "idle"
+   },
+   {
+    "f": 720,
+    "expr": "sad",
+    "pose": "facepalm"
+   },
+   {
+    "f": 772,
+    "pose": "idle"
+   },
+   {
+    "f": 776,
+    "expr": "tired",
+    "pose": "explain"
+   },
+   {
+    "f": 837,
+    "expr": "tired",
+    "pose": "talk"
+   },
+   {
+    "f": 841,
+    "pose": "idle"
+   },
+   {
+    "f": 912,
+    "pose": "idle"
+   },
+   {
+    "f": 937,
+    "expr": "sad"
+   },
+   {
+    "f": 975,
+    "expr": "panicked",
+    "pose": "explain"
+   },
+   {
+    "f": 1026,
+    "pose": "idle"
+   },
+   {
+    "f": 1191,
+    "expr": "shocked"
+   },
+   {
+    "f": 1242,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "jump": true
+   },
+   {
+    "f": 1296,
+    "expr": "shocked",
+    "pose": "armsUp"
+   }
+  ],
+  "dev": [
+   {
+    "f": 0,
+    "expr": "neutral",
+    "pose": "idle"
+   },
+   {
+    "f": 12,
+    "expr": "neutral",
+    "look": [
+     0.5,
+     0
+    ]
+   },
+   {
+    "f": 88,
+    "expr": "angry",
+    "pose": "point"
+   },
+   {
+    "f": 187,
+    "pose": "idle"
+   },
+   {
+    "f": 616,
+    "expr": "smug"
+   },
+   {
+    "f": 632,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 723,
+    "pose": "idle"
+   },
+   {
+    "f": 909,
+    "expr": "shocked",
+    "pose": "clutchChest",
+    "jump": true
+   },
+   {
+    "f": 979,
+    "pose": "idle"
+   },
+   {
+    "f": 1023,
+    "expr": "neutral",
+    "pose": "explain"
+   },
+   {
+    "f": 1121,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 1125,
+    "pose": "idle"
+   },
+   {
+    "f": 1246,
+    "pose": "idle"
+   }
+  ],
+  "chloe": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 232,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 389,
+    "expr": "flirty",
+    "pose": "phone"
+   },
+   {
+    "f": 499,
+    "expr": "flirty",
+    "pose": "thinking"
+   },
+   {
+    "f": 599,
+    "pose": "idle"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "She",
+   "start": 0.15,
+   "end": 0.27,
+   "speaker": "mike"
+  },
+  {
+   "word": "replied!",
+   "start": 0.27,
+   "end": 0.63,
+   "speaker": "mike"
+  },
+  {
+   "word": "The",
+   "start": 0.97,
+   "end": 1.05,
+   "speaker": "mike"
+  },
+  {
+   "word": "Paris",
+   "start": 1.05,
+   "end": 1.27,
+   "speaker": "mike"
+  },
+  {
+   "word": "model",
+   "start": 1.27,
+   "end": 1.67,
+   "speaker": "mike"
+  },
+  {
+   "word": "actually",
+   "start": 1.67,
+   "end": 2.05,
+   "speaker": "mike"
+  },
+  {
+   "word": "replied!",
+   "start": 2.05,
+   "end": 2.39,
+   "speaker": "mike"
+  },
+  {
+   "word": "Bro,",
+   "start": 3.064,
+   "end": 3.404,
+   "speaker": "dev"
+  },
+  {
+   "word": "you",
+   "start": 3.824,
+   "end": 3.964,
+   "speaker": "dev"
+  },
+  {
+   "word": "sent",
+   "start": 3.964,
+   "end": 4.144,
+   "speaker": "dev"
+  },
+  {
+   "word": "her",
+   "start": 4.144,
+   "end": 4.304,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 4.304,
+   "end": 4.384,
+   "speaker": "dev"
+  },
+  {
+   "word": "photo",
+   "start": 4.384,
+   "end": 4.604,
+   "speaker": "dev"
+  },
+  {
+   "word": "of",
+   "start": 4.604,
+   "end": 4.804,
+   "speaker": "dev"
+  },
+  {
+   "word": "an",
+   "start": 4.804,
+   "end": 4.904,
+   "speaker": "dev"
+  },
+  {
+   "word": "underwear",
+   "start": 4.904,
+   "end": 5.184,
+   "speaker": "dev"
+  },
+  {
+   "word": "model.",
+   "start": 5.184,
+   "end": 5.584,
+   "speaker": "dev"
+  },
+  {
+   "word": "Slightly",
+   "start": 6.258,
+   "end": 6.638,
+   "speaker": "mike"
+  },
+  {
+   "word": "edited.",
+   "start": 6.638,
+   "end": 7.018,
+   "speaker": "mike"
+  },
+  {
+   "word": "Mike!",
+   "start": 7.876,
+   "end": 8.276,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 8.896,
+   "end": 9.176,
+   "speaker": "chloe"
+  },
+  {
+   "word": "just",
+   "start": 9.176,
+   "end": 9.436,
+   "speaker": "chloe"
+  },
+  {
+   "word": "booked",
+   "start": 9.436,
+   "end": 9.736,
+   "speaker": "chloe"
+  },
+  {
+   "word": "my",
+   "start": 9.736,
+   "end": 9.956,
+   "speaker": "chloe"
+  },
+  {
+   "word": "flight.",
+   "start": 9.956,
+   "end": 10.216,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 11.096,
+   "end": 11.116,
+   "speaker": "chloe"
+  },
+  {
+   "word": "land",
+   "start": 11.116,
+   "end": 11.356,
+   "speaker": "chloe"
+  },
+  {
+   "word": "in",
+   "start": 11.356,
+   "end": 11.636,
+   "speaker": "chloe"
+  },
+  {
+   "word": "thirty",
+   "start": 11.636,
+   "end": 11.856,
+   "speaker": "chloe"
+  },
+  {
+   "word": "days!",
+   "start": 11.856,
+   "end": 12.236,
+   "speaker": "chloe"
+  },
+  {
+   "word": "My",
+   "start": 13.1,
+   "end": 13.48,
+   "speaker": "chloe"
+  },
+  {
+   "word": "friends",
+   "start": 13.48,
+   "end": 13.88,
+   "speaker": "chloe"
+  },
+  {
+   "word": "say",
+   "start": 13.88,
+   "end": 14.34,
+   "speaker": "chloe"
+  },
+  {
+   "word": "you",
+   "start": 14.34,
+   "end": 14.6,
+   "speaker": "chloe"
+  },
+  {
+   "word": "look",
+   "start": 14.6,
+   "end": 14.82,
+   "speaker": "chloe"
+  },
+  {
+   "word": "like",
+   "start": 14.82,
+   "end": 15.06,
+   "speaker": "chloe"
+  },
+  {
+   "word": "a",
+   "start": 15.06,
+   "end": 15.26,
+   "speaker": "chloe"
+  },
+  {
+   "word": "Greek",
+   "start": 15.26,
+   "end": 15.46,
+   "speaker": "chloe"
+  },
+  {
+   "word": "god.",
+   "start": 15.46,
+   "end": 15.9,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 16.758,
+   "end": 17.038,
+   "speaker": "chloe"
+  },
+  {
+   "word": "cannot",
+   "start": 17.038,
+   "end": 17.238,
+   "speaker": "chloe"
+  },
+  {
+   "word": "wait",
+   "start": 17.238,
+   "end": 17.578,
+   "speaker": "chloe"
+  },
+  {
+   "word": "to",
+   "start": 17.578,
+   "end": 17.898,
+   "speaker": "chloe"
+  },
+  {
+   "word": "see",
+   "start": 17.898,
+   "end": 18.058,
+   "speaker": "chloe"
+  },
+  {
+   "word": "those",
+   "start": 18.058,
+   "end": 18.298,
+   "speaker": "chloe"
+  },
+  {
+   "word": "abs",
+   "start": 18.298,
+   "end": 18.538,
+   "speaker": "chloe"
+  },
+  {
+   "word": "in",
+   "start": 18.538,
+   "end": 18.818,
+   "speaker": "chloe"
+  },
+  {
+   "word": "person.",
+   "start": 18.818,
+   "end": 19.178,
+   "speaker": "chloe"
+  },
+  {
+   "word": "Thirty",
+   "start": 20.257,
+   "end": 20.437,
+   "speaker": "mike"
+  },
+  {
+   "word": "days?!",
+   "start": 20.437,
+   "end": 20.657,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dude,",
+   "start": 21.187,
+   "end": 21.547,
+   "speaker": "dev"
+  },
+  {
+   "word": "your",
+   "start": 21.867,
+   "end": 21.967,
+   "speaker": "dev"
+  },
+  {
+   "word": "abs",
+   "start": 21.967,
+   "end": 22.127,
+   "speaker": "dev"
+  },
+  {
+   "word": "are",
+   "start": 22.127,
+   "end": 22.327,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 22.327,
+   "end": 22.387,
+   "speaker": "dev"
+  },
+  {
+   "word": "family-size",
+   "start": 22.387,
+   "end": 22.947,
+   "speaker": "dev"
+  },
+  {
+   "word": "pizza.",
+   "start": 22.947,
+   "end": 23.327,
+   "speaker": "dev"
+  },
+  {
+   "word": "I",
+   "start": 24.126,
+   "end": 24.186,
+   "speaker": "mike"
+  },
+  {
+   "word": "get",
+   "start": 24.186,
+   "end": 24.306,
+   "speaker": "mike"
+  },
+  {
+   "word": "winded",
+   "start": 24.306,
+   "end": 24.566,
+   "speaker": "mike"
+  },
+  {
+   "word": "opening",
+   "start": 24.566,
+   "end": 24.806,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 24.806,
+   "end": 24.986,
+   "speaker": "mike"
+  },
+  {
+   "word": "fridge.",
+   "start": 24.986,
+   "end": 25.166,
+   "speaker": "mike"
+  },
+  {
+   "word": "Okay.",
+   "start": 26.011,
+   "end": 26.231,
+   "speaker": "mike"
+  },
+  {
+   "word": "Day",
+   "start": 26.431,
+   "end": 26.531,
+   "speaker": "mike"
+  },
+  {
+   "word": "one.",
+   "start": 26.531,
+   "end": 26.791,
+   "speaker": "mike"
+  },
+  {
+   "word": "Look",
+   "start": 26.971,
+   "end": 27.091,
+   "speaker": "mike"
+  },
+  {
+   "word": "at",
+   "start": 27.091,
+   "end": 27.271,
+   "speaker": "mike"
+  },
+  {
+   "word": "this.",
+   "start": 27.271,
+   "end": 27.511,
+   "speaker": "mike"
+  },
+  {
+   "word": "My",
+   "start": 28.042,
+   "end": 28.142,
+   "speaker": "mike"
+  },
+  {
+   "word": "skincare",
+   "start": 28.142,
+   "end": 28.582,
+   "speaker": "mike"
+  },
+  {
+   "word": "routine",
+   "start": 28.582,
+   "end": 28.902,
+   "speaker": "mike"
+  },
+  {
+   "word": "is",
+   "start": 28.902,
+   "end": 29.282,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dorito",
+   "start": 29.282,
+   "end": 29.662,
+   "speaker": "mike"
+  },
+  {
+   "word": "dust.",
+   "start": 29.662,
+   "end": 29.922,
+   "speaker": "mike"
+  },
+  {
+   "word": "Something",
+   "start": 30.423,
+   "end": 30.883,
+   "speaker": "dev"
+  },
+  {
+   "word": "just",
+   "start": 30.883,
+   "end": 31.063,
+   "speaker": "dev"
+  },
+  {
+   "word": "crawled",
+   "start": 31.063,
+   "end": 31.283,
+   "speaker": "dev"
+  },
+  {
+   "word": "out",
+   "start": 31.283,
+   "end": 31.523,
+   "speaker": "dev"
+  },
+  {
+   "word": "of",
+   "start": 31.523,
+   "end": 31.683,
+   "speaker": "dev"
+  },
+  {
+   "word": "your",
+   "start": 31.683,
+   "end": 31.763,
+   "speaker": "dev"
+  },
+  {
+   "word": "hoodie.",
+   "start": 31.763,
+   "end": 32.083,
+   "speaker": "dev"
+  },
+  {
+   "word": "I",
+   "start": 32.642,
+   "end": 32.722,
+   "speaker": "mike"
+  },
+  {
+   "word": "need",
+   "start": 32.722,
+   "end": 32.822,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 32.822,
+   "end": 32.942,
+   "speaker": "mike"
+  },
+  {
+   "word": "miracle,",
+   "start": 32.942,
+   "end": 33.262,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dev.",
+   "start": 33.262,
+   "end": 33.942,
+   "speaker": "mike"
+  },
+  {
+   "word": "Two",
+   "start": 34.222,
+   "end": 34.502,
+   "speaker": "dev"
+  },
+  {
+   "word": "options.",
+   "start": 34.502,
+   "end": 34.762,
+   "speaker": "dev"
+  },
+  {
+   "word": "Thirty",
+   "start": 34.762,
+   "end": 35.662,
+   "speaker": "dev"
+  },
+  {
+   "word": "days",
+   "start": 35.662,
+   "end": 35.942,
+   "speaker": "dev"
+  },
+  {
+   "word": "of",
+   "start": 35.942,
+   "end": 36.162,
+   "speaker": "dev"
+  },
+  {
+   "word": "gym",
+   "start": 36.162,
+   "end": 36.302,
+   "speaker": "dev"
+  },
+  {
+   "word": "and",
+   "start": 36.302,
+   "end": 36.502,
+   "speaker": "dev"
+  },
+  {
+   "word": "salad...",
+   "start": 36.502,
+   "end": 36.762,
+   "speaker": "dev"
+  },
+  {
+   "word": "or",
+   "start": 37.508,
+   "end": 37.788,
+   "speaker": "dev"
+  },
+  {
+   "word": "my",
+   "start": 37.788,
+   "end": 37.908,
+   "speaker": "dev"
+  },
+  {
+   "word": "cousin's",
+   "start": 37.908,
+   "end": 38.348,
+   "speaker": "dev"
+  },
+  {
+   "word": "underground",
+   "start": 38.348,
+   "end": 38.588,
+   "speaker": "dev"
+  },
+  {
+   "word": "looksmaxxing",
+   "start": 38.588,
+   "end": 39.488,
+   "speaker": "dev"
+  },
+  {
+   "word": "clinic.",
+   "start": 39.488,
+   "end": 39.748,
+   "speaker": "dev"
+  },
+  {
+   "word": "Cash",
+   "start": 39.748,
+   "end": 40.588,
+   "speaker": "dev"
+  },
+  {
+   "word": "only.",
+   "start": 40.588,
+   "end": 40.828,
+   "speaker": "dev"
+  },
+  {
+   "word": "Cash",
+   "start": 41.548,
+   "end": 41.728,
+   "speaker": "mike"
+  },
+  {
+   "word": "only?!",
+   "start": 41.728,
+   "end": 41.968,
+   "speaker": "mike"
+  },
+  {
+   "word": "That's",
+   "start": 42.308,
+   "end": 42.488,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 42.488,
+   "end": 42.588,
+   "speaker": "mike"
+  },
+  {
+   "word": "rent",
+   "start": 42.588,
+   "end": 42.788,
+   "speaker": "mike"
+  },
+  {
+   "word": "money!",
+   "start": 42.788,
+   "end": 42.988,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "buzz",
+   "vol": 0.5
+  },
+  {
+   "f": 220,
+   "name": "boing",
+   "vol": 0.5
+  },
+  {
+   "f": 222,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 236,
+   "name": "sparkle",
+   "vol": 0.4
+  },
+  {
+   "f": 593,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 608,
+   "name": "scratch",
+   "vol": 0.6
+  },
+  {
+   "f": 764,
+   "name": "slide_down",
+   "vol": 0.4
+  },
+  {
+   "f": 766,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 971,
+   "name": "sting",
+   "vol": 0.5
+  },
+  {
+   "f": 1306,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1314,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1322,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1330,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  199,
+  613,
+  688,
+  953,
+  1284
+ ],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "30 DAYS OF GYM + SALAD 🥗",
+ "optionB": "BLOW THE RENT AT THE SHADY CLINIC 💉",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 2"
+}

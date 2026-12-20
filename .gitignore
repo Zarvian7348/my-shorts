@@ -4,3 +4,8 @@ remotion/public/*/
 !remotion/public/fonts/
 shorts/*/out/
 shorts/*/check_*.png
+# regenerable episode audio (build_episode.py recreates these from audio/lines + draft.json)
+shorts/*/audio/track_*.wav
+shorts/*/audio/music.wav
+shorts/*/audio/sfx/
+shorts/*-part-*/audio/vo.wav

@@ -1,0 +1,170 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {loadFont} from '@remotion/fonts';
+import {Actor, ActorKey} from './rig/Actor';
+import {CharacterDesign, DESIGNS} from './rig/designs';
+import {clamp01, easeInOut} from './rig/library';
+import {Background, BackgroundName, SceneShade} from './scenes/Backgrounds';
+import {ChoiceEndCard, SeriesBadge, Subtitles, TimedWord} from './ui/Overlays';
+
+loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
+loadFont({family: 'Anton', url: staticFile('fonts/Anton.woff2'), weight: '400'});
+
+// ---------- episode schema (episode.json) ----------
+export type Shot =
+  | {type: 'wide'}
+  | {type: 'two'}
+  | {type: 'medium'; on: string}
+  | {type: 'close'; on: string};
+
+export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1};
+export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; actors: Placement[]; shot?: Shot};
+export type EpisodeLine = {speaker: string; text: string; start: number; end: number; shot?: Shot; cut?: boolean};
+export type Episode = {
+  slug: string;
+  series: string;
+  part: string;
+  nextPart: string;
+  hero: string;
+  fps: number;
+  durationInFrames: number;
+  freezeFrame: number;
+  cast: Record<string, {design: string | CharacterDesign; track?: string}>;
+  scenes: EpisodeScene[];
+  lines: EpisodeLine[];
+  keys: Record<string, ActorKey[]>;
+  words: TimedWord[];
+  sfx: {f: number; name: string; vol?: number}[];
+  punches?: number[];
+  music?: string;
+  musicVolume?: number;
+  vo: string;
+  optionA: string;
+  optionB: string;
+  cta: string;
+};
+
+const FEET_Y = 1730;
+const SHOT_BLEND = 14;
+
+type Cam = {cx: number; cy: number; zoom: number};
+
+const camFor = (shot: Shot, scene: EpisodeScene): Cam => {
+  const find = (id: string) => scene.actors.find((a) => a.id === id) ?? scene.actors[0];
+  const head = (a: Placement, k: number) => (a.y ?? FEET_Y) - k * (a.scale ?? 1);
+  if (shot.type === 'medium') {
+    const a = find(shot.on);
+    return {cx: a.x, cy: head(a, 560), zoom: 1.5};
+  }
+  if (shot.type === 'close') {
+    const a = find(shot.on);
+    return {cx: a.x, cy: head(a, 730), zoom: 2.2};
+  }
+  if (shot.type === 'two') {
+    const xs = scene.actors.map((a) => a.x);
+    const a0 = scene.actors[0];
+    return {cx: (Math.min(...xs) + Math.max(...xs)) / 2, cy: head(a0, 520), zoom: 1.22};
+  }
+  return {cx: 540, cy: 960, zoom: 1};
+};
+
+const clampCam = (c: Cam): Cam => {
+  const hw = 540 / c.zoom;
+  const hh = 960 / c.zoom;
+  return {zoom: c.zoom, cx: Math.min(1080 - hw, Math.max(hw, c.cx)), cy: Math.min(1920 - hh, Math.max(hh, c.cy))};
+};
+
+/** Camera at frame f: the active line's shot (or the scene's), eased from the previous shot unless it's a cut. */
+const cameraAt = (ep: Episode, scene: EpisodeScene, f: number, fps: number): Cam => {
+  const t = f / fps;
+  const inScene = ep.lines.filter((l) => l.start * fps >= scene.from - 2 && l.start * fps < scene.to);
+  let cur: Shot = scene.shot ?? {type: 'wide'};
+  let prev: Shot = cur;
+  let at = scene.from;
+  let cut = true;
+  for (const l of inScene) {
+    if (l.start > t + 0.08) break;
+    if (l.shot) {
+      prev = cur;
+      cur = l.shot;
+      at = Math.round(l.start * fps) - 3;
+      cut = !!l.cut;
+    }
+  }
+  const a = clampCam(camFor(prev, scene));
+  const b = clampCam(camFor(cur, scene));
+  const k = cut ? 1 : easeInOut(clamp01((f - at) / SHOT_BLEND));
+  return {cx: a.cx + (b.cx - a.cx) * k, cy: a.cy + (b.cy - a.cy) * k, zoom: a.zoom + (b.zoom - a.zoom) * k};
+};
+
+const design = (d: string | CharacterDesign) => (typeof d === 'string' ? DESIGNS[d] : d);
+
+export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const frozen = frame >= ep.freezeFrame;
+  const f = Math.min(frame, ep.freezeFrame - 1); // world clock stops at the freeze
+  const scene = ep.scenes.find((s) => f >= s.from && f < s.to) ?? ep.scenes[ep.scenes.length - 1];
+  const cam = cameraAt(ep, scene, f, fps);
+
+  // zoom punch on comedic beats
+  let punch = 1;
+  for (const p of ep.punches ?? []) {
+    const d = f - p;
+    if (d >= 0 && d < 12) punch = Math.max(punch, 1 + 0.05 * Math.sin((Math.PI * d) / 12));
+  }
+  const drift = {x: Math.sin(f / 70) * 5, y: Math.cos(f / 90) * 4};
+  const z = cam.zoom * punch;
+  const worldTransform = `translate(540 960) scale(${z}) translate(${-cam.cx + drift.x / z} ${-cam.cy + drift.y / z})`;
+  const a = (n: string) => staticFile(`${ep.slug}/${n}`);
+
+  return (
+    <AbsoluteFill style={{backgroundColor: '#111'}}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        <g transform={worldTransform}>
+          <Background name={scene.background} t={f / fps} />
+          {scene.actors.map((p, i) => {
+            const c = ep.cast[p.id];
+            const spk = ep.words.filter((w) => w.speaker === p.id);
+            const lines = ep.lines.filter((l) => l.speaker === p.id);
+            return (
+              <g key={p.id} transform={`translate(${p.x} ${p.y ?? FEET_Y}) scale(${(p.facing ?? 1) * (p.scale ?? 1)} ${p.scale ?? 1})`}>
+                <Actor
+                  design={design(c.design)}
+                  keys={ep.keys[p.id] ?? []}
+                  frame={f}
+                  speech={spk.map((w) => ({start: w.start, end: w.end, text: w.word}))}
+                  lines={lines}
+                  audioSrc={c.track ? a(c.track) : undefined}
+                  seed={i * 3.7 + 1}
+                  uid={`${scene.id}-${p.id}`}
+                />
+              </g>
+            );
+          })}
+        </g>
+        <SceneShade />
+      </svg>
+      {/* scene-cut flash */}
+      {f - scene.from < 2 && scene.from > 0 && !frozen ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
+      <AbsoluteFill style={{filter: frozen ? 'none' : undefined}} />
+      <Subtitles words={ep.words} hideFrom={ep.freezeFrame} />
+      <ChoiceEndCard freezeFrame={ep.freezeFrame} hero={ep.hero} optionA={ep.optionA} optionB={ep.optionB} cta={ep.cta} nextPart={ep.nextPart} />
+      <SeriesBadge series={ep.series} part={ep.part} />
+
+      {/* audio */}
+      <Audio src={a(ep.vo)} />
+      {ep.music && (
+        <Audio
+          src={a(ep.music)}
+          volume={(fr) => (fr < ep.freezeFrame - 4 ? ep.musicVolume ?? 0.12 : Math.max(0, (ep.musicVolume ?? 0.12) * (1 - (fr - ep.freezeFrame + 4) / 4)))}
+        />
+      )}
+      {ep.sfx.map((s, i) => (
+        <Sequence key={i} from={s.f} durationInFrames={Math.round(fps * 3)}>
+          <Audio src={a(`sfx/${s.name}.wav`)} volume={s.vol ?? 0.7} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

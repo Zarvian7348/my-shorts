@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-20-operation-paris-part-1",
+  "series": "OPERATION PARIS",
+  "part": "PART 1",
+  "nextPart": "PART 2",
+  "hero": "mike",
+  "heroName": "Mike",
+  "cast": {
+    "mike":  {"design": "mike",  "name": "Mike",  "voice": "en_US-ryan-high",  "lengthScale": 0.86, "expr": "happy", "pose": "phone"},
+    "dev":   {"design": "dev",   "name": "Dev",   "voice": "en_US-joe-medium", "lengthScale": 0.86, "expr": "neutral"},
+    "chloe": {"design": "chloe", "name": "Chloé", "voice": "en_US-amy-medium", "lengthScale": 0.88, "expr": "happy", "pose": "phone"}
+  },
+  "scenes": [
+    {"id": "room",  "background": "bedroom",  "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "dev", "x": 790, "facing": -1, "scale": 0.97}], "shot": {"type": "two"}},
+    {"id": "paris", "background": "cafe",     "actors": [{"id": "chloe", "x": 560, "facing": 1}], "shot": {"type": "medium", "on": "chloe"}},
+    {"id": "room2", "background": "bedroom",  "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "dev", "x": 790, "facing": -1, "scale": 0.97}], "shot": {"type": "two"}},
+    {"id": "mirror","background": "bathroom", "actors": [{"id": "mike", "x": 360, "facing": 1}, {"id": "dev", "x": 800, "facing": -1, "scale": 0.97}], "shot": {"type": "two"}}
+  ],
+  "lines": [
+    {"scene": "room",  "speaker": "mike",  "text": "She replied! The Paris model actually replied!", "expr": "happy", "pose": "phone", "hold": true, "sfx": [{"name": "buzz", "at": "start", "vol": 0.5}], "react": {"dev": {"expr": "neutral", "look": [0.5, 0]}}},
+    {"scene": "room",  "speaker": "dev",   "text": "Bro, you sent her a photo of an underwear model.", "expr": "angry", "pose": "point", "shot": {"type": "medium", "on": "dev"}},
+    {"scene": "room",  "speaker": "mike",  "text": "Slightly edited.", "expr": "smug", "pose": "shrug", "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true, "sfx": [{"name": "boing", "at": "end", "vol": 0.5}]},
+    {"scene": "paris", "speaker": "chloe", "text": "Mike! I just booked my flight. I land in thirty days!", "expr": "happy", "pose": "phone", "hold": true, "sfx": [{"name": "sparkle", "at": "start", "vol": 0.4}]},
+    {"scene": "paris", "speaker": "chloe", "text": "My friends say you look like a Greek god.", "expr": "flirty", "pose": "phone", "hold": true},
+    {"scene": "paris", "speaker": "chloe", "text": "I cannot wait to see those abs in person.", "expr": "flirty", "pose": "thinking", "shot": {"type": "close", "on": "chloe"}},
+    {"scene": "room2", "speaker": "mike",  "text": "Thirty days?!", "expr": "panicked", "pose": "panicHead", "jump": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true, "sfx": [{"name": "scratch", "at": "start", "vol": 0.6}], "react": {"dev": {"expr": "smug"}}},
+    {"scene": "room2", "speaker": "dev",   "text": "Dude, your abs are a family-size pizza.", "expr": "smug", "pose": "point", "shot": {"type": "two"}, "punch": true},
+    {"scene": "room2", "speaker": "mike",  "text": "I get winded opening the fridge.", "expr": "sad", "pose": "facepalm", "sfx": [{"name": "slide_down", "at": "end", "vol": 0.4}]},
+    {"scene": "mirror","speaker": "mike",  "text": "Okay. Day one. Look at this.", "expr": "tired", "pose": "explain", "shot": {"type": "medium", "on": "mike"}},
+    {"scene": "mirror","speaker": "mike",  "text": "My skincare routine is Dorito dust.", "expr": "tired", "pose": "talk"},
+    {"scene": "mirror","speaker": "dev",   "text": "Something just crawled out of your hoodie.", "expr": "shocked", "pose": "clutchChest", "jump": true, "shot": {"type": "two"}, "punch": true, "sfx": [{"name": "sting", "at": "end", "vol": 0.5}], "react": {"mike": {"expr": "sad", "delay": 0.8}}},
+    {"scene": "mirror","speaker": "mike",  "text": "I need a miracle, Dev.", "expr": "panicked", "pose": "explain"},
+    {"scene": "mirror","speaker": "dev",   "text": "Two options. Thirty days of gym and salad...", "expr": "neutral", "pose": "explain", "shot": {"type": "medium", "on": "dev"}},
+    {"scene": "mirror","speaker": "dev",   "text": "or my cousin's underground looksmaxxing clinic. Cash only.", "expr": "smug", "pose": "point", "react": {"mike": {"expr": "shocked", "delay": 2.2}}},
+    {"scene": "mirror","speaker": "mike",  "text": "Cash only?! That's my rent money!", "expr": "shocked", "pose": "armsUp", "jump": true, "hold": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true}
+  ],
+  "freeze": {"mike": {"expr": "shocked", "pose": "armsUp"}},
+  "optionA": "30 DAYS OF GYM + SALAD 🥗",
+  "optionB": "BLOW THE RENT AT THE SHADY CLINIC 💉",
+  "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 2",
+  "musicVolume": 0.1
+}

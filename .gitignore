@@ -1,5 +1,6 @@
 node_modules/
 remotion/out/
-remotion/public/
+remotion/public/*/
+!remotion/public/fonts/
 shorts/*/out/
 shorts/*/check_*.png

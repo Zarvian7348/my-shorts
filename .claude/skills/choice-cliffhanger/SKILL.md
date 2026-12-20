@@ -62,6 +62,9 @@ https://image.pollinations.ai/prompt/{URL_ENCODED_PROMPT}?width=1080&height=1920
 
 - Use one fixed `SEED` for every "chud" shot, so the guy looks consistent from shot to shot. Use different seeds for the glow-up and luxury shots.
 - Download with retries: `curl -fL --retry 4 --retry-delay 3 --max-time 120 -o images/NN_name.jpg "$URL"`. Check that each file is a real image larger than 20 KB (`file` / `ffprobe`). If it isn't, retry with `seed+1`.
+- **Free tier limits:** without a key, Pollinations allows **1 image every 45 s per network**. Parallel requests get HTTP 402 `FREE_LIMIT`. So generate **one at a time, with a 50 s sleep between requests**, in a background job, and write the Remotion code meanwhile. Free images come back at 576x1024 with a small "pollinations.ai" mark in the corner. The camera's cover crop and push-in scale them up fine.
+- **With a paid key:** if the user has one, ask for it with the secure credential form (never in chat), for host `image.pollinations.ai`. Then `nologo=true` and the full 1080x1920 size apply, and there's no wait between requests.
+- **Look at every image** (make a contact sheet with `ffmpeg … hstack`) before you render. If a "chud" shot comes out as the wrong body type or age, regenerate it with a more specific prompt (for example "heavyset 30-year-old man, double chin, stained tank top").
 - If Pollinations can't be reached after the retries (for example, the network policy blocks it), **don't stop**. Make a moody gradient placeholder with FFmpeg, finish the render, and tell the user which shots are placeholders.
 - Keep the comedy self-deprecating and aimed at the narrator himself. Never base the character on a real person, a celebrity or a recognisable creator.
 
@@ -176,10 +179,12 @@ A guy is on a **hard deadline** to look presentable, because of a lie he told. T
          json.dump(words, open("audio/words.json", "w"), indent=1)
      asyncio.run(main(open("vo.txt").read()))
      ```
-   - If edge-tts fails (no network), fall back to `espeak-ng -s 190` and spread the words evenly over the audio length. Tell the user.
-3. **Fit it to the time:** the VO must end by **39.0 s**, and the "two options" line should start close to 35.0 s.
+   - edge-tts streams over a **WebSocket**. Behind HTTPS proxies that don't allow WebSocket upgrades, it fails with a certificate or connection error. Then use **Piper** (free, local, neural): `pip install piper-tts`, download `en_US-ryan-high.onnx` and its `.onnx.json` from `huggingface.co/rhasspy/piper-voices` (`en/en_US/ryan/high/`), and run `python3 -m piper -m en_US-ryan-high.onnx --length-scale 0.95 -f line.wav`. Piper gives no word timings, so get them with faster-whisper (step 4). If ElevenLabs is connected and the user wants it, it's the most expressive option, but it uses their credits.
+   - Only if neither works, fall back to `espeak-ng -s 190`, and tell the user.
+   - **Render one line per sentence beat**, then place each line at a start time with `adelay` + `amix` into a 40 s `vo.wav`. That way the pauses land on the visual beats (cuts, the phone buzz, the plane rumble), not wherever the TTS happened to stop.
+3. **Fit it to the time:** the VO must end by **39.0 s**. The story should end with "I have two options." at about 33–34 s. The freeze VO starts at about 35.25 s, just after the bass drop. It must be a **short form of the options (about 15 words, ≤ 4 s)**, for example "A: gym and diet. B: rent money, shady clinic. Comment your choice for Day 2." The buttons carry the full labels.
    Measure with `ffprobe`. If it runs too long, speed it up with `atempo` (at most 1.15×) or tighten the script. If it runs short, add silence before the option lines, so the freeze lands at the right moment.
-4. **Word timestamps for `my_voice.mp3`:** use `faster-whisper` (`pip install faster-whisper`, model `base.en`, `word_timestamps=True`) to write `audio/words.json`. If that isn't available, spread the script words across the audio, weighting each by its character length.
+4. **Word timestamps for `my_voice.mp3` (and for Piper):** use `faster-whisper` (`pip install faster-whisper`, model `base.en`, `word_timestamps=True`) to write `audio/words.json`. Decode the audio yourself with `ffmpeg -f s16le -ac 1 -ar 16000 -` into a float32 numpy array, because some PyAV versions break faster-whisper's own decoder. Align the whisper words to the script tokens with `difflib.SequenceMatcher`, so captions keep the script's spelling (for example "Chloé"). If whisper isn't available, spread the script words across the audio, weighting each by its character length.
 
 ### SFX (generate with FFmpeg, no downloads needed)
 ```bash
@@ -195,8 +200,9 @@ Optional background bed: a low, tense synth pulse. Use only royalty-free or gene
 
 ### Captions (Remotion, word by word)
 - **One word at a time** (two only if a word is 3 letters or shorter), driven by `words.json`.
-- Centred horizontally, at about **y = 1150** (lower-middle, clear of the UI safe zones: top 220 px, bottom 380 px, right 140 px).
-- Font: **Anton** or **Montserrat Black** (`@remotion/google-fonts`), 110–130 px, uppercase, white.
+- Centred horizontally, at about **y = 1150** (lower-middle, clear of the UI safe zones: top 220 px, bottom 380 px, right 140 px). In PHONE scenes, put the chat bubbles at the top of the screen and move the captions down to about **y = 1400**, so they never cover the messages.
+- Font: **Anton** (captions) and **Inter** (phone UI), 110–130 px for captions, uppercase, white. **Bundle the fonts locally:** download the `.woff2` files with curl into `remotion/public/fonts/`, then load them with `@remotion/fonts` `loadFont({family, url: staticFile(...)})`. Headless Chrome may not trust the network proxy's certificate, and then `@remotion/google-fonts` fails during rendering.
+- Don't join two words into one caption across a sentence break ("GUT. PULLED").
 - **Thick black outline:** `WebkitTextStroke: '16px black'` with `paintOrder: 'stroke fill'`, plus a drop shadow of `0 8px 0 rgba(0,0,0,0.6)`.
 - **Pop-up animation:** each word springs from scale 0.55 → 1.12 → 1.0 over about 6 frames (`spring({damping: 12, stiffness: 220})`), with a slight upward translate.
 - Show punch and keyword words (numbers, "catfished", "France", the deadline, "Option A/B") in **yellow `#ffe600`**, with a matching zoom punch on the camera.
@@ -204,8 +210,8 @@ Optional background bed: a low, tense synth pulse. Use only royalty-free or gene
 
 ### Remotion project setup (first run only)
 ```bash
-npx create-video@latest remotion --template blank --no-git   # or reuse an existing remotion/ dir
-cd remotion && npm i @remotion/noise @remotion/google-fonts @remotion/media-utils
+# reuse remotion/ if it exists (src/ChoiceCliffhanger.tsx is the reusable composition: it's driven entirely by script.json)
+cd remotion && npm i   # remotion, @remotion/cli, @remotion/noise, @remotion/fonts, react 18
 ```
 Composition: `id="ChoiceCliffhanger"`, `width=1080`, `height=1920`, `fps=30`, `durationInFrames=1200`. It takes its props from `script.json`.
 Copy `images/`, `audio/vo.mp3`, `audio/words.json` and the SFX into `remotion/public/<slug>/`, and load them with `staticFile()`.

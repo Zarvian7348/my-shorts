@@ -167,6 +167,45 @@ const ChoiceCard: React.FC<{tag: string; text: string; color: string; top: numbe
   );
 };
 
+/** Big rubber-stamp callout ("YOU PICKED A ✅", "BANNED 🚫") that slams in, holds, then fades. */
+export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string; dur?: number; y?: number}[]; hideFrom: number}> = ({stamps, hideFrom}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (frame >= hideFrom) return null;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {stamps.map((st, i) => {
+        const d = frame - st.f;
+        const dur = Math.round((st.dur ?? 1.8) * fps);
+        if (d < 0 || d > dur) return null;
+        const s = spring({frame: d, fps, config: {damping: 13, stiffness: 320}});
+        const out = interpolate(d, [dur - 6, dur], [1, 0], clamp);
+        const color = st.color ?? '#ff3b4e';
+        return (
+          <div key={i} style={{position: 'absolute', top: st.y ?? 330, width: '100%', display: 'flex', justifyContent: 'center', opacity: out}}>
+            <div
+              style={{
+                fontFamily: CONDENSED,
+                fontSize: 120,
+                letterSpacing: 4,
+                color,
+                border: `14px solid ${color}`,
+                borderRadius: 26,
+                padding: '6px 40px 0',
+                background: 'rgba(255,255,255,0.92)',
+                transform: `rotate(${i % 2 ? 6 : -7}deg) scale(${Math.max(0.88, 2.6 - 1.6 * s)})`,
+                boxShadow: '0 12px 0 rgba(0,0,0,0.45)',
+              }}
+            >
+              {st.text}
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 /** The frozen final 5 seconds: flash, title, two choice cards, comment CTA. */
 export const ChoiceEndCard: React.FC<{freezeFrame: number; hero: string; optionA: string; optionB: string; cta: string; nextPart: string}> = ({
   freezeFrame,

@@ -18,11 +18,11 @@ If the user gives a premise, characters, names or options, use them. Otherwise c
 ```
 remotion/src/cartoon/
   rig/library.ts       expressions, poses, blending math, 2-bone IK, deterministic blinks
-  rig/designs.ts       character designs (data): mike, mikeGlowUp, chloe, dev, and body types
+  rig/designs.ts       character designs (data): mike, mikeJaw, mikeGlowUp, chloe, dev, doc, and body types
   rig/Character.tsx    the layered SVG rig: body, IK arms, hands, head, eyes/lids, brows, mouth, hair, props
   rig/Actor.tsx        timeline keys → per-frame rig state; lip sync from the character's own audio track
-  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport (soft-shaded, lightly animated)
-  ui/Overlays.tsx      SeriesBadge, Subtitles, ChoiceEndCard
+  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport | clinic (+ variant "trashed")
+  ui/Overlays.tsx      SeriesBadge, Subtitles, Stamps, ChoiceEndCard
   CartoonCliffhanger.tsx   the episode composition, driven entirely by episode.json
   RigPreview.tsx       turntable of every expression and pose (for checking rig changes)
 remotion/public/fonts/   Fredoka (rounded subtitles), Anton (badge and card tags): bundled locally
@@ -56,7 +56,7 @@ A full 48 s episode renders in about 1 minute on 4 cores. TTS plus alignment tak
 ### One-time setup (skip what's already there)
 - `cd remotion && npm i`
 - `pip install piper-tts faster-whisper numpy`
-- Piper voices in `~/.cache/piper-voices/`: download `<voice>.onnx` and `<voice>.onnx.json` from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/<name>/<quality>/`. Use **ryan/high** for Mike, **joe/medium** for Dev, **amy/medium** for Chloé. Use other `en_US`/`en_GB` voices for new characters, so each character sounds distinct.
+- Piper voices in `~/.cache/piper-voices/`: download `<voice>.onnx` and `<voice>.onnx.json` from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/<en_US|en_GB>/<name>/<quality>/`. Use **ryan/high** for Mike, **joe/medium** for Dev, **amy/medium** for Chloé, **en_GB alan/medium** for Dr. Max. Use other `en_US`/`en_GB` voices for new characters, so each character sounds distinct.
 - edge-tts uses WebSockets and fails behind proxies that block them. Don't depend on it.
 
 ---
@@ -76,13 +76,15 @@ long hair (back) → legs and shoes → torso (gradient shading, outfit details)
 - **Blinking:** automatic, deterministic per character, every 2–4.5 s, sometimes a double blink. Never keyed by hand.
 - **Mouth flap and lip sync:** `Actor` reads the character's own track (`track_<id>.wav`) with `useAudioData`. Low-band energy opens the jaw, and the high/low ratio chooses a wide "E" or round "O" shape. The audio is gated to that character's word timings. Without a track, it falls back to syllable-timed flapping from `words`.
 - **Arms:** a 2-bone IK chain (shoulder → elbow → hand), so a pose is just two hand targets. Pose changes interpolate the targets along a lifted arc over 9 frames, which reads as a real gesture instead of a slide. Hands: open, fist, point, phone, thumbsUp.
-- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
+- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips, tantrum (flailing fists), touchJaw. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
 - **Idle life (always on):** breathing, slow sway, a talk bob and nod, glance-aways, and hair follow-through. `jump` adds anticipation, stretch and a squash on landing.
+- **Look changes mid-episode:** a scene's actor can override the cast design (`{"id": "mike", "design": "mikeJaw"}`), so a transformation lands on a scene cut. Design fields for glow-up steps: `jaw` (round / chiseled), `teeth` (colour), and extras such as `bandage`, `sparkleJaw`, `mustache`, `headMirror`, `chain`.
+- **Fourth wall:** set `"turn": 0, "look": [0, 0]` on a line, and the character talks straight to camera (use this for the "You guys picked A!" opener).
 - **Facing:** `facing: -1` mirrors a character. Two characters in a scene face each other: the left one `1`, the right one `-1`. `turn` (default 0.35) slides the face toward the facing side for a 3/4 look.
 
 ### Backgrounds (`Backgrounds.tsx`)
 These are clean, soft-shaded vector sets in a 1080x1920 world. The floor line is at y ≈ 1330 and feet at y ≈ 1730. Each set has light ambient animation (monitor flicker, steam, clouds, a passing plane):
-`bedroom` (messy bedroom, night city window, monitor glow, energy drinks, pizza box), `bathroom` (tiles, mirror, sink, flickering fluorescent light), `cafe` (Paris café, Eiffel Tower in the window, striped awning, checker floor), `street` (Haussmann buildings, Eiffel Tower, sunset), `airport` (arrivals board, plane outside).
+`clinic` ("Looksmaxx Underground": flickering neon, JAWLINES ONLY sign, CASH ONLY, jaw poster, operating chair; `"variant": "trashed"` tips the chair, tears the poster, half-kills the neon and scatters tools, cash and glass), `bedroom` (messy bedroom, night city window, monitor glow, energy drinks, pizza box), `bathroom` (tiles, mirror, sink, flickering fluorescent light), `cafe` (Paris café, Eiffel Tower in the window, striped awning, checker floor), `street` (Haussmann buildings, Eiffel Tower, sunset), `airport` (arrivals board, plane outside).
 If an episode needs a new location, add a component with the same conventions, then add it to `BackgroundName`.
 
 ### Camera
@@ -121,6 +123,9 @@ Write short, punchy, speakable lines (most under 10 words). Give every line an `
 
 Option A is the safe or grind choice. Option B is the risky or cursed shortcut. Keep both card texts to 8 words or fewer. Emojis are fine.
 
+### Opening a new part
+Part N+1's first line names the viewers' pick, straight to camera, with a stamp: `"stamp": {"text": "YOU PICKED A ✅", "color": "#2f7cf6", "sfx": "ding"}`. Stamps (`text`, `color`, `at`, `dur`, `sfx`) also work for time jumps ("2 HOURS LATER") and punchlines ("BANNED 🚫").
+
 ### Freeze-frame ending (the final 5 s, automatic)
 `build_episode.py` puts the freeze exactly 5 s before the end. `CartoonCliffhanger` then:
 - stops the world clock (characters, camera and background hold on the last frame);
@@ -141,7 +146,7 @@ The badge stays visible throughout.
 - **`my_voice.mp3` override:** if `shorts/<slug>/my_voice.mp3` or `<repo>/my_voice.mp3` exists, or `--voice` is passed, it's used as the whole dialogue track. It's transcribed, aligned to the script lines, and gated into per-character tracks for lip sync. The user should read the lines in script order.
 - **Premade lines** (for example ElevenLabs, if the user wants it and accepts that it uses their credits): save them as `audio/lines/NN.wav`, then run with `--skip-tts`.
 - **Music:** `make_audio_assets.py` synthesises a light, bouncy plucked-string loop (C–G–Am–F, 108 BPM) with soft bass, a shaker and a glockenspiel. It plays at `musicVolume` (default 0.1) under the dialogue.
-- **Cartoon SFX** (synthesised): boing, pop, whoosh, slide_up, slide_down, scratch, ding, sparkle, thud, buzz, sting, bassdrop. Cue them per line with `"sfx": [{"name": "boing", "at": "start" | "end" | <seconds>, "vol": 0.5}]`. Scene-change whooshes, the freeze bass drop, the card pops and the CTA ding are added automatically.
+- **Cartoon SFX** (synthesised): boing, pop, whoosh, slide_up, slide_down, scratch, ding, sparkle, thud, buzz, sting, crash, bassdrop. Cue them per line with `"sfx": [{"name": "boing", "at": "start" | "end" | <seconds>, "vol": 0.5}]`. Scene-change whooshes, the freeze bass drop, the card pops and the CTA ding are added automatically.
 - **Export:**
   ```bash
   ffmpeg -y -i out/raw.mp4 -vf "format=yuv420p" -r 30 -c:v libx264 -preset slow -crf 19 -profile:v high \
@@ -163,14 +168,15 @@ The badge stays visible throughout.
     "chloe": {"design": "chloe", "voice": "en_US-amy-medium", "lengthScale": 0.88}
   },
   "scenes": [
-    {"id": "room", "background": "bedroom", "shot": {"type": "two"},
+    {"id": "room", "background": "bedroom", "variant": "normal", "shot": {"type": "two"},
      "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "dev", "x": 790, "facing": -1, "scale": 0.97}]}
   ],
   "lines": [
     {"scene": "room", "speaker": "mike", "text": "Slightly edited.",
      "expr": "smug", "pose": "shrug",            // pose defaults to "talk"; it returns to idle after the line unless "hold": true
      "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true, "jump": false,
-     "pauseBefore": 0.4, "after": "idle",
+     "pauseBefore": 0.4, "after": "idle", "turn": 0.35, "look": [0.35, 0],
+     "stamp": {"text": "BANNED 🚫", "color": "#ff3b4e", "at": "start", "dur": 1.6, "sfx": "thud"},
      "react": {"dev": {"expr": "shocked", "pose": "clutchChest", "jump": true, "delay": 0.3}},
      "sfx": [{"name": "boing", "at": "end", "vol": 0.5}]}
   ],

@@ -55,7 +55,9 @@ export type PoseName =
   | 'armsUp'
   | 'clutchChest'
   | 'thumbsUp'
-  | 'hips';
+  | 'hips'
+  | 'tantrum'
+  | 'touchJaw';
 
 type ArmTarget = {x: number; y: number; hand: HandShape; front?: boolean; handRot?: number};
 /** L arm = screen-left side of a character facing the camera (x < 0); R = screen-right side (x > 0).
@@ -113,6 +115,13 @@ export const POSES: Record<PoseName, Pose> = {
     wiggle: {arm: 'both', ax: 10, ay: 10, hz: 4},
   },
   clutchChest: {L: {x: -40, y: -470, hand: 'open', front: true}, R: {x: 30, y: -530, hand: 'open', front: true, handRot: -100}, shoulderLift: 10, headTilt: -6, lean: -5},
+  tantrum: {
+    L: {x: -230, y: -760, hand: 'fist'},
+    R: {x: 230, y: -760, hand: 'fist'},
+    shoulderLift: 16, headTilt: 0, lean: 0,
+    wiggle: {arm: 'both', ax: 70, ay: 90, hz: 5.5},
+  },
+  touchJaw: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 70, y: -640, hand: 'open', front: true}, shoulderLift: 0, headTilt: 8, lean: 1},
   thumbsUp: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 190, y: -560, hand: 'thumbsUp', handRot: -170}, shoulderLift: 0, headTilt: 5, lean: 3},
 };
 

@@ -211,13 +211,17 @@ def main():
     for si, s in enumerate(D["scenes"]):
         first = next(l for l in lines if l.get("scene") == s["id"])
         start_f = 0 if si == 0 else round((first["start"] - 0.35) * FPS)
-        scenes.append({"id": s["id"], "from": start_f, "background": s["background"], "actors": s["actors"], "shot": s.get("shot", {"type": "wide"})})
+        sc = {"id": s["id"], "from": start_f, "background": s["background"], "actors": s["actors"], "shot": s.get("shot", {"type": "wide"})}
+        if s.get("variant"):
+            sc["variant"] = s["variant"]
+        scenes.append(sc)
     for i, s in enumerate(scenes):
         s["to"] = scenes[i + 1]["from"] if i + 1 < len(scenes) else n_frames
 
     # ---------- 5. keys ----------
     keys = {c: [{"f": 0, "expr": cast[c].get("expr", "neutral"), "pose": cast[c].get("pose", "idle")}] for c in cast}
     sfx = []
+    stamps = []
     punches = []
     words = []
     for l in lines:
@@ -229,27 +233,45 @@ def main():
             k["jump"] = True
         if l.get("look"):
             k["look"] = l["look"]
+        if l.get("turn") is not None:
+            k["turn"] = l["turn"]
         keys[spk].append({kk: v for kk, v in k.items() if v is not None})
         if not l.get("hold"):
-            keys[spk].append({"f": f1 + 8, "pose": l.get("after", "idle")})
+            keys[spk].append({"f": f1 + 8, "pose": l.get("after", "idle"), "_revert": True, "_owner": max(0, f0 - 4)})
         for who, r in (l.get("react") or {}).items():
             rf = f0 + round(r.get("delay", 0.25) * FPS)
-            rk = {"f": rf, "expr": r.get("expr"), "pose": r.get("pose"), "jump": r.get("jump"), "look": r.get("look")}
+            rk = {"f": rf, "expr": r.get("expr"), "pose": r.get("pose"), "jump": r.get("jump"), "look": r.get("look"), "turn": r.get("turn")}
             keys[who].append({kk: v for kk, v in rk.items() if v is not None})
             if r.get("pose") and not r.get("hold"):
-                keys[who].append({"f": f1 + 10, "pose": "idle"})
+                keys[who].append({"f": f1 + 10, "pose": "idle", "_revert": True, "_owner": rf})
         for s in l.get("sfx") or []:
             at = s.get("at", "start")
             ff = f0 if at == "start" else f1 if at == "end" else f0 + round(float(at) * FPS)
             sfx.append({"f": max(0, ff), "name": s["name"], "vol": s.get("vol", 0.6)})
+        if l.get("stamp"):
+            st = l["stamp"]
+            at = st.get("at", "start")
+            ff = f0 if at == "start" else f1 if at == "end" else f0 + round(float(at) * FPS)
+            stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "y") if k in st}})
+            sfx.append({"f": max(0, ff), "name": st.get("sfx", "thud"), "vol": 0.6})
         for tok, s, e in l["_words"]:
             words.append({"word": tok, "start": round(l["start"] + s, 3), "end": round(l["start"] + e, 3), "speaker": spk})
         if l.get("punch"):
             punches.append(round((l["start"] + l["_words"][-1][1]) * FPS))
     for c, fk in (D.get("freeze") or {}).items():
         keys[c].append({"f": freeze_frame - 10, **fk})
+    # a "back to idle" reset must never land on top of the character's next action
     for c in keys:
         keys[c].sort(key=lambda k: k["f"])
+        kept = []
+        for i, k in enumerate(keys[c]):
+            if k.get("_revert"):
+                # skip it if a newer pose started after the key it resets (or starts right after it)
+                if any(not n.get("_revert") and "pose" in n and k["_owner"] < n["f"] <= k["f"] + 6 for n in keys[c]):
+                    continue
+                k = {kk: v for kk, v in k.items() if kk not in ("_revert", "_owner")}
+            kept.append(k)
+        keys[c] = kept
     for s in scenes[1:]:
         sfx.append({"f": max(0, s["from"] - 4), "name": "whoosh", "vol": 0.45})
     sfx += [
@@ -276,6 +298,7 @@ def main():
         "words": words,
         "sfx": sorted(sfx, key=lambda s: s["f"]),
         "punches": punches,
+        "stamps": stamps,
         "music": "music.wav",
         "musicVolume": D.get("musicVolume", 0.1),
         "vo": "vo.wav",

@@ -1,13 +1,15 @@
 // Character designs: pure data, so a new character is a new entry here (or inline in episode.json).
 
-export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald';
-export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress';
+export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick';
+export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat';
 export type BodyType = 'slim' | 'average' | 'chubby';
 
 export type CharacterDesign = {
   id: string;
   name: string;
   body: BodyType;
+  jaw?: 'round' | 'chiseled'; // chiseled = looksmaxxed jawline (square jaw, pointed cleft chin)
+  teeth?: string; // teeth colour (default white); e.g. '#e3cf6a' for yellow teeth
   skin: string;
   skinShade: string;
   eye: string;
@@ -26,6 +28,10 @@ export type CharacterDesign = {
     earrings?: string;
     freckles?: boolean;
     chain?: boolean; // glow-up gold chain
+    mustache?: string; // mustache colour
+    headMirror?: boolean; // doctor's head mirror
+    bandage?: boolean; // plaster on the cheek
+    sparkleJaw?: boolean; // little shine sparkle on the jawline
   };
 };
 
@@ -45,6 +51,35 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     bottom: {color: '#3b4252', shade: '#2b303c'},
     shoes: '#e9e4da',
     extras: {stubble: true, stain: true, stink: true},
+  },
+  // Mike after the underground clinic: chiseled jawline on the same chud body (Part 2)
+  mikeJaw: {
+    id: 'mikeJaw',
+    name: 'Mike',
+    body: 'chubby',
+    jaw: 'chiseled',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912', greasy: true},
+    top: {style: 'hoodie', color: '#6b7a5a', shade: '#4f5c41', accent: '#3f4934'},
+    bottom: {color: '#3b4252', shade: '#2b303c'},
+    shoes: '#e9e4da',
+    extras: {stain: true, stink: true, bandage: true, sparkleJaw: true},
+  },
+  // Dr. Max, the "Looksmaxx Underground" clinic doctor
+  doc: {
+    id: 'doc',
+    name: 'Dr. Max',
+    body: 'average',
+    skin: '#e8b48f',
+    skinShade: '#c98f6b',
+    eye: '#3b2a1a',
+    hair: {style: 'slick', color: '#1c1c22', shade: '#0e0e12'},
+    top: {style: 'labcoat', color: '#f3f1ea', shade: '#d3cfc2', accent: '#8fb3c9'},
+    bottom: {color: '#2d3a4a', shade: '#202a36'},
+    shoes: '#1a1a1a',
+    extras: {mustache: '#1c1c22', headMirror: true, stain: true},
   },
   // Mike after a glow-up (for later parts)
   mikeGlowUp: {

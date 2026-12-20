@@ -96,7 +96,7 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
   const breathY = S.breath * 3;
   const shY = -582 - lift + breathY;
   const shoulders = {L: {x: -(B.sw - 10), y: shY}, R: {x: B.sw - 10, y: shY}};
-  const longSleeve = D.top.style === 'hoodie' || D.top.style === 'blazer';
+  const longSleeve = D.top.style === 'hoodie' || D.top.style === 'blazer' || D.top.style === 'labcoat';
   const g = (n: string) => `${uid}-${n}`;
   const fx = S.turn * 20;
 
@@ -302,6 +302,21 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
           <path d={`M ${hx + 50} ${hy - 90} q 40 20 50 80`} stroke={shade} strokeWidth={5} fill="none" />
         </g>
       );
+    if (D.hair.style === 'slick')
+      return (
+        <g>
+          <path
+            d={`M ${hx - rx - 2} ${hy - 20} Q ${hx - rx - 4} ${hy - 150} ${hx + 10} ${hy - 140} Q ${hx + rx + 8} ${hy - 134} ${hx + rx + 2} ${hy - 20}
+                Q ${hx + rx - 20} ${hy - 96} ${hx} ${hy - 100} Q ${hx - rx + 20} ${hy - 96} ${hx - rx - 2} ${hy - 20} Z`}
+            fill={c}
+            stroke={OUTLINE}
+            strokeWidth={5}
+          />
+          {[-50, -10, 30, 70].map((x) => (
+            <path key={x} d={`M ${hx + x} ${hy - 104} q -16 -20 -50 -26`} stroke="#fff" strokeOpacity={0.3} strokeWidth={4} fill="none" strokeLinecap="round" />
+          ))}
+        </g>
+      );
     if (D.hair.style === 'short' || D.hair.style === 'bun')
       return (
         <g>
@@ -399,6 +414,17 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                   <circle cx={0} cy={-380} r={7} fill="#c9a24a" />
                 </>
               )}
+              {D.top.style === 'labcoat' && (
+                <>
+                  <path d={`M -40 ${top} L 0 -470 L 40 ${top} Z`} fill={D.top.accent} />
+                  <path d={`M -40 ${top} L -4 -470 L -64 -520 Z M 40 ${top} L 4 -470 L 64 -520 Z`} fill={D.top.shade} stroke={OUTLINE} strokeWidth={4} />
+                  <line x1={0} y1={-470} x2={0} y2={-292} stroke={OUTLINE} strokeWidth={4} />
+                  {[-430, -370, -320].map((y) => <circle key={y} cx={-12} cy={y} r={6} fill="#bdb8aa" />)}
+                  <rect x={30} y={-480} width={56} height={60} rx={6} fill={D.top.shade} stroke={OUTLINE} strokeWidth={4} />
+                  <line x1={44} y1={-500} x2={44} y2={-470} stroke="#2f7cf6" strokeWidth={7} strokeLinecap="round" />
+                  <line x1={58} y1={-504} x2={58} y2={-470} stroke="#e0473f" strokeWidth={7} strokeLinecap="round" />
+                </>
+              )}
               {D.extras?.stain && (
                 <path d="M 30 -470 q 22 -12 34 6 q 14 10 -2 24 q -10 16 -30 4 q -18 -14 -2 -34 Z" fill="#a07a3c" opacity={0.75} />
               )}
@@ -423,7 +449,16 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
               </g>
             ))}
             {/* head */}
-            {B.chin ? (
+            {D.jaw === 'chiseled' ? (
+              <path
+                d={`M ${hx - B.headRx} ${hy - 6} C ${hx - B.headRx} ${hy - 170} ${hx + B.headRx} ${hy - 170} ${hx + B.headRx} ${hy - 6}
+                    L ${hx + B.headRx - 4} ${hy + 70} L ${hx + 62} ${hy + 150} L ${hx + 16} ${hy + 172} L ${hx - 16} ${hy + 172} L ${hx - 62} ${hy + 150} L ${hx - B.headRx + 4} ${hy + 70} Z`}
+                fill={`url(#${g('skin')})`}
+                stroke={OUTLINE}
+                strokeWidth={6}
+                strokeLinejoin="round"
+              />
+            ) : B.chin ? (
               <path
                 d={`M ${hx - B.headRx} ${hy} C ${hx - B.headRx} ${hy - 170} ${hx + B.headRx} ${hy - 170} ${hx + B.headRx} ${hy}
                     C ${hx + B.headRx + 6} ${hy + 120} ${hx + 70} ${hy + 150} ${hx} ${hy + 150} C ${hx - 70} ${hy + 150} ${hx - B.headRx - 6} ${hy + 120} ${hx - B.headRx} ${hy} Z`}
@@ -434,7 +469,14 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             ) : (
               <ellipse cx={hx} cy={hy} rx={B.headRx} ry={B.headRy} fill={`url(#${g('skin')})`} stroke={OUTLINE} strokeWidth={6} />
             )}
-            {B.chin ? <path d={`M ${hx - 52 + fx} ${hy + 128} Q ${hx + fx} ${hy + 146} ${hx + 52 + fx} ${hy + 128}`} stroke={D.skinShade} strokeWidth={5} fill="none" /> : null}
+            {D.jaw === 'chiseled' && (
+              <g>
+                <path d={`M ${hx - B.headRx + 14} ${hy + 72} L ${hx - 58} ${hy + 140}`} stroke={D.skinShade} strokeWidth={7} strokeLinecap="round" />
+                <path d={`M ${hx + B.headRx - 14} ${hy + 72} L ${hx + 58} ${hy + 140}`} stroke={D.skinShade} strokeWidth={7} strokeLinecap="round" />
+                <path d={`M ${hx + fx * 0.5} ${hy + 150} l 0 18`} stroke={D.skinShade} strokeWidth={5} strokeLinecap="round" />
+              </g>
+            )}
+            {B.chin && D.jaw !== 'chiseled' ? <path d={`M ${hx - 52 + fx} ${hy + 128} Q ${hx + fx} ${hy + 146} ${hx + 52 + fx} ${hy + 128}`} stroke={D.skinShade} strokeWidth={5} fill="none" /> : null}
             {D.extras?.stubble &&
               stubble.map((p, i) => <circle key={i} cx={hx + p.x + fx * 0.5} cy={hy + p.y} r={2.6} fill={D.hair.shade} opacity={0.45} />)}
             {D.extras?.freckles &&
@@ -472,12 +514,41 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             </g>
             {mOpen >= 0.06 && (
               <g clipPath={`url(#${g('mouth')})`}>
-                <rect x={hx + fx - 60} y={mouthY + topC - 30} width={120} height={30 + 12 + mOpen * 4} fill="#fff" />
+                <rect x={hx + fx - 60} y={mouthY + topC - 30} width={120} height={30 + 12 + mOpen * 4} fill={D.teeth ?? '#fff'} />
                 <ellipse cx={hx + fx} cy={mouthY + botC * 0.78} rx={mW * 0.65} ry={18} fill="#e46b7c" />
               </g>
             )}
 
+            {D.extras?.mustache && (
+              <path
+                d={`M ${hx + fx - 52} ${mouthY - 4} Q ${hx + fx - 30} ${mouthY - 34} ${hx + fx} ${mouthY - 20} Q ${hx + fx + 30} ${mouthY - 34} ${hx + fx + 52} ${mouthY - 4} Q ${hx + fx + 26} ${mouthY - 14} ${hx + fx} ${mouthY - 10} Q ${hx + fx - 26} ${mouthY - 14} ${hx + fx - 52} ${mouthY - 4} Z`}
+                fill={D.extras.mustache}
+                stroke={OUTLINE}
+                strokeWidth={3}
+              />
+            )}
+            {D.extras?.bandage && (
+              <g transform={`rotate(-25 ${hx + fx - 78} ${hy + 60})`}>
+                <rect x={hx + fx - 104} y={hy + 50} width={52} height={20} rx={6} fill="#f3d7b0" stroke={OUTLINE} strokeWidth={3} />
+                <line x1={hx + fx - 84} y1={hy + 53} x2={hx + fx - 84} y2={hy + 67} stroke="#c9a57a" strokeWidth={3} />
+                <line x1={hx + fx - 72} y1={hy + 53} x2={hx + fx - 72} y2={hy + 67} stroke="#c9a57a" strokeWidth={3} />
+              </g>
+            )}
+            {D.extras?.sparkleJaw && (
+              <g transform={`translate(${hx + B.headRx - 10} ${hy + 96}) scale(${0.6 + 0.5 * Math.abs(Math.sin(S.t * 3.2))}) rotate(${S.t * 40})`}>
+                <path d="M 0 -26 L 6 -6 L 26 0 L 6 6 L 0 26 L -6 6 L -26 0 L -6 -6 Z" fill="#fff8c4" stroke={OUTLINE} strokeWidth={3} />
+              </g>
+            )}
+
             <g transform={`rotate(${S.hairLag} ${hx} ${hy - 100})`}>{hairFront()}</g>
+            {D.extras?.headMirror && (
+              <g>
+                <path d={`M ${hx - B.headRx + 4} ${hy - 70} Q ${hx} ${hy - 104} ${hx + B.headRx - 4} ${hy - 70}`} stroke="#2b2d36" strokeWidth={12} fill="none" />
+                <circle cx={hx + fx + 10} cy={hy - 96} r={34} fill="#d7e3ea" stroke={OUTLINE} strokeWidth={5} />
+                <circle cx={hx + fx + 10} cy={hy - 96} r={10} fill="#2b2d36" />
+                <path d={`M ${hx + fx - 8} ${hy - 114} q 10 -8 22 -4`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
+              </g>
+            )}
             {D.extras?.beret && (
               <g transform={`rotate(-12 ${hx} ${hy - 120})`}>
                 <ellipse cx={hx + 10} cy={hy - 128} rx={128} ry={40} fill={D.extras.beret} stroke={OUTLINE} strokeWidth={5} />

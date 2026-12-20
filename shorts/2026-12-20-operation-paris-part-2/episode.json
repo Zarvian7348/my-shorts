@@ -1,0 +1,1151 @@
+{
+ "slug": "2026-12-20-operation-paris-part-2",
+ "series": "OPERATION PARIS",
+ "part": "PART 2",
+ "nextPart": "PART 3",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1381,
+ "freezeFrame": 1231,
+ "cast": {
+  "mike": {
+   "design": "mike",
+   "track": "track_mike.wav"
+  },
+  "doc": {
+   "design": "doc",
+   "track": "track_doc.wav"
+  },
+  "dev": {
+   "design": "dev",
+   "track": "track_dev.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "room",
+   "from": 0,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 540,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "to": 204
+  },
+  {
+   "id": "clinic",
+   "from": 204,
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 503
+  },
+  {
+   "id": "after",
+   "from": 503,
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "to": 935
+  },
+  {
+   "id": "trashed",
+   "from": 935,
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "variant": "trashed",
+   "to": 1058
+  },
+  {
+   "id": "street",
+   "from": 1058,
+   "background": "street",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 1381
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "You guys picked A! So I hit the gym.",
+   "start": 0.15,
+   "end": 2.25
+  },
+  {
+   "speaker": "mike",
+   "text": "Lasted eleven minutes. Threw up the salad.",
+   "start": 2.53,
+   "end": 4.793
+  },
+  {
+   "speaker": "mike",
+   "text": "So I found a faster plan.",
+   "start": 5.073,
+   "end": 6.605
+  },
+  {
+   "speaker": "doc",
+   "text": "Welcome to Looksmaxx Underground. Cash only.",
+   "start": 7.155,
+   "end": 10.66,
+   "shot": {
+    "type": "medium",
+    "on": "doc"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Fix everything! She lands in twenty-nine days!",
+   "start": 10.94,
+   "end": 13.783,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "doc",
+   "text": "Say no more. Lie down.",
+   "start": 14.063,
+   "end": 16.582
+  },
+  {
+   "speaker": "mike",
+   "text": "Whoa! My jaw could cut glass!",
+   "start": 17.132,
+   "end": 18.814
+  },
+  {
+   "speaker": "mike",
+   "text": "Wait. You only did my jawline.",
+   "start": 19.094,
+   "end": 20.544,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "doc",
+   "text": "That's the only thing we do here.",
+   "start": 20.824,
+   "end": 23.006
+  },
+  {
+   "speaker": "doc",
+   "text": "Jawlines only. Read the sign.",
+   "start": 23.286,
+   "end": 26.106,
+   "shot": {
+    "type": "medium",
+    "on": "doc"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "I paid my whole rent for a chin?!",
+   "start": 26.386,
+   "end": 27.814,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Give me a refund or I trash this place!",
+   "start": 28.094,
+   "end": 30.207,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "doc",
+   "text": "Security! You're banned! Forever!",
+   "start": 31.507,
+   "end": 34.802
+  },
+  {
+   "speaker": "dev",
+   "text": "Bro... you look like a thumb with a jawline.",
+   "start": 35.602,
+   "end": 37.587
+  },
+  {
+   "speaker": "mike",
+   "text": "Twenty-nine days, Dev. I'm broke and half handsome.",
+   "start": 37.867,
+   "end": 40.664,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "idle"
+   },
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "wave",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 72,
+    "expr": "tired",
+    "pose": "facepalm",
+    "turn": 0
+   },
+   {
+    "f": 148,
+    "expr": "smug",
+    "pose": "phone",
+    "turn": 0.2
+   },
+   {
+    "f": 206,
+    "pose": "idle"
+   },
+   {
+    "f": 251,
+    "expr": "panicked"
+   },
+   {
+    "f": 324,
+    "expr": "panicked",
+    "pose": "explain"
+   },
+   {
+    "f": 422,
+    "pose": "idle"
+   },
+   {
+    "f": 510,
+    "expr": "happy",
+    "pose": "touchJaw",
+    "jump": true
+   },
+   {
+    "f": 569,
+    "expr": "shocked",
+    "pose": "clutchChest"
+   },
+   {
+    "f": 624,
+    "pose": "idle"
+   },
+   {
+    "f": 655,
+    "expr": "angry"
+   },
+   {
+    "f": 788,
+    "expr": "angry",
+    "pose": "explain"
+   },
+   {
+    "f": 839,
+    "expr": "angry",
+    "pose": "tantrum",
+    "jump": true
+   },
+   {
+    "f": 948,
+    "expr": "shocked",
+    "pose": "armsUp"
+   },
+   {
+    "f": 1054,
+    "pose": "idle"
+   },
+   {
+    "f": 1068,
+    "expr": "sad",
+    "pose": "idle",
+    "jump": true
+   },
+   {
+    "f": 1132,
+    "expr": "panicked",
+    "pose": "panicHead",
+    "jump": true
+   },
+   {
+    "f": 1221,
+    "expr": "panicked",
+    "pose": "panicHead"
+   }
+  ],
+  "doc": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 211,
+    "expr": "smug",
+    "pose": "explain"
+   },
+   {
+    "f": 328,
+    "pose": "idle"
+   },
+   {
+    "f": 418,
+    "expr": "smug",
+    "pose": "thumbsUp"
+   },
+   {
+    "f": 505,
+    "pose": "idle"
+   },
+   {
+    "f": 621,
+    "expr": "neutral",
+    "pose": "shrug"
+   },
+   {
+    "f": 695,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 791,
+    "pose": "idle"
+   },
+   {
+    "f": 941,
+    "expr": "angry",
+    "pose": "point"
+   },
+   {
+    "f": 1052,
+    "pose": "idle"
+   }
+  ],
+  "dev": [
+   {
+    "f": 0,
+    "expr": "neutral",
+    "pose": "idle"
+   },
+   {
+    "f": 1064,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 1136,
+    "pose": "idle"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "You",
+   "start": 0.15,
+   "end": 0.23,
+   "speaker": "mike"
+  },
+  {
+   "word": "guys",
+   "start": 0.23,
+   "end": 0.41,
+   "speaker": "mike"
+  },
+  {
+   "word": "picked",
+   "start": 0.41,
+   "end": 0.83,
+   "speaker": "mike"
+  },
+  {
+   "word": "A!",
+   "start": 0.83,
+   "end": 1.25,
+   "speaker": "mike"
+  },
+  {
+   "word": "So",
+   "start": 1.25,
+   "end": 1.37,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 1.37,
+   "end": 1.51,
+   "speaker": "mike"
+  },
+  {
+   "word": "hit",
+   "start": 1.51,
+   "end": 1.69,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 1.69,
+   "end": 1.83,
+   "speaker": "mike"
+  },
+  {
+   "word": "gym.",
+   "start": 1.83,
+   "end": 2.01,
+   "speaker": "mike"
+  },
+  {
+   "word": "Lasted",
+   "start": 2.53,
+   "end": 2.89,
+   "speaker": "mike"
+  },
+  {
+   "word": "eleven",
+   "start": 2.89,
+   "end": 3.05,
+   "speaker": "mike"
+  },
+  {
+   "word": "minutes.",
+   "start": 3.05,
+   "end": 3.55,
+   "speaker": "mike"
+  },
+  {
+   "word": "Threw",
+   "start": 3.79,
+   "end": 3.99,
+   "speaker": "mike"
+  },
+  {
+   "word": "up",
+   "start": 3.99,
+   "end": 4.19,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 4.19,
+   "end": 4.31,
+   "speaker": "mike"
+  },
+  {
+   "word": "salad.",
+   "start": 4.31,
+   "end": 4.57,
+   "speaker": "mike"
+  },
+  {
+   "word": "So",
+   "start": 5.073,
+   "end": 5.273,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 5.453,
+   "end": 5.573,
+   "speaker": "mike"
+  },
+  {
+   "word": "found",
+   "start": 5.573,
+   "end": 5.753,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 5.753,
+   "end": 5.893,
+   "speaker": "mike"
+  },
+  {
+   "word": "faster",
+   "start": 5.893,
+   "end": 6.133,
+   "speaker": "mike"
+  },
+  {
+   "word": "plan.",
+   "start": 6.133,
+   "end": 6.413,
+   "speaker": "mike"
+  },
+  {
+   "word": "Welcome",
+   "start": 7.155,
+   "end": 7.635,
+   "speaker": "doc"
+  },
+  {
+   "word": "to",
+   "start": 7.635,
+   "end": 7.835,
+   "speaker": "doc"
+  },
+  {
+   "word": "Looksmaxx",
+   "start": 7.835,
+   "end": 8.235,
+   "speaker": "doc"
+  },
+  {
+   "word": "Underground.",
+   "start": 8.235,
+   "end": 8.795,
+   "speaker": "doc"
+  },
+  {
+   "word": "Cash",
+   "start": 9.635,
+   "end": 9.795,
+   "speaker": "doc"
+  },
+  {
+   "word": "only.",
+   "start": 9.795,
+   "end": 10.095,
+   "speaker": "doc"
+  },
+  {
+   "word": "Fix",
+   "start": 10.94,
+   "end": 11.16,
+   "speaker": "mike"
+  },
+  {
+   "word": "everything!",
+   "start": 11.16,
+   "end": 11.8,
+   "speaker": "mike"
+  },
+  {
+   "word": "She",
+   "start": 12.1,
+   "end": 12.26,
+   "speaker": "mike"
+  },
+  {
+   "word": "lands",
+   "start": 12.26,
+   "end": 12.5,
+   "speaker": "mike"
+  },
+  {
+   "word": "in",
+   "start": 12.5,
+   "end": 12.74,
+   "speaker": "mike"
+  },
+  {
+   "word": "twenty-nine",
+   "start": 12.74,
+   "end": 13.04,
+   "speaker": "mike"
+  },
+  {
+   "word": "days!",
+   "start": 13.04,
+   "end": 13.48,
+   "speaker": "mike"
+  },
+  {
+   "word": "Say",
+   "start": 14.063,
+   "end": 14.463,
+   "speaker": "doc"
+  },
+  {
+   "word": "no",
+   "start": 14.463,
+   "end": 14.683,
+   "speaker": "doc"
+  },
+  {
+   "word": "more.",
+   "start": 14.683,
+   "end": 14.963,
+   "speaker": "doc"
+  },
+  {
+   "word": "Lie",
+   "start": 15.563,
+   "end": 15.783,
+   "speaker": "doc"
+  },
+  {
+   "word": "down.",
+   "start": 15.783,
+   "end": 16.143,
+   "speaker": "doc"
+  },
+  {
+   "word": "Whoa!",
+   "start": 17.132,
+   "end": 17.472,
+   "speaker": "mike"
+  },
+  {
+   "word": "My",
+   "start": 17.472,
+   "end": 17.592,
+   "speaker": "mike"
+  },
+  {
+   "word": "jaw",
+   "start": 17.592,
+   "end": 17.812,
+   "speaker": "mike"
+  },
+  {
+   "word": "could",
+   "start": 17.812,
+   "end": 18.012,
+   "speaker": "mike"
+  },
+  {
+   "word": "cut",
+   "start": 18.012,
+   "end": 18.192,
+   "speaker": "mike"
+  },
+  {
+   "word": "glass!",
+   "start": 18.192,
+   "end": 18.432,
+   "speaker": "mike"
+  },
+  {
+   "word": "Wait.",
+   "start": 19.094,
+   "end": 19.414,
+   "speaker": "mike"
+  },
+  {
+   "word": "You",
+   "start": 19.414,
+   "end": 19.514,
+   "speaker": "mike"
+  },
+  {
+   "word": "only",
+   "start": 19.514,
+   "end": 19.634,
+   "speaker": "mike"
+  },
+  {
+   "word": "did",
+   "start": 19.634,
+   "end": 19.854,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 19.854,
+   "end": 20.014,
+   "speaker": "mike"
+  },
+  {
+   "word": "jawline.",
+   "start": 20.014,
+   "end": 20.544,
+   "speaker": "mike"
+  },
+  {
+   "word": "That's",
+   "start": 20.824,
+   "end": 21.264,
+   "speaker": "doc"
+  },
+  {
+   "word": "the",
+   "start": 21.264,
+   "end": 21.364,
+   "speaker": "doc"
+  },
+  {
+   "word": "only",
+   "start": 21.364,
+   "end": 21.584,
+   "speaker": "doc"
+  },
+  {
+   "word": "thing",
+   "start": 21.584,
+   "end": 21.904,
+   "speaker": "doc"
+  },
+  {
+   "word": "we",
+   "start": 21.904,
+   "end": 22.124,
+   "speaker": "doc"
+  },
+  {
+   "word": "do",
+   "start": 22.124,
+   "end": 22.304,
+   "speaker": "doc"
+  },
+  {
+   "word": "here.",
+   "start": 22.304,
+   "end": 22.604,
+   "speaker": "doc"
+  },
+  {
+   "word": "Jawlines",
+   "start": 23.286,
+   "end": 23.846,
+   "speaker": "doc"
+  },
+  {
+   "word": "only.",
+   "start": 23.846,
+   "end": 24.266,
+   "speaker": "doc"
+  },
+  {
+   "word": "Read",
+   "start": 24.906,
+   "end": 25.146,
+   "speaker": "doc"
+  },
+  {
+   "word": "the",
+   "start": 25.146,
+   "end": 25.426,
+   "speaker": "doc"
+  },
+  {
+   "word": "sign.",
+   "start": 25.426,
+   "end": 25.686,
+   "speaker": "doc"
+  },
+  {
+   "word": "I",
+   "start": 26.386,
+   "end": 26.446,
+   "speaker": "mike"
+  },
+  {
+   "word": "paid",
+   "start": 26.446,
+   "end": 26.586,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 26.586,
+   "end": 26.766,
+   "speaker": "mike"
+  },
+  {
+   "word": "whole",
+   "start": 26.766,
+   "end": 26.966,
+   "speaker": "mike"
+  },
+  {
+   "word": "rent",
+   "start": 26.966,
+   "end": 27.166,
+   "speaker": "mike"
+  },
+  {
+   "word": "for",
+   "start": 27.166,
+   "end": 27.386,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 27.386,
+   "end": 27.506,
+   "speaker": "mike"
+  },
+  {
+   "word": "chin?!",
+   "start": 27.506,
+   "end": 27.626,
+   "speaker": "mike"
+  },
+  {
+   "word": "Give",
+   "start": 28.094,
+   "end": 28.174,
+   "speaker": "mike"
+  },
+  {
+   "word": "me",
+   "start": 28.174,
+   "end": 28.374,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 28.374,
+   "end": 28.534,
+   "speaker": "mike"
+  },
+  {
+   "word": "refund",
+   "start": 28.534,
+   "end": 28.774,
+   "speaker": "mike"
+  },
+  {
+   "word": "or",
+   "start": 28.774,
+   "end": 29.114,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 29.114,
+   "end": 29.214,
+   "speaker": "mike"
+  },
+  {
+   "word": "trash",
+   "start": 29.214,
+   "end": 29.394,
+   "speaker": "mike"
+  },
+  {
+   "word": "this",
+   "start": 29.394,
+   "end": 29.694,
+   "speaker": "mike"
+  },
+  {
+   "word": "place!",
+   "start": 29.694,
+   "end": 29.934,
+   "speaker": "mike"
+  },
+  {
+   "word": "Security!",
+   "start": 31.507,
+   "end": 32.147,
+   "speaker": "doc"
+  },
+  {
+   "word": "You're",
+   "start": 32.147,
+   "end": 32.987,
+   "speaker": "doc"
+  },
+  {
+   "word": "banned!",
+   "start": 32.987,
+   "end": 33.827,
+   "speaker": "doc"
+  },
+  {
+   "word": "Forever!",
+   "start": 33.827,
+   "end": 34.227,
+   "speaker": "doc"
+  },
+  {
+   "word": "Bro...",
+   "start": 35.602,
+   "end": 35.882,
+   "speaker": "dev"
+  },
+  {
+   "word": "you",
+   "start": 35.882,
+   "end": 36.002,
+   "speaker": "dev"
+  },
+  {
+   "word": "look",
+   "start": 36.002,
+   "end": 36.162,
+   "speaker": "dev"
+  },
+  {
+   "word": "like",
+   "start": 36.162,
+   "end": 36.342,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 36.342,
+   "end": 36.482,
+   "speaker": "dev"
+  },
+  {
+   "word": "thumb",
+   "start": 36.482,
+   "end": 36.622,
+   "speaker": "dev"
+  },
+  {
+   "word": "with",
+   "start": 36.622,
+   "end": 36.762,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 36.762,
+   "end": 36.862,
+   "speaker": "dev"
+  },
+  {
+   "word": "jawline.",
+   "start": 36.862,
+   "end": 37.282,
+   "speaker": "dev"
+  },
+  {
+   "word": "Twenty-nine",
+   "start": 37.867,
+   "end": 38.127,
+   "speaker": "mike"
+  },
+  {
+   "word": "days,",
+   "start": 38.127,
+   "end": 38.607,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dev.",
+   "start": 38.607,
+   "end": 39.407,
+   "speaker": "mike"
+  },
+  {
+   "word": "I'm",
+   "start": 39.407,
+   "end": 39.527,
+   "speaker": "mike"
+  },
+  {
+   "word": "broke",
+   "start": 39.527,
+   "end": 39.687,
+   "speaker": "mike"
+  },
+  {
+   "word": "and",
+   "start": 39.687,
+   "end": 39.847,
+   "speaker": "mike"
+  },
+  {
+   "word": "half",
+   "start": 39.847,
+   "end": 40.027,
+   "speaker": "mike"
+  },
+  {
+   "word": "handsome.",
+   "start": 40.027,
+   "end": 40.367,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 144,
+   "name": "slide_down",
+   "vol": 0.45
+  },
+  {
+   "f": 200,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 497,
+   "name": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "f": 499,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 514,
+   "name": "sparkle",
+   "vol": 0.6
+  },
+  {
+   "f": 783,
+   "name": "boing",
+   "vol": 0.4
+  },
+  {
+   "f": 906,
+   "name": "crash",
+   "vol": 0.8
+  },
+  {
+   "f": 931,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 945,
+   "name": "crash",
+   "vol": 0.5
+  },
+  {
+   "f": 1054,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 1060,
+   "name": "thud",
+   "vol": 0.6
+  },
+  {
+   "f": 1231,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1239,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1247,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1255,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  184,
+  546,
+  763,
+  825,
+  1015,
+  1201
+ ],
+ "stamps": [
+  {
+   "f": 4,
+   "text": "YOU PICKED A ✅",
+   "color": "#2f7cf6",
+   "dur": 2.2
+  },
+  {
+   "f": 514,
+   "text": "2 HOURS LATER",
+   "color": "#e0a100",
+   "dur": 1.4
+  },
+  {
+   "f": 1060,
+   "text": "BANNED 🚫",
+   "color": "#ff3b4e",
+   "dur": 1.6
+  }
+ ],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "BACK TO THE GYM. FOR REAL THIS TIME 💪",
+ "optionB": "LET A GUY NAMED TONY FIX HIS TEETH 🦷",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 3"
+}

@@ -3,7 +3,8 @@ import {OUTLINE} from '../rig/designs';
 
 // All backgrounds are drawn in a 1080x1920 world. Floor/ground line is around y=1330,
 // characters stand with their feet around y=1700-1760.
-export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport';
+export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic';
+export type BackgroundVariant = 'normal' | 'trashed';
 
 const O = {stroke: OUTLINE, strokeWidth: 6, strokeLinejoin: 'round' as const};
 
@@ -269,9 +270,138 @@ const Airport: React.FC<{t: number}> = ({t}) => (
   </g>
 );
 
-export const Background: React.FC<{name: BackgroundName; t: number}> = ({name, t}) => (
+const Clinic: React.FC<{t: number; trashed: boolean}> = ({t, trashed}) => {
+  const buzz = Math.sin(t * 29) > 0.9 || Math.sin(t * 7.3) > 0.97 ? 0.35 : 1; // neon flicker
+  const bulb = trashed ? 0.25 : Math.sin(t * 17) > 0.95 ? 0.5 : 1;
+  const sway = Math.sin(t * 1.6) * (trashed ? 14 : 4);
+  return (
+    <g>
+      <defs>
+        <filter id="neon" x="-20%" y="-50%" width="140%" height="200%">
+          <feGaussianBlur stdDeviation="9" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <radialGradient id="bg-bulb" cx="0.5" cy="0.3" r="0.6">
+          <stop offset="0" stopColor="#fff1b8" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#fff1b8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* grimy walls */}
+      <rect width={1080} height={1920} fill="#2f3d3a" />
+      <rect width={1080} height={1330} fill="#3d4f4a" />
+      {Array.from({length: 14}).map((_, i) => (
+        <ellipse key={i} cx={(i * 173) % 1080} cy={200 + ((i * 311) % 1000)} rx={40 + (i % 4) * 22} ry={20 + (i % 3) * 14} fill="#2a3532" opacity={0.35} />
+      ))}
+      <path d="M 0 960 L 1080 960" stroke="#2a3532" strokeWidth={8} />
+      {/* pipes */}
+      <path d="M 0 110 L 1080 110 M 960 110 L 960 600" stroke="#5c615e" strokeWidth={26} fill="none" />
+      <circle cx={960} cy={110} r={22} fill="#4a4e4b" {...O} strokeWidth={4} />
+      {/* neon sign */}
+      <g opacity={trashed ? 0.9 : 1}>
+        <rect x={150} y={190} width={780} height={250} rx={28} fill="#151a1a" {...O} />
+        <text x={540} y={330} textAnchor="middle" fontFamily="Anton" fontSize={120} letterSpacing={6} fill="#ff4fd8" filter="url(#neon)" opacity={buzz}>
+          {trashed ? 'LOOKS' : 'LOOKSMAXX'}
+        </text>
+        {trashed && (
+          <text x={765} y={330} fontFamily="Anton" fontSize={120} letterSpacing={6} fill="#4a2a44">
+            MAXX
+          </text>
+        )}
+        <text x={540} y={410} textAnchor="middle" fontFamily="Anton" fontSize={52} letterSpacing={14} fill="#4ff0ff" filter="url(#neon)">
+          UNDERGROUND
+        </text>
+      </g>
+      {/* JAWLINES ONLY sign */}
+      <g transform={trashed ? 'rotate(14 250 560)' : 'rotate(-3 250 560)'}>
+        <rect x={90} y={500} width={320} height={150} rx={10} fill="#f4e04d" {...O} />
+        <text x={250} y={562} textAnchor="middle" fontFamily="Anton" fontSize={50} fill="#111">JAWLINES</text>
+        <text x={250} y={622} textAnchor="middle" fontFamily="Anton" fontSize={50} fill="#d62839">ONLY!</text>
+      </g>
+      {/* jawline poster */}
+      <g transform={trashed ? 'rotate(-28 820 620) translate(0 40)' : 'rotate(2 820 620)'}>
+        <rect x={680} y={490} width={280} height={330} fill="#e9e2d0" {...O} />
+        <path d="M 760 560 Q 820 520 880 560 L 890 650 L 850 720 L 790 720 L 750 650 Z" fill="#d6a37e" {...O} strokeWidth={4} />
+        <path d="M 750 650 L 790 720 M 890 650 L 850 720" stroke="#ff3b4e" strokeWidth={6} />
+        <path d="M 700 690 l 40 -10 M 940 690 l -40 -10" stroke="#ff3b4e" strokeWidth={5} markerEnd="" />
+        <text x={820} y={790} textAnchor="middle" fontFamily="Anton" fontSize={34} fill="#111">BEFORE / AFTER</text>
+        {trashed && <path d="M 680 490 L 800 640 L 700 820" stroke="#3d4f4a" strokeWidth={30} fill="none" />}
+      </g>
+      {/* CASH ONLY */}
+      <g transform="rotate(4 560 560)">
+        <rect x={460} y={520} width={190} height={90} rx={8} fill="#2fbf71" {...O} strokeWidth={4} />
+        <text x={555} y={580} textAnchor="middle" fontFamily="Anton" fontSize={40} fill="#0d2d1a">CASH ONLY</text>
+      </g>
+      {/* hanging bulb */}
+      <g transform={`rotate(${sway} 540 0)`}>
+        <line x1={540} y1={0} x2={540} y2={700} stroke="#111" strokeWidth={4} />
+        <circle cx={540} cy={720} r={26} fill={trashed ? '#666' : '#fff1b8'} opacity={bulb} {...O} strokeWidth={4} />
+        <ellipse cx={540} cy={900} rx={420} ry={360} fill="url(#bg-bulb)" opacity={bulb} />
+      </g>
+      {/* operating chair */}
+      <g transform={trashed ? 'translate(120 1250) rotate(-78)' : 'translate(120 1250)'}>
+        <rect x={-40} y={-40} width={300} height={50} rx={25} fill="#7a1f2b" {...O} />
+        <rect x={210} y={-200} width={50} height={190} rx={25} fill="#7a1f2b" {...O} />
+        <rect x={90} y={10} width={26} height={90} fill="#8a8f96" {...O} strokeWidth={4} />
+        <rect x={40} y={94} width={130} height={20} rx={8} fill="#5e636a" {...O} strokeWidth={4} />
+      </g>
+      {/* tool tray */}
+      {!trashed && (
+        <g>
+          <rect x={860} y={1030} width={18} height={300} fill="#8a8f96" />
+          <rect x={790} y={1010} width={170} height={26} rx={6} fill="#c7ccd2" {...O} strokeWidth={4} />
+          <g transform="rotate(-14 860 990)">
+            <rect x={810} y={982} width={120} height={22} rx={6} fill="#e8f4ff" {...O} strokeWidth={3} />
+            <rect x={930} y={988} width={40} height={10} fill="#8a8f96" />
+            <rect x={780} y={986} width={30} height={14} fill="#8a8f96" />
+          </g>
+          <path d="M 820 1004 l 30 -26 l 6 6 l -30 26 Z" fill="#8a8f96" {...O} strokeWidth={3} />
+        </g>
+      )}
+      {/* door */}
+      <rect x={-20} y={720} width={0} height={0} />
+      {/* floor */}
+      <rect y={1330} width={1080} height={590} fill="#54605c" />
+      {Array.from({length: 9}).map((_, i) => (
+        <line key={i} x1={i * 140 - 40} y1={1330} x2={i * 140 - 260} y2={1920} stroke="#46514d" strokeWidth={5} />
+      ))}
+      <ellipse cx={300} cy={1700} rx={120} ry={22} fill="#46514d" opacity={0.7} />
+      <rect y={1318} width={1080} height={20} fill="#26302d" />
+      {trashed && (
+        <g>
+          {/* scattered tools, papers, cash, broken glass */}
+          <g transform="rotate(32 760 1500)">
+            <rect x={700} y={1490} width={120} height={22} rx={6} fill="#e8f4ff" {...O} strokeWidth={3} />
+          </g>
+          <rect x={860} y={1420} width={170} height={26} rx={6} fill="#c7ccd2" {...O} strokeWidth={4} transform="rotate(-22 945 1433)" />
+          {[
+            [140, 1480, 12],
+            [420, 1560, -18],
+            [620, 1440, 30],
+            [960, 1620, -8],
+            [260, 1820, 20],
+          ].map(([x, y, r], i) => (
+            <rect key={i} x={x} y={y} width={90} height={60} fill={i % 2 ? '#f5f2ea' : '#9fe3a5'} {...O} strokeWidth={3} transform={`rotate(${r} ${x + 45} ${y + 30})`} />
+          ))}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path key={i} d={`M ${520 + i * 60} ${1650 + (i % 2) * 40} l 16 -26 l 12 22 Z`} fill="#bfe8ff" {...O} strokeWidth={3} />
+          ))}
+          <path d="M 520 1760 q 120 -40 240 0 q -110 40 -240 0 Z" fill="#7fb7d6" opacity={0.6} />
+        </g>
+      )}
+      {/* grime vignette */}
+      <rect width={1080} height={1920} fill="#0b1210" opacity={trashed ? 0.28 : 0.15} />
+    </g>
+  );
+};
+
+export const Background: React.FC<{name: BackgroundName; t: number; variant?: BackgroundVariant}> = ({name, t, variant}) => (
   <g>
     <Defs />
+    {name === 'clinic' && <Clinic t={t} trashed={variant === 'trashed'} />}
     {name === 'bedroom' && <Bedroom t={t} />}
     {name === 'bathroom' && <Bathroom t={t} />}
     {name === 'cafe' && <Cafe t={t} />}

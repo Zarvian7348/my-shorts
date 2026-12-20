@@ -107,6 +107,22 @@ def sfx(out, rng):
     bd = np.tanh(bd * 2.5)
     bd[: int(SR * 0.04)] += lowpass(rng.standard_normal(int(SR * 0.04)), 800) * 0.8
     write(f"{out}/bassdrop.wav", bd)
+    # crash: smash + clatter + glass tinkles
+    cr = np.zeros(int(SR * 1.4))
+    nz = rng.standard_normal(int(SR * 0.5))
+    cr[: len(nz)] += (nz - lowpass(nz, 600)) * np.exp(-t_(0.5) * 7) * 0.9
+    cr[: int(SR * 0.3)] += sweep(140, 50, 0.3) * np.exp(-t_(0.3) * 14)
+    for i in range(14):
+        st0 = int(SR * (0.12 + rng.uniform(0, 0.9)))
+        d = t_(0.15)
+        tink = np.sin(2 * np.pi * rng.uniform(2800, 6200) * d) * np.exp(-d * 40) * rng.uniform(0.2, 0.6)
+        cr[st0 : st0 + len(d)] += tink[: len(cr) - st0]
+    for i in range(4):
+        st0 = int(SR * (0.2 + i * 0.18 + rng.uniform(0, 0.05)))
+        d = t_(0.12)
+        clank = sum(np.sin(2 * np.pi * f * d) for f in (rng.uniform(300, 700), rng.uniform(900, 1500))) * np.exp(-d * 25) * 0.5
+        cr[st0 : st0 + len(d)] += clank[: len(cr) - st0]
+    write(f"{out}/crash.wav", cr)
     # gasp-ish "dun dun" sting (two low brass-like hits)
     st = np.zeros(int(SR * 1.6))
     for i, fr in enumerate((110, 98)):

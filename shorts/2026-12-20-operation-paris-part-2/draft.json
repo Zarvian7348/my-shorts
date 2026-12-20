@@ -1,0 +1,378 @@
+{
+ "slug": "2026-12-20-operation-paris-part-2",
+ "series": "OPERATION PARIS",
+ "part": "PART 2",
+ "nextPart": "PART 3",
+ "hero": "mike",
+ "heroName": "Mike",
+ "seed": 2,
+ "cast": {
+  "mike": {
+   "design": "mike",
+   "name": "Mike",
+   "voice": "en_US-ryan-high",
+   "lengthScale": 0.86,
+   "expr": "happy",
+   "pose": "idle"
+  },
+  "doc": {
+   "design": "doc",
+   "name": "Dr. Max",
+   "voice": "en_GB-alan-medium",
+   "lengthScale": 0.86,
+   "expr": "smug"
+  },
+  "dev": {
+   "design": "dev",
+   "name": "Dev",
+   "voice": "en_US-joe-medium",
+   "lengthScale": 0.86,
+   "expr": "neutral"
+  }
+ },
+ "scenes": [
+  {
+   "id": "room",
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 540,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   }
+  },
+  {
+   "id": "clinic",
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "id": "after",
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   }
+  },
+  {
+   "id": "trashed",
+   "background": "clinic",
+   "variant": "trashed",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "doc",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "id": "street",
+   "background": "street",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeJaw"
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "scene": "room",
+   "speaker": "mike",
+   "text": "You guys picked A! So I hit the gym.",
+   "expr": "happy",
+   "pose": "wave",
+   "turn": 0,
+   "look": [
+    0,
+    0
+   ],
+   "stamp": {
+    "text": "YOU PICKED A ✅",
+    "color": "#2f7cf6",
+    "sfx": "ding",
+    "dur": 2.2
+   }
+  },
+  {
+   "scene": "room",
+   "speaker": "mike",
+   "text": "Lasted eleven minutes. Threw up the salad.",
+   "expr": "tired",
+   "pose": "facepalm",
+   "turn": 0,
+   "sfx": [
+    {
+     "name": "slide_down",
+     "at": "end",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "room",
+   "speaker": "mike",
+   "text": "So I found a faster plan.",
+   "expr": "smug",
+   "pose": "phone",
+   "turn": 0.2,
+   "punch": true
+  },
+  {
+   "scene": "clinic",
+   "speaker": "doc",
+   "text": "Welcome to Looksmaxx Underground. Cash only.",
+   "expr": "smug",
+   "pose": "explain",
+   "shot": {
+    "type": "medium",
+    "on": "doc"
+   },
+   "react": {
+    "mike": {
+     "expr": "panicked",
+     "delay": 1.2
+    }
+   }
+  },
+  {
+   "scene": "clinic",
+   "speaker": "mike",
+   "text": "Fix everything! She lands in twenty-nine days!",
+   "expr": "panicked",
+   "pose": "explain",
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "scene": "clinic",
+   "speaker": "doc",
+   "text": "Say no more. Lie down.",
+   "expr": "smug",
+   "pose": "thumbsUp",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "end",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "after",
+   "speaker": "mike",
+   "text": "Whoa! My jaw could cut glass!",
+   "expr": "happy",
+   "pose": "touchJaw",
+   "jump": true,
+   "punch": true,
+   "stamp": {
+    "text": "2 HOURS LATER",
+    "color": "#e0a100",
+    "dur": 1.4,
+    "sfx": "sparkle"
+   }
+  },
+  {
+   "scene": "after",
+   "speaker": "mike",
+   "text": "Wait. You only did my jawline.",
+   "expr": "shocked",
+   "pose": "clutchChest",
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "scene": "after",
+   "speaker": "doc",
+   "text": "That's the only thing we do here.",
+   "expr": "neutral",
+   "pose": "shrug",
+   "react": {
+    "mike": {
+     "expr": "angry",
+     "delay": 1.0
+    }
+   }
+  },
+  {
+   "scene": "after",
+   "speaker": "doc",
+   "text": "Jawlines only. Read the sign.",
+   "expr": "smug",
+   "pose": "point",
+   "shot": {
+    "type": "medium",
+    "on": "doc"
+   },
+   "punch": true,
+   "sfx": [
+    {
+     "name": "boing",
+     "at": "end",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "after",
+   "speaker": "mike",
+   "text": "I paid my whole rent for a chin?!",
+   "expr": "angry",
+   "pose": "explain",
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true,
+   "punch": true
+  },
+  {
+   "scene": "after",
+   "speaker": "mike",
+   "text": "Give me a refund or I trash this place!",
+   "expr": "angry",
+   "pose": "tantrum",
+   "jump": true,
+   "hold": true,
+   "shot": {
+    "type": "two"
+   },
+   "sfx": [
+    {
+     "name": "crash",
+     "at": "end",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "scene": "trashed",
+   "speaker": "doc",
+   "text": "Security! You're banned! Forever!",
+   "expr": "angry",
+   "pose": "point",
+   "punch": true,
+   "react": {
+    "mike": {
+     "expr": "shocked",
+     "pose": "armsUp",
+     "delay": 0.1
+    }
+   },
+   "sfx": [
+    {
+     "name": "crash",
+     "at": "start",
+     "vol": 0.5
+    }
+   ],
+   "pauseBefore": 1.3
+  },
+  {
+   "scene": "street",
+   "speaker": "dev",
+   "text": "Bro... you look like a thumb with a jawline.",
+   "expr": "smug",
+   "pose": "point",
+   "stamp": {
+    "text": "BANNED 🚫",
+    "color": "#ff3b4e",
+    "at": -0.25,
+    "dur": 1.6,
+    "sfx": "thud"
+   },
+   "react": {
+    "mike": {
+     "expr": "sad",
+     "pose": "idle",
+     "jump": true,
+     "delay": 0
+    }
+   },
+   "pauseBefore": 0.8
+  },
+  {
+   "scene": "street",
+   "speaker": "mike",
+   "text": "Twenty-nine days, Dev. I'm broke and half handsome.",
+   "expr": "panicked",
+   "pose": "panicHead",
+   "jump": true,
+   "hold": true,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true,
+   "punch": true
+  }
+ ],
+ "freeze": {
+  "mike": {
+   "expr": "panicked",
+   "pose": "panicHead"
+  }
+ },
+ "optionA": "BACK TO THE GYM. FOR REAL THIS TIME 💪",
+ "optionB": "LET A GUY NAMED TONY FIX HIS TEETH 🦷",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 3",
+ "musicVolume": 0.1
+}

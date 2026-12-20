@@ -4,8 +4,8 @@ import {loadFont} from '@remotion/fonts';
 import {Actor, ActorKey} from './rig/Actor';
 import {CharacterDesign, DESIGNS} from './rig/designs';
 import {clamp01, easeInOut} from './rig/library';
-import {Background, BackgroundName, SceneShade} from './scenes/Backgrounds';
-import {ChoiceEndCard, SeriesBadge, Subtitles, TimedWord} from './ui/Overlays';
+import {Background, BackgroundName, BackgroundVariant, SceneShade} from './scenes/Backgrounds';
+import {ChoiceEndCard, SeriesBadge, Stamps, Subtitles, TimedWord} from './ui/Overlays';
 
 loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
 loadFont({family: 'Anton', url: staticFile('fonts/Anton.woff2'), weight: '400'});
@@ -17,8 +17,8 @@ export type Shot =
   | {type: 'medium'; on: string}
   | {type: 'close'; on: string};
 
-export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1};
-export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; actors: Placement[]; shot?: Shot};
+export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign};
+export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; shot?: Shot};
 export type EpisodeLine = {speaker: string; text: string; start: number; end: number; shot?: Shot; cut?: boolean};
 export type Episode = {
   slug: string;
@@ -36,6 +36,7 @@ export type Episode = {
   words: TimedWord[];
   sfx: {f: number; name: string; vol?: number}[];
   punches?: number[];
+  stamps?: {f: number; text: string; color?: string; dur?: number; y?: number}[];
   music?: string;
   musicVolume?: number;
   vo: string;
@@ -122,7 +123,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
     <AbsoluteFill style={{backgroundColor: '#111'}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <g transform={worldTransform}>
-          <Background name={scene.background} t={f / fps} />
+          <Background name={scene.background} variant={scene.variant} t={f / fps} />
           {scene.actors.map((p, i) => {
             const c = ep.cast[p.id];
             const spk = ep.words.filter((w) => w.speaker === p.id);
@@ -130,7 +131,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
             return (
               <g key={p.id} transform={`translate(${p.x} ${p.y ?? FEET_Y}) scale(${(p.facing ?? 1) * (p.scale ?? 1)} ${p.scale ?? 1})`}>
                 <Actor
-                  design={design(c.design)}
+                  design={design(p.design ?? c.design)}
                   keys={ep.keys[p.id] ?? []}
                   frame={f}
                   speech={spk.map((w) => ({start: w.start, end: w.end, text: w.word}))}
@@ -148,6 +149,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
       {/* scene-cut flash */}
       {f - scene.from < 2 && scene.from > 0 && !frozen ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
       <AbsoluteFill style={{filter: frozen ? 'none' : undefined}} />
+      <Stamps stamps={ep.stamps ?? []} hideFrom={ep.freezeFrame} />
       <Subtitles words={ep.words} hideFrom={ep.freezeFrame} />
       <ChoiceEndCard freezeFrame={ep.freezeFrame} hero={ep.hero} optionA={ep.optionA} optionB={ep.optionB} cta={ep.cta} nextPart={ep.nextPart} />
       <SeriesBadge series={ep.series} part={ep.part} />

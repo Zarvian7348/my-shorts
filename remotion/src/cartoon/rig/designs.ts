@@ -1,7 +1,7 @@
 // Character designs: pure data, so a new character is a new entry here (or inline in episode.json).
 
 export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick';
-export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat';
+export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat' | 'tank';
 export type BodyType = 'slim' | 'average' | 'chubby';
 
 export type CharacterDesign = {
@@ -15,7 +15,7 @@ export type CharacterDesign = {
   eye: string;
   hair: {style: HairStyle; color: string; shade: string; greasy?: boolean};
   top: {style: TopStyle; color: string; shade: string; accent?: string};
-  bottom: {color: string; shade: string};
+  bottom: {color: string; shade: string; style?: 'pants' | 'shorts'};
   shoes: string;
   extras?: {
     stubble?: boolean;
@@ -32,6 +32,8 @@ export type CharacterDesign = {
     headMirror?: boolean; // doctor's head mirror
     bandage?: boolean; // plaster on the cheek
     sparkleJaw?: boolean; // little shine sparkle on the jawline
+    sweatband?: string; // headband colour
+    whistle?: boolean; // coach whistle on a cord
   };
 };
 
@@ -66,6 +68,51 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     bottom: {color: '#3b4252', shade: '#2b303c'},
     shoes: '#e9e4da',
     extras: {stain: true, stink: true, bandage: true, sparkleJaw: true},
+  },
+  // Part 3 gym stages. Teeth are yellow from years of energy drinks (the Part 3 cliffhanger).
+  mikeGym: {
+    id: 'mikeGym',
+    name: 'Mike',
+    body: 'chubby',
+    jaw: 'chiseled',
+    teeth: '#e6cf4f',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912', greasy: true},
+    top: {style: 'tank', color: '#9aa3ad', shade: '#7b848e'},
+    bottom: {color: '#2b2f3a', shade: '#1e212a', style: 'shorts'},
+    shoes: '#e9e4da',
+    extras: {stink: true, sweatband: '#e2483d', stain: true},
+  },
+  // Day 21: slimmer, hair washed, stink gone, stubble shaved. Still yellow teeth.
+  mikeFit: {
+    id: 'mikeFit',
+    name: 'Mike',
+    body: 'average',
+    jaw: 'chiseled',
+    teeth: '#e6cf4f',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tank', color: '#2f7cf6', shade: '#2361c4'},
+    bottom: {color: '#2b2f3a', shade: '#1e212a', style: 'shorts'},
+    shoes: '#f4f4f4',
+    extras: {sweatband: '#ffffff', sparkleJaw: true},
+  },
+  devCoach: {
+    id: 'devCoach',
+    name: 'Dev',
+    body: 'average',
+    skin: '#a8714f',
+    skinShade: '#8a5a3d',
+    eye: '#2a1a10',
+    hair: {style: 'short', color: '#16110e', shade: '#0b0807'},
+    top: {style: 'tee', color: '#e2483d', shade: '#b8362d'},
+    bottom: {color: '#2f5d8a', shade: '#244a6e', style: 'shorts'},
+    shoes: '#f4f4f4',
+    extras: {glasses: true, whistle: true},
   },
   // Dr. Max, the "Looksmaxx Underground" clinic doctor
   doc: {

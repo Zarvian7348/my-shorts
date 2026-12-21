@@ -3,7 +3,7 @@ import {OUTLINE} from '../rig/designs';
 
 // All backgrounds are drawn in a 1080x1920 world. Floor/ground line is around y=1330,
 // characters stand with their feet around y=1700-1760.
-export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic';
+export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym';
 export type BackgroundVariant = 'normal' | 'trashed';
 
 const O = {stroke: OUTLINE, strokeWidth: 6, strokeLinejoin: 'round' as const};
@@ -398,10 +398,70 @@ const Clinic: React.FC<{t: number; trashed: boolean}> = ({t, trashed}) => {
   );
 };
 
+const Gym: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <rect width={1080} height={1920} fill="#3a4152" />
+    <rect width={1080} height={1330} fill="#d9dde3" />
+    <rect y={0} width={1080} height={120} fill="#2b303c" />
+    {[180, 540, 900].map((x) => (
+      <g key={x}>
+        <rect x={x - 120} y={110} width={240} height={18} rx={9} fill="#f6fbff" />
+        <ellipse cx={x} cy={180} rx={260} ry={90} fill="#ffffff" opacity={0.25} />
+      </g>
+    ))}
+    {/* accent stripe */}
+    <rect y={860} width={1080} height={70} fill="#ff5a3c" />
+    <rect y={930} width={1080} height={16} fill="#ffd400" />
+    {/* mirror wall */}
+    <rect x={40} y={250} width={600} height={560} rx={8} fill="#bcd8e6" {...O} strokeWidth={8} />
+    {[200, 380].map((x) => <line key={x} x1={x} y1={250} x2={x} y2={810} stroke="#9cbccc" strokeWidth={5} />)}
+    <path d="M 90 320 L 190 290 M 90 370 L 240 320 M 420 330 L 520 300" stroke="#fff" strokeWidth={12} opacity={0.55} strokeLinecap="round" />
+    {/* poster */}
+    <g transform="rotate(3 850 470)">
+      <rect x={700} y={270} width={300} height={400} fill="#1d1b24" {...O} />
+      <text x={850} y={380} textAnchor="middle" fontFamily="Anton" fontSize={70} fill="#ffd400">NO PAIN</text>
+      <text x={850} y={470} textAnchor="middle" fontFamily="Anton" fontSize={70} fill="#ffffff">NO</text>
+      <text x={850} y={560} textAnchor="middle" fontFamily="Anton" fontSize={70} fill="#ff5a3c">GAIN</text>
+      <path d="M 760 610 h 180" stroke="#ffd400" strokeWidth={10} />
+    </g>
+    {/* dumbbell rack */}
+    <rect x={60} y={1080} width={460} height={24} rx={8} fill="#555c68" {...O} strokeWidth={4} />
+    <rect x={80} y={1100} width={20} height={230} fill="#555c68" />
+    <rect x={480} y={1100} width={20} height={230} fill="#555c68" />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <g key={i}>
+        <rect x={100 + i * 80} y={1050} width={60} height={14} fill="#8a8f96" />
+        <rect x={92 + i * 80} y={1034 - i * 3} width={18} height={46 + i * 6} rx={5} fill="#2b2d36" {...O} strokeWidth={3} />
+        <rect x={150 + i * 80} y={1034 - i * 3} width={18} height={46 + i * 6} rx={5} fill="#2b2d36" {...O} strokeWidth={3} />
+      </g>
+    ))}
+    {/* water cooler */}
+    <rect x={900} y={1000} width={110} height={330} rx={10} fill="#eef2f6" {...O} />
+    <path d="M 915 1000 Q 915 900 955 890 Q 995 900 995 1000 Z" fill="#8fd3ff" opacity={0.85} {...O} strokeWidth={4} />
+    <rect x={940} y={1080} width={30} height={14} rx={4} fill="#2f7cf6" />
+    {/* rubber floor */}
+    <rect y={1330} width={1080} height={590} fill="#3a4152" />
+    {Array.from({length: 6}).map((_, i) => (
+      <line key={i} x1={0} y1={1400 + i * 100} x2={1080} y2={1400 + i * 100} stroke="#323848" strokeWidth={6} />
+    ))}
+    {Array.from({length: 6}).map((_, i) => (
+      <line key={`v${i}`} x1={i * 200 + 60} y1={1330} x2={i * 200 - 60} y2={1920} stroke="#323848" strokeWidth={6} />
+    ))}
+    {/* kettlebell + plate */}
+    <g transform="translate(980 1560)">
+      <path d="M -30 -40 Q 0 -80 30 -40" stroke="#2b2d36" strokeWidth={14} fill="none" />
+      <circle r={46} fill="#2b2d36" {...O} strokeWidth={4} />
+    </g>
+    <ellipse cx={90} cy={1600} rx={70} ry={26} fill="#1f232d" {...O} strokeWidth={4} />
+    <rect y={1318} width={1080} height={20} fill="#2b303c" />
+  </g>
+);
+
 export const Background: React.FC<{name: BackgroundName; t: number; variant?: BackgroundVariant}> = ({name, t, variant}) => (
   <g>
     <Defs />
     {name === 'clinic' && <Clinic t={t} trashed={variant === 'trashed'} />}
+    {name === 'gym' && <Gym t={t} />}
     {name === 'bedroom' && <Bedroom t={t} />}
     {name === 'bathroom' && <Bathroom t={t} />}
     {name === 'cafe' && <Cafe t={t} />}

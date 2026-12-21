@@ -10,7 +10,8 @@ export type ExpressionName =
   | 'shocked'
   | 'tired'
   | 'sad'
-  | 'angry';
+  | 'angry'
+  | 'grin';
 
 /** Numeric face parameters: every expression is a point in this space, so any two blend smoothly. */
 export type FaceParams = {
@@ -36,10 +37,11 @@ export const EXPRESSIONS: Record<ExpressionName, FaceParams> = {
   shocked: {browAngle: 12, browY: -26, eyeOpen: 1.3, pupil: 0.55, smile: -0.2, mouthW: 20, mouthOpen: 0.85, sweat: 0.4, blush: 0, bags: 0, lidTilt: 0},
   tired: {browAngle: 8, browY: 6, eyeOpen: 0.45, pupil: 0.95, smile: -0.25, mouthW: 26, mouthOpen: 0.05, sweat: 0, blush: 0, bags: 1, lidTilt: 4},
   sad: {browAngle: 20, browY: -2, eyeOpen: 0.8, pupil: 1.15, smile: -0.8, mouthW: 26, mouthOpen: 0, sweat: 0, blush: 0, bags: 0.3, lidTilt: -4},
+  grin: {browAngle: 4, browY: -10, eyeOpen: 0.85, pupil: 1.05, smile: 1, mouthW: 50, mouthOpen: 0.42, sweat: 0, blush: 0.2, bags: 0, lidTilt: 0},
   angry: {browAngle: -24, browY: 8, eyeOpen: 0.85, pupil: 0.85, smile: -0.6, mouthW: 32, mouthOpen: 0.2, sweat: 0, blush: 0.25, bags: 0, lidTilt: -6},
 };
 
-export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp';
+export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell';
 
 export type PoseName =
   | 'idle'
@@ -57,7 +59,9 @@ export type PoseName =
   | 'thumbsUp'
   | 'hips'
   | 'tantrum'
-  | 'touchJaw';
+  | 'touchJaw'
+  | 'lift'
+  | 'flex';
 
 type ArmTarget = {x: number; y: number; hand: HandShape; front?: boolean; handRot?: number};
 /** L arm = screen-left side of a character facing the camera (x < 0); R = screen-right side (x > 0).
@@ -120,6 +124,17 @@ export const POSES: Record<PoseName, Pose> = {
     R: {x: 230, y: -760, hand: 'fist'},
     shoulderLift: 16, headTilt: 0, lean: 0,
     wiggle: {arm: 'both', ax: 70, ay: 90, hz: 5.5},
+  },
+  lift: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 170, y: -470, hand: 'dumbbell'},
+    shoulderLift: 4, headTilt: -4, lean: -2,
+    wiggle: {arm: 'R', ax: 10, ay: 120, hz: 0.9},
+  },
+  flex: {
+    L: {x: -200, y: -760, hand: 'fist'},
+    R: {x: 200, y: -760, hand: 'fist'},
+    shoulderLift: 10, headTilt: 3, lean: 0,
   },
   touchJaw: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 70, y: -640, hand: 'open', front: true}, shoulderLift: 0, headTilt: 8, lean: 1},
   thumbsUp: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 190, y: -560, hand: 'thumbsUp', handRot: -170}, shoulderLift: 0, headTilt: 5, lean: 3},

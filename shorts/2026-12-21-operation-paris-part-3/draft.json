@@ -1,0 +1,51 @@
+{
+  "slug": "2026-12-21-operation-paris-part-3",
+  "series": "OPERATION PARIS",
+  "part": "PART 3",
+  "nextPart": "PART 4",
+  "hero": "mike",
+  "heroName": "Mike",
+  "seed": 3,
+  "cast": {
+    "mike":  {"design": "mikeGym",  "name": "Mike",  "voice": "en_US-ryan-high",  "lengthScale": 0.86, "expr": "happy", "pose": "idle"},
+    "dev":   {"design": "devCoach", "name": "Dev",   "voice": "en_US-joe-medium", "lengthScale": 0.86, "expr": "smug"},
+    "chloe": {"design": "chloe",    "name": "Chloé", "voice": "en_US-amy-medium", "lengthScale": 0.88, "expr": "flirty", "pose": "phone"}
+  },
+  "scenes": [
+    {"id": "gym",     "background": "gym",      "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "dev", "x": 790, "facing": -1, "scale": 0.97}], "shot": {"type": "medium", "on": "mike"}},
+    {"id": "gym9",    "background": "gym",      "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "dev", "x": 790, "facing": -1, "scale": 0.97}], "shot": {"type": "medium", "on": "mike"}},
+    {"id": "mirror",  "background": "bathroom", "actors": [{"id": "mike", "x": 340, "facing": 1, "design": "mikeFit"}, {"id": "dev", "x": 800, "facing": -1, "scale": 0.97}], "shot": {"type": "medium", "on": "mike"}},
+    {"id": "paris",   "background": "cafe",     "actors": [{"id": "chloe", "x": 560, "facing": 1}], "shot": {"type": "medium", "on": "chloe"}},
+    {"id": "mirror2", "background": "bathroom", "actors": [{"id": "mike", "x": 340, "facing": 1, "design": "mikeFit"}, {"id": "dev", "x": 800, "facing": -1, "scale": 0.97}], "shot": {"type": "close", "on": "mike"}}
+  ],
+  "lines": [
+    {"scene": "gym", "speaker": "mike", "text": "You guys picked A! Back to the gym. For real this time.", "expr": "happy", "pose": "flex", "turn": 0, "look": [0, 0],
+     "stamp": {"text": "YOU PICKED A ✅", "color": "#2f7cf6", "sfx": "ding", "dur": 2.2}},
+    {"scene": "gym", "speaker": "dev", "text": "Alright, champ. One push-up. Let's go.", "expr": "smug", "pose": "explain", "shot": {"type": "two"}, "react": {"mike": {"expr": "panicked", "turn": 0.35, "look": [0.4, 0], "delay": 1.4}}},
+    {"scene": "gym", "speaker": "mike", "text": "I see a light, Dev.", "expr": "tired", "pose": "facepalm", "sfx": [{"name": "slide_down", "at": "end", "vol": 0.4}]},
+    {"scene": "gym", "speaker": "dev", "text": "We haven't started yet.", "expr": "neutral", "pose": "shrug", "punch": true, "sfx": [{"name": "boing", "at": "end", "vol": 0.4}]},
+
+    {"scene": "gym9", "speaker": "mike", "text": "Day nine. I dream about pizza. In color.", "expr": "sad", "pose": "lift", "hold": true,
+     "stamp": {"text": "DAY 9", "color": "#e0a100", "dur": 1.3, "sfx": "pop"}},
+    {"scene": "gym9", "speaker": "dev", "text": "Ten more reps and you get a crouton.", "expr": "smug", "pose": "point", "shot": {"type": "two"}, "punch": true},
+
+    {"scene": "mirror", "speaker": "mike", "text": "Day twenty-one. The stink lines are gone!", "expr": "happy", "pose": "armsUp", "jump": true,
+     "stamp": {"text": "DAY 21", "color": "#2fbf71", "dur": 1.3, "sfx": "sparkle"}},
+    {"scene": "mirror", "speaker": "dev", "text": "Bro... you actually look decent.", "expr": "shocked", "pose": "clutchChest", "shot": {"type": "two"}, "react": {"mike": {"expr": "smug", "delay": 1.0}}},
+    {"scene": "mirror", "speaker": "mike", "text": "Decent? I look like a whole snack!", "expr": "grin", "pose": "flex", "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true, "sfx": [{"name": "sparkle", "at": "start", "vol": 0.4}]},
+    {"scene": "mirror", "speaker": "dev", "text": "Why are your teeth highlighter yellow?", "expr": "shocked", "pose": "point", "shot": {"type": "two"}, "cut": true, "punch": true,
+     "sfx": [{"name": "scratch", "at": "start", "vol": 0.55}], "react": {"mike": {"expr": "shocked", "pose": "clutchChest", "jump": true, "delay": 0.3}}},
+    {"scene": "mirror", "speaker": "mike", "text": "Twenty years of energy drinks, Dev.", "expr": "sad", "pose": "facepalm", "sfx": [{"name": "sting", "at": "end", "vol": 0.45}]},
+
+    {"scene": "paris", "speaker": "chloe", "text": "Mike! FaceTime tonight? I want to see that smile!", "expr": "flirty", "pose": "phone", "hold": true, "sfx": [{"name": "buzz", "at": "start", "vol": 0.5}]},
+
+    {"scene": "mirror2", "speaker": "mike", "text": "She wants to see my smile?!", "expr": "panicked", "pose": "panicHead", "jump": true, "punch": true, "sfx": [{"name": "scratch", "at": "start", "vol": 0.5}]},
+    {"scene": "mirror2", "speaker": "dev", "text": "Strips take a week. Tony's free tonight.", "expr": "smug", "pose": "explain", "shot": {"type": "two"}},
+    {"scene": "mirror2", "speaker": "mike", "text": "Tony fixes cars, Dev!", "expr": "shocked", "pose": "armsUp", "jump": true, "hold": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true}
+  ],
+  "freeze": {"mike": {"expr": "shocked", "pose": "armsUp"}},
+  "optionA": "WHITENING STRIPS + DIM THE LIGHTS 🕯️",
+  "optionB": "LET TONY THE MECHANIC FIX HIS TEETH 🔧",
+  "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 4",
+  "musicVolume": 0.1
+}

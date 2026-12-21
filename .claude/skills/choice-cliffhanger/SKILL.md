@@ -18,10 +18,10 @@ If the user gives a premise, characters, names or options, use them. Otherwise c
 ```
 remotion/src/cartoon/
   rig/library.ts       expressions, poses, blending math, 2-bone IK, deterministic blinks
-  rig/designs.ts       character designs (data): mike, mikeJaw, mikeGlowUp, chloe, dev, doc, and body types
+  rig/designs.ts       character designs (data): mike → mikeJaw → mikeGym → mikeFit → mikeGlowUp (glow-up stages), chloe, dev, devCoach, doc
   rig/Character.tsx    the layered SVG rig: body, IK arms, hands, head, eyes/lids, brows, mouth, hair, props
   rig/Actor.tsx        timeline keys → per-frame rig state; lip sync from the character's own audio track
-  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport | clinic (+ variant "trashed")
+  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport | clinic (+ variant "trashed") | gym
   ui/Overlays.tsx      SeriesBadge, Subtitles, Stamps, ChoiceEndCard
   CartoonCliffhanger.tsx   the episode composition, driven entirely by episode.json
   RigPreview.tsx       turntable of every expression and pose (for checking rig changes)
@@ -68,7 +68,7 @@ Each character is a layered SVG puppet. Its feet are at local (0, 0), and it sta
 long hair (back) → legs and shoes → torso (gradient shading, outfit details) → arms behind → neck, ears, head → face (eyes, lids, brows, nose, mouth, blush, stubble) → hair (front, with follow-through) → accessories (beret, glasses) → arms in front (facepalm, phone, hands on head) → FX (sweat drops, stink lines).
 
 - **Outfits and designs** are data in `designs.ts`: `body` (slim / average / chubby), skin, eyes, hair style (messy / long / bob / short / bun / bald), top style (hoodie / tee / stripes / blazer / dress), bottoms, shoes and extras (stubble, stain, stink, beret, glasses, lipstick, lashes, earrings, freckles, chain). To make a new character, add a design. Give it a distinct silhouette and colour, so viewers can tell characters apart at a glance.
-- **Expressions** (`EXPRESSIONS`): neutral, happy, flirty, smug, panicked, shocked, tired, sad, angry. Each one is a point in a numeric face space (brow angle/height, eye openness, pupil size, smile, mouth width and rest opening, sweat, blush, eye bags, lid tilt). Changes blend over 6 frames, so they never pop.
+- **Expressions** (`EXPRESSIONS`): neutral, happy, grin (big open smile that shows the teeth), flirty, smug, panicked, shocked, tired, sad, angry. Each one is a point in a numeric face space (brow angle/height, eye openness, pupil size, smile, mouth width and rest opening, sweat, blush, eye bags, lid tilt). Changes blend over 6 frames, so they never pop.
   - *happy*: raised brows, crescent eyes, blush, wide smile.
   - *panicked*: worried brows, tiny pupils, sweat drops.
   - *shocked*: brows way up, wide eyes, O-mouth (pair it with `jump`).
@@ -76,9 +76,9 @@ long hair (back) → legs and shoes → torso (gradient shading, outfit details)
 - **Blinking:** automatic, deterministic per character, every 2–4.5 s, sometimes a double blink. Never keyed by hand.
 - **Mouth flap and lip sync:** `Actor` reads the character's own track (`track_<id>.wav`) with `useAudioData`. Low-band energy opens the jaw, and the high/low ratio chooses a wide "E" or round "O" shape. The audio is gated to that character's word timings. Without a track, it falls back to syllable-timed flapping from `words`.
 - **Arms:** a 2-bone IK chain (shoulder → elbow → hand), so a pose is just two hand targets. Pose changes interpolate the targets along a lifted arc over 9 frames, which reads as a real gesture instead of a slide. Hands: open, fist, point, phone, thumbsUp.
-- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips, tantrum (flailing fists), touchJaw. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
+- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips, tantrum (flailing fists), touchJaw, lift (dumbbell curl), flex. Hands also include `dumbbell`. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
 - **Idle life (always on):** breathing, slow sway, a talk bob and nod, glance-aways, and hair follow-through. `jump` adds anticipation, stretch and a squash on landing.
-- **Look changes mid-episode:** a scene's actor can override the cast design (`{"id": "mike", "design": "mikeJaw"}`), so a transformation lands on a scene cut. Design fields for glow-up steps: `jaw` (round / chiseled), `teeth` (colour), and extras such as `bandage`, `sparkleJaw`, `mustache`, `headMirror`, `chain`.
+- **Look changes mid-episode:** a scene's actor can override the cast design (`{"id": "mike", "design": "mikeJaw"}`), so a transformation lands on a scene cut. Design fields for glow-up steps: `body`, `jaw` (round / chiseled), `teeth` (colour; yellow `#e6cf4f`), `hair.greasy`, `top.style` (… / labcoat / tank), `bottom.style` (pants / shorts), and extras such as `stink`, `stubble`, `bandage`, `sparkleJaw`, `sweatband`, `whistle`, `mustache`, `headMirror`, `chain`. **Each new part adds a stage design** (copy the previous stage, then change what this episode fixes), so the glow-up is visible part by part.
 - **Fourth wall:** set `"turn": 0, "look": [0, 0]` on a line, and the character talks straight to camera (use this for the "You guys picked A!" opener).
 - **Facing:** `facing: -1` mirrors a character. Two characters in a scene face each other: the left one `1`, the right one `-1`. `turn` (default 0.35) slides the face toward the facing side for a 3/4 look.
 

@@ -76,6 +76,16 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 30, 30, side * 30, 52, 12, 'w2')}
       </g>
     );
+  if (shape === 'dumbbell')
+    return (
+      <g>
+        <rect x={-62} y={14} width={124} height={16} rx={6} fill="#8a8f96" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={-74} y={-8} width={26} height={60} rx={6} fill="#2b2d36" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={48} y={-8} width={26} height={60} rx={6} fill="#2b2d36" stroke={OUTLINE} strokeWidth={4} />
+        {palm}
+        <path d="M -14 22 Q -8 16 -2 22 M 2 22 Q 8 16 14 22" stroke={shade} strokeWidth={3} fill="none" />
+      </g>
+    );
   // fist
   return (
     <g>
@@ -129,7 +139,7 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
         ) : (
           <>
             <Capsule d={`${upper} L ${hand.x} ${hand.y}`} w={40} color={D.skin} />
-            <Capsule d={`M ${s.x} ${s.y} L ${sleeveEnd.x} ${sleeveEnd.y}`} w={56} color={D.top.color} />
+            {D.top.style !== 'tank' && <Capsule d={`M ${s.x} ${s.y} L ${sleeveEnd.x} ${sleeveEnd.y}`} w={56} color={D.top.color} />}
             {D.top.style === 'stripes' && (
               <path d={`M ${s.x} ${s.y} L ${sleeveEnd.x} ${sleeveEnd.y}`} stroke={D.top.accent} strokeWidth={56} strokeDasharray="10 14" opacity={0.85} />
             )}
@@ -378,11 +388,19 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
         <g>
           {[-1, 1].map((sd) => (
             <g key={sd}>
-              <Capsule d={`M ${sd * B.legGap} -300 L ${sd * (B.legGap + 4)} -40`} w={sd < 0 ? 78 : 76} color={D.bottom.color} />
+              {D.bottom.style === 'shorts' ? (
+                <>
+                  <Capsule d={`M ${sd * B.legGap} -300 L ${sd * (B.legGap + 4)} -40`} w={56} color={D.skin} />
+                  <Capsule d={`M ${sd * B.legGap} -300 L ${sd * (B.legGap + 2)} -175`} w={84} color={D.bottom.color} />
+                  <rect x={sd * (B.legGap + 4) - 30} y={-78} width={60} height={26} rx={8} fill="#f4f4f4" stroke={OUTLINE} strokeWidth={4} />
+                </>
+              ) : (
+                <Capsule d={`M ${sd * B.legGap} -300 L ${sd * (B.legGap + 4)} -40`} w={sd < 0 ? 78 : 76} color={D.bottom.color} />
+              )}
               <ellipse cx={sd * (B.legGap + 14)} cy={-22} rx={58} ry={26} fill={D.shoes} stroke={OUTLINE} strokeWidth={5} />
             </g>
           ))}
-          <path d={`M ${B.legGap + 30} -290 L ${B.legGap + 34} -60`} stroke={D.bottom.shade} strokeWidth={14} opacity={0.6} />
+          {D.bottom.style !== 'shorts' && <path d={`M ${B.legGap + 30} -290 L ${B.legGap + 34} -60`} stroke={D.bottom.shade} strokeWidth={14} opacity={0.6} />}
         </g>
 
         <g transform={`translate(0 ${S.bob}) scale(1 ${S.squash})`} style={{transformOrigin: '0px 0px'}}>
@@ -432,6 +450,20 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             </g>
             {D.top.style !== 'hoodie' && D.top.style !== 'blazer' && (
               <path d={`M -44 ${top + 2} Q 0 ${top + 36} 44 ${top + 2}`} stroke={OUTLINE} strokeWidth={5} fill={D.skin} />
+            )}
+            {D.top.style === 'tank' && (
+              <>
+                <path d={`M -58 ${top + 2} Q 0 ${top + 80} 58 ${top + 2} Z`} fill={D.skin} stroke={OUTLINE} strokeWidth={5} />
+                {[-1, 1].map((sd) => (
+                  <path key={sd} d={`M ${sd * (sw - 6)} ${top + 30} Q ${sd * (sw - 40)} ${top + 90} ${sd * (sw - 10)} ${top + 150}`} stroke={D.top.shade} strokeWidth={8} fill="none" />
+                ))}
+              </>
+            )}
+            {D.extras?.whistle && (
+              <g>
+                <path d={`M -34 ${top + 4} L 0 ${top + 110} L 34 ${top + 4}`} stroke="#222" strokeWidth={4} fill="none" />
+                <rect x={-20} y={top + 104} width={40} height={24} rx={10} fill="#c9ced6" stroke={OUTLINE} strokeWidth={4} />
+              </g>
             )}
             {D.extras?.chain && <path d={`M -40 ${top + 6} Q 0 ${top + 70} 40 ${top + 6}`} stroke="#e8c14a" strokeWidth={7} fill="none" />}
           </g>
@@ -515,6 +547,9 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             {mOpen >= 0.06 && (
               <g clipPath={`url(#${g('mouth')})`}>
                 <rect x={hx + fx - 60} y={mouthY + topC - 30} width={120} height={30 + 12 + mOpen * 4} fill={D.teeth ?? '#fff'} />
+                {[-30, -15, 0, 15, 30].map((dx) => (
+                  <line key={dx} x1={hx + fx + dx} y1={mouthY + topC - 10} x2={hx + fx + dx} y2={mouthY + topC + 12 + mOpen * 4} stroke={D.teeth ? '#b39a2c' : '#d8d8d8'} strokeWidth={2.5} />
+                ))}
                 <ellipse cx={hx + fx} cy={mouthY + botC * 0.78} rx={mW * 0.65} ry={18} fill="#e46b7c" />
               </g>
             )}
@@ -541,6 +576,14 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             )}
 
             <g transform={`rotate(${S.hairLag} ${hx} ${hy - 100})`}>{hairFront()}</g>
+            {D.extras?.sweatband && (
+              <path
+                d={`M ${hx - B.headRx + 8} ${hy - 92} Q ${hx} ${hy - 126} ${hx + B.headRx - 8} ${hy - 92} L ${hx + B.headRx - 2} ${hy - 66} Q ${hx} ${hy - 100} ${hx - B.headRx + 2} ${hy - 66} Z`}
+                fill={D.extras.sweatband}
+                stroke={OUTLINE}
+                strokeWidth={5}
+              />
+            )}
             {D.extras?.headMirror && (
               <g>
                 <path d={`M ${hx - B.headRx + 4} ${hy - 70} Q ${hx} ${hy - 104} ${hx + B.headRx - 4} ${hy - 70}`} stroke="#2b2d36" strokeWidth={12} fill="none" />

@@ -76,6 +76,15 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 30, 30, side * 30, 52, 12, 'w2')}
       </g>
     );
+  if (shape === 'wrench')
+    return (
+      <g>
+        <rect x={-9} y={20} width={18} height={110} rx={6} fill="#a9b0b8" stroke={OUTLINE} strokeWidth={4} />
+        <path d="M -26 128 a 26 26 0 1 0 52 0 l -10 0 l 0 14 l -32 0 l 0 -14 Z" fill="#a9b0b8" stroke={OUTLINE} strokeWidth={4} />
+        {palm}
+        <path d="M -14 22 Q -8 16 -2 22 M 2 22 Q 8 16 14 22" stroke={shade} strokeWidth={3} fill="none" />
+      </g>
+    );
   if (shape === 'dumbbell')
     return (
       <g>
@@ -212,13 +221,13 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             strokeLinecap="round"
           />
         )}
-        {F.bags > 0.02 && (
+        {Math.max(F.bags, D.extras?.eyeBags ? 0.95 : 0) > 0.02 && (
           <path
             d={`M ${ex - rx * 0.8} ${eyeY + ry + 6} Q ${ex} ${eyeY + ry + 18} ${ex + rx * 0.8} ${eyeY + ry + 6}`}
             stroke="#8b5e83"
             strokeWidth={5}
             fill="none"
-            opacity={F.bags * 0.8}
+            opacity={Math.max(F.bags, D.extras?.eyeBags ? 0.95 : 0) * 0.8}
             strokeLinecap="round"
           />
         )}
@@ -432,6 +441,17 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                   <circle cx={0} cy={-380} r={7} fill="#c9a24a" />
                 </>
               )}
+              {D.extras?.overalls && (
+                <>
+                  <rect x={-ww * 0.62} y={-470} width={ww * 1.24} height={200} fill={D.extras.overalls} stroke={OUTLINE} strokeWidth={4} />
+                  <rect x={-62} y={top + 70} width={124} height={140} rx={8} fill={D.extras.overalls} stroke={OUTLINE} strokeWidth={4} />
+                  <line x1={-50} y1={top + 76} x2={-sw + 30} y2={top + 4} stroke={D.extras.overalls} strokeWidth={22} />
+                  <line x1={50} y1={top + 76} x2={sw - 30} y2={top + 4} stroke={D.extras.overalls} strokeWidth={22} />
+                  {[-50, 50].map((x) => <circle key={x} cx={x} cy={top + 80} r={9} fill="#e8c14a" stroke={OUTLINE} strokeWidth={3} />)}
+                  <rect x={-34} y={top + 110} width={68} height={50} rx={6} fill="none" stroke="#1f3f60" strokeWidth={4} />
+                  <path d="M 20 -420 q 30 10 50 -6" stroke="#3a3a3a" strokeWidth={10} opacity={0.5} fill="none" strokeLinecap="round" />
+                </>
+              )}
               {D.top.style === 'labcoat' && (
                 <>
                   <path d={`M -40 ${top} L 0 -470 L 40 ${top} Z`} fill={D.top.accent} />
@@ -513,6 +533,12 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
               stubble.map((p, i) => <circle key={i} cx={hx + p.x + fx * 0.5} cy={hy + p.y} r={2.6} fill={D.hair.shade} opacity={0.45} />)}
             {D.extras?.freckles &&
               [-1, 1].map((sd) => [0, 1, 2].map((k) => <circle key={`${sd}${k}`} cx={hx + fx + sd * (58 + k * 9)} cy={hy + 34 + (k % 2) * 7} r={2.5} fill={D.skinShade} />))}
+            {D.extras?.grease && (
+              <g fill="#3a3a3a" opacity={0.55}>
+                <ellipse cx={hx + fx - 72} cy={hy + 30} rx={20} ry={9} transform={`rotate(-20 ${hx + fx - 72} ${hy + 30})`} />
+                <ellipse cx={hx + fx + 40} cy={hy - 60} rx={16} ry={7} />
+              </g>
+            )}
             {/* blush */}
             {F.blush > 0.02 &&
               [-1, 1].map((sd) => <ellipse key={sd} cx={hx + fx + sd * 70} cy={hy + 42} rx={22} ry={12} fill="#ff6b8a" opacity={F.blush * 0.55} />)}
@@ -554,6 +580,16 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
               </g>
             )}
 
+            {D.extras?.teethGlow && mOpen >= 0.06 && (
+              <g>
+                <ellipse cx={hx + fx} cy={mouthY + 6} rx={mW + 60} ry={46 + mOpen * 30} fill="#fffbe0" opacity={0.35 + 0.2 * Math.sin(S.t * 9)} />
+                {[-1, 1].map((sd, i) => (
+                  <g key={sd} transform={`translate(${hx + fx + sd * (mW + 22)} ${mouthY - 22 + i * 30}) scale(${0.5 + 0.4 * Math.abs(Math.sin(S.t * 5 + i))}) rotate(${S.t * 90})`}>
+                    <path d="M 0 -26 L 6 -6 L 26 0 L 6 6 L 0 26 L -6 6 L -26 0 L -6 -6 Z" fill="#ffffff" stroke={OUTLINE} strokeWidth={3} />
+                  </g>
+                ))}
+              </g>
+            )}
             {D.extras?.mustache && (
               <path
                 d={`M ${hx + fx - 52} ${mouthY - 4} Q ${hx + fx - 30} ${mouthY - 34} ${hx + fx} ${mouthY - 20} Q ${hx + fx + 30} ${mouthY - 34} ${hx + fx + 52} ${mouthY - 4} Q ${hx + fx + 26} ${mouthY - 14} ${hx + fx} ${mouthY - 10} Q ${hx + fx - 26} ${mouthY - 14} ${hx + fx - 52} ${mouthY - 4} Z`}
@@ -576,6 +612,14 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             )}
 
             <g transform={`rotate(${S.hairLag} ${hx} ${hy - 100})`}>{hairFront()}</g>
+            {D.extras?.cap && (
+              <g>
+                <path d={`M ${hx - B.headRx - 4} ${hy - 52} Q ${hx - B.headRx} ${hy - 168} ${hx} ${hy - 166} Q ${hx + B.headRx} ${hy - 168} ${hx + B.headRx + 4} ${hy - 52} Z`} fill={D.extras.cap} stroke={OUTLINE} strokeWidth={5} />
+                <path d={`M ${hx - B.headRx - 4} ${hy - 70} q -60 6 -76 34 q 40 4 80 -6 Z`} fill={D.extras.cap} stroke={OUTLINE} strokeWidth={5} />
+                <circle cx={hx} cy={hy - 166} r={9} fill={D.extras.cap} stroke={OUTLINE} strokeWidth={4} />
+                <path d={`M ${hx - 40} ${hy - 150} q 40 -14 80 0`} stroke="#fff" strokeOpacity={0.3} strokeWidth={6} fill="none" strokeLinecap="round" />
+              </g>
+            )}
             {D.extras?.sweatband && (
               <path
                 d={`M ${hx - B.headRx + 8} ${hy - 92} Q ${hx} ${hy - 126} ${hx + B.headRx - 8} ${hy - 92} L ${hx + B.headRx - 2} ${hy - 66} Q ${hx} ${hy - 100} ${hx - B.headRx + 2} ${hy - 66} Z`}

@@ -37,6 +37,7 @@ export type Episode = {
   sfx: {f: number; name: string; vol?: number}[];
   punches?: number[];
   stamps?: {f: number; text: string; color?: string; dur?: number; y?: number}[];
+  flashes?: number[]; // blinding white flashes (e.g. glowing teeth)
   music?: string;
   musicVolume?: number;
   vo: string;
@@ -146,6 +147,12 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
         </g>
         <SceneShade />
       </svg>
+      {/* blinding flashes */}
+      {(ep.flashes ?? []).map((fl) => {
+        const d = f - fl;
+        if (d < 0 || d > 14 || frozen) return null;
+        return <AbsoluteFill key={fl} style={{background: 'radial-gradient(circle at 50% 45%, #ffffff 0%, #fffbe0 55%, rgba(255,251,224,0.85) 100%)', opacity: d < 3 ? 1 : 1 - (d - 3) / 11}} />;
+      })}
       {/* scene-cut flash */}
       {f - scene.from < 2 && scene.from > 0 && !frozen ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
       <AbsoluteFill style={{filter: frozen ? 'none' : undefined}} />

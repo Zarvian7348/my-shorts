@@ -3,7 +3,7 @@ import {OUTLINE} from '../rig/designs';
 
 // All backgrounds are drawn in a 1080x1920 world. Floor/ground line is around y=1330,
 // characters stand with their feet around y=1700-1760.
-export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym';
+export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym' | 'garage';
 export type BackgroundVariant = 'normal' | 'trashed';
 
 const O = {stroke: OUTLINE, strokeWidth: 6, strokeLinejoin: 'round' as const};
@@ -398,6 +398,58 @@ const Clinic: React.FC<{t: number; trashed: boolean}> = ({t, trashed}) => {
   );
 };
 
+const Garage: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <rect width={1080} height={1920} fill="#4a4f57" />
+    <rect width={1080} height={1330} fill="#c9b994" />
+    {/* corrugated wall */}
+    {Array.from({length: 27}).map((_, i) => (
+      <rect key={i} x={i * 40} y={0} width={18} height={1330} fill="#b9a983" />
+    ))}
+    {/* sign */}
+    <rect x={170} y={150} width={740} height={170} rx={16} fill="#e2483d" {...O} />
+    <text x={540} y={262} textAnchor="middle" fontFamily="Anton" fontSize={96} letterSpacing={4} fill="#fff">TONY'S AUTO</text>
+    <text x={540} y={306} textAnchor="middle" fontFamily="Anton" fontSize={30} letterSpacing={6} fill="#ffd400">BRAKES · TIRES · TEETH?</text>
+    {/* pegboard with tools */}
+    <rect x={60} y={400} width={560} height={420} rx={8} fill="#a57e52" {...O} />
+    {Array.from({length: 9}).map((_, r) =>
+      Array.from({length: 13}).map((__, c) => <circle key={`${r}${c}`} cx={90 + c * 42} cy={430 + r * 44} r={4} fill="#6e5234" />),
+    )}
+    <g stroke={OUTLINE} strokeWidth={4}>
+      <rect x={110} y={460} width={20} height={150} rx={6} fill="#a9b0b8" />
+      <circle cx={120} cy={460} r={24} fill="#a9b0b8" />
+      <rect x={190} y={470} width={70} height={30} rx={8} fill="#2b2d36" />
+      <rect x={215} y={500} width={22} height={110} rx={6} fill="#e2483d" />
+      <rect x={310} y={460} width={18} height={170} rx={6} fill="#a9b0b8" />
+      <path d="M 400 470 l 60 0 l 0 30 l -20 0 l 0 120 l -20 0 l 0 -120 l -20 0 Z" fill="#ffd400" />
+      <circle cx={540} cy={530} r={50} fill="none" strokeWidth={12} />
+    </g>
+    {/* car on a lift */}
+    <g transform={`translate(0 ${Math.sin(t * 0.8) * 2})`}>
+      <rect x={720} y={760} width={20} height={570} fill="#ffd400" {...O} strokeWidth={4} />
+      <rect x={1040} y={760} width={20} height={570} fill="#ffd400" {...O} strokeWidth={4} />
+      <path d="M 660 720 L 720 620 L 980 620 L 1060 720 L 1100 730 L 1100 790 L 640 790 L 640 730 Z" fill="#2f7cf6" {...O} />
+      <path d="M 735 630 L 790 700 L 960 700 L 975 630 Z" fill="#bfe8ff" {...O} strokeWidth={4} />
+      <circle cx={730} cy={800} r={46} fill="#222" {...O} />
+      <circle cx={1010} cy={800} r={46} fill="#222" {...O} />
+      <circle cx={730} cy={800} r={16} fill="#a9b0b8" />
+      <circle cx={1010} cy={800} r={16} fill="#a9b0b8" />
+    </g>
+    {/* tire stack */}
+    {[0, 1, 2].map((i) => (
+      <ellipse key={i} cx={980} cy={1290 - i * 60} rx={90} ry={34} fill="#222" {...O} />
+    ))}
+    {/* floor: concrete with oil stains */}
+    <rect y={1330} width={1080} height={590} fill="#8f9399" />
+    <ellipse cx={320} cy={1520} rx={170} ry={40} fill="#5d6166" opacity={0.7} />
+    <ellipse cx={760} cy={1760} rx={120} ry={28} fill="#5d6166" opacity={0.6} />
+    {Array.from({length: 5}).map((_, i) => (
+      <line key={i} x1={i * 260} y1={1330} x2={i * 260 - 140} y2={1920} stroke="#7f838a" strokeWidth={5} />
+    ))}
+    <rect y={1318} width={1080} height={20} fill="#3b3f46" />
+  </g>
+);
+
 const Gym: React.FC<{t: number}> = ({t}) => (
   <g>
     <rect width={1080} height={1920} fill="#3a4152" />
@@ -462,6 +514,7 @@ export const Background: React.FC<{name: BackgroundName; t: number; variant?: Ba
     <Defs />
     {name === 'clinic' && <Clinic t={t} trashed={variant === 'trashed'} />}
     {name === 'gym' && <Gym t={t} />}
+    {name === 'garage' && <Garage t={t} />}
     {name === 'bedroom' && <Bedroom t={t} />}
     {name === 'bathroom' && <Bathroom t={t} />}
     {name === 'cafe' && <Cafe t={t} />}

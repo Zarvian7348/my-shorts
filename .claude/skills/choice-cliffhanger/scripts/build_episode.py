@@ -222,6 +222,7 @@ def main():
     keys = {c: [{"f": 0, "expr": cast[c].get("expr", "neutral"), "pose": cast[c].get("pose", "idle")}] for c in cast}
     sfx = []
     stamps = []
+    flashes = []
     punches = []
     words = []
     for l in lines:
@@ -248,6 +249,10 @@ def main():
             at = s.get("at", "start")
             ff = f0 if at == "start" else f1 if at == "end" else f0 + round(float(at) * FPS)
             sfx.append({"f": max(0, ff), "name": s["name"], "vol": s.get("vol", 0.6)})
+        if l.get("flash"):
+            at = l["flash"] if isinstance(l["flash"], (int, float)) and not isinstance(l["flash"], bool) else 0.15
+            flashes.append(f0 + round(float(at) * FPS))
+            sfx.append({"f": f0 + round(float(at) * FPS), "name": "choir", "vol": 0.55})
         if l.get("stamp"):
             st = l["stamp"]
             at = st.get("at", "start")
@@ -299,6 +304,7 @@ def main():
         "sfx": sorted(sfx, key=lambda s: s["f"]),
         "punches": punches,
         "stamps": stamps,
+        "flashes": flashes,
         "music": "music.wav",
         "musicVolume": D.get("musicVolume", 0.1),
         "vo": "vo.wav",

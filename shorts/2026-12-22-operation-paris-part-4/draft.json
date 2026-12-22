@@ -1,0 +1,49 @@
+{
+  "slug": "2026-12-22-operation-paris-part-4",
+  "series": "OPERATION PARIS",
+  "part": "PART 4",
+  "nextPart": "PART 5",
+  "hero": "mike",
+  "heroName": "Mike",
+  "seed": 4,
+  "cast": {
+    "mike":  {"design": "mikeFit", "name": "Mike",  "voice": "en_US-ryan-high",                    "lengthScale": 0.86, "expr": "happy"},
+    "tony":  {"design": "tony",    "name": "Tony",  "voice": "en_GB-northern_english_male-medium", "lengthScale": 0.88, "expr": "smug"},
+    "chloe": {"design": "chloe",   "name": "Chloé", "voice": "en_US-amy-medium",                   "lengthScale": 0.88, "expr": "flirty", "pose": "phone"}
+  },
+  "scenes": [
+    {"id": "garage", "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "medium", "on": "mike"}},
+    {"id": "after",  "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1, "design": "mikeTeeth"}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "close", "on": "mike"}},
+    {"id": "paris1", "background": "cafe",   "actors": [{"id": "chloe", "x": 560, "facing": 1}], "shot": {"type": "medium", "on": "chloe"}},
+    {"id": "call",   "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1, "design": "mikeTeeth"}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "close", "on": "mike"}},
+    {"id": "paris2", "background": "cafe",   "actors": [{"id": "chloe", "x": 560, "facing": 1}], "shot": {"type": "medium", "on": "chloe"}},
+    {"id": "call2",  "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1, "design": "mikeTeeth"}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "two"}}
+  ],
+  "lines": [
+    {"scene": "garage", "speaker": "mike", "text": "You guys picked B! Tony the mechanic is fixing my teeth.", "expr": "happy", "pose": "wave", "turn": 0, "look": [0, 0],
+     "stamp": {"text": "YOU PICKED B ✅", "color": "#ff3b4e", "sfx": "ding", "dur": 2.2}},
+    {"scene": "garage", "speaker": "tony", "text": "Teeth, brakes, same thing. Hop in and open wide, kid.", "expr": "smug", "pose": "explain", "shot": {"type": "two"}, "react": {"mike": {"expr": "neutral", "turn": 0.35, "look": [0.4, 0], "delay": 0.4}}},
+    {"scene": "garage", "speaker": "mike", "text": "Is that a car buffer?!", "expr": "panicked", "pose": "clutchChest", "jump": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true},
+    {"scene": "garage", "speaker": "tony", "text": "Relax. I do this to Hondas all day.", "expr": "smug", "pose": "wrenchWork", "hold": true, "shot": {"type": "two"}, "cut": true,
+     "sfx": [{"name": "drill", "at": "end", "vol": 0.6}], "react": {"mike": {"expr": "shocked", "pose": "panicHead", "delay": 1.6}}},
+
+    {"scene": "after", "speaker": "mike", "text": "Whoa! My teeth are perfect! Look!", "expr": "grin", "pose": "flex", "flash": 0.9, "pauseBefore": 0.9,
+     "stamp": {"text": "20 MINUTES LATER", "color": "#e0a100", "dur": 1.3, "sfx": "pop"}},
+    {"scene": "after", "speaker": "tony", "text": "Too perfect, kid. I can't see a thing!", "expr": "shocked", "pose": "facepalm", "shot": {"type": "two"}, "cut": true, "react": {"mike": {"expr": "grin", "delay": 0}}},
+    {"scene": "after", "speaker": "mike", "text": "Is that bad?", "expr": "grin", "pose": "shrug", "flash": 0.2},
+    {"scene": "after", "speaker": "tony", "text": "Ships are using you as a lighthouse.", "expr": "smug", "pose": "point", "punch": true, "sfx": [{"name": "boing", "at": "end", "vol": 0.4}]},
+
+    {"scene": "paris1", "speaker": "chloe", "text": "Mike! FaceTime! Smile for me, mon amour!", "expr": "flirty", "pose": "phone", "hold": true, "sfx": [{"name": "buzz", "at": "start", "vol": 0.5}]},
+    {"scene": "call", "speaker": "mike", "text": "Like this?", "expr": "grin", "pose": "phone", "hold": true, "flash": 0.35, "punch": true},
+    {"scene": "paris2", "speaker": "chloe", "text": "Mon dieu! My phone is melting!", "expr": "shocked", "pose": "armsUp", "jump": true, "sfx": [{"name": "scratch", "at": "start", "vol": 0.5}]},
+    {"scene": "paris2", "speaker": "chloe", "text": "But Mike... why do you look so tired? Are you sleeping?", "expr": "sad", "pose": "talk", "shot": {"type": "close", "on": "chloe"}},
+
+    {"scene": "call2", "speaker": "tony", "text": "Those eye bags could carry groceries, kid.", "expr": "smug", "pose": "point", "punch": true, "react": {"mike": {"expr": "shocked", "pose": "clutchChest", "delay": 0.6}}, "sfx": [{"name": "sting", "at": "end", "vol": 0.45}]},
+    {"scene": "call2", "speaker": "mike", "text": "Eight days left and I look like a raccoon!", "expr": "panicked", "pose": "panicHead", "jump": true, "hold": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true}
+  ],
+  "freeze": {"mike": {"expr": "panicked", "pose": "panicHead"}},
+  "optionA": "SLEEP 10 HOURS A NIGHT 😴",
+  "optionB": "TONY'S TIRE-SHINE EYE CREAM 🛞",
+  "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 5",
+  "musicVolume": 0.1
+}

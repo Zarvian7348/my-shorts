@@ -123,6 +123,17 @@ def sfx(out, rng):
         clank = sum(np.sin(2 * np.pi * f * d) for f in (rng.uniform(300, 700), rng.uniform(900, 1500))) * np.exp(-d * 25) * 0.5
         cr[st0 : st0 + len(d)] += clank[: len(cr) - st0]
     write(f"{out}/crash.wav", cr)
+    # drill / car buffer: buzzy sawtooth with a wobbling motor pitch
+    t = t_(1.6)
+    f = 190 + 25 * np.sin(2 * np.pi * 6 * t) + 40 * np.sin(2 * np.pi * 0.7 * t)
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    write(f"{out}/drill.wav", (saw * 0.6 + lowpass(rng.standard_normal(len(t)), 3000) * 0.25) * env(len(t), 0.05, 0.2))
+    # angelic choir "aah" (major chord, soft vibrato)
+    t = t_(1.8)
+    ch = sum(np.sin(2 * np.pi * fr * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t + k)) * t) * (0.6 if k else 1) for k, fr in enumerate((523.25, 659.25, 783.99, 1046.5)))
+    ch += 0.3 * sum(np.sin(2 * np.pi * fr * 2 * t) for fr in (523.25, 783.99))
+    write(f"{out}/choir.wav", ch * env(len(t), 0.25, 0.6))
     # gasp-ish "dun dun" sting (two low brass-like hits)
     st = np.zeros(int(SR * 1.6))
     for i, fr in enumerate((110, 98)):

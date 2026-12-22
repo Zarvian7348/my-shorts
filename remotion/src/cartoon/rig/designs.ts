@@ -34,6 +34,11 @@ export type CharacterDesign = {
     sparkleJaw?: boolean; // little shine sparkle on the jawline
     sweatband?: string; // headband colour
     whistle?: boolean; // coach whistle on a cord
+    cap?: string; // backwards baseball cap colour
+    overalls?: string; // mechanic overalls (bib + straps) colour
+    grease?: boolean; // grease smudges on the face
+    teethGlow?: boolean; // blinding ultra-white teeth: glow + sparkles when the mouth opens
+    eyeBags?: boolean; // permanent eye bags (lack of sleep), regardless of expression
   };
 };
 
@@ -100,6 +105,36 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     bottom: {color: '#2b2f3a', shade: '#1e212a', style: 'shorts'},
     shoes: '#f4f4f4',
     extras: {sweatband: '#ffffff', sparkleJaw: true},
+  },
+  // Part 4: Tony buffed the teeth blinding white. Stress has given him eye bags.
+  mikeTeeth: {
+    id: 'mikeTeeth',
+    name: 'Mike',
+    body: 'average',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2f7cf6', shade: '#2361c4'},
+    bottom: {color: '#3b4252', shade: '#2b303c'},
+    shoes: '#f4f4f4',
+    extras: {teethGlow: true, eyeBags: true},
+  },
+  // Tony: Dev's cousin, a mechanic who "also does teeth"
+  tony: {
+    id: 'tony',
+    name: 'Tony',
+    body: 'chubby',
+    skin: '#e0a984',
+    skinShade: '#c2876a',
+    eye: '#3a2a1a',
+    hair: {style: 'short', color: '#2a211c', shade: '#17120f'},
+    top: {style: 'tee', color: '#9aa3ad', shade: '#7b848e'},
+    bottom: {color: '#2f5d8a', shade: '#244a6e'},
+    shoes: '#3b2a1e',
+    extras: {stubble: true, overalls: '#2f5d8a', cap: '#e2483d', grease: true},
   },
   devCoach: {
     id: 'devCoach',

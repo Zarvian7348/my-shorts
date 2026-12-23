@@ -1,0 +1,7 @@
+# personal photos and outputs stay out of git
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+__pycache__/

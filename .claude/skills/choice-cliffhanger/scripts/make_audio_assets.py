@@ -123,6 +123,15 @@ def sfx(out, rng):
         clank = sum(np.sin(2 * np.pi * f * d) for f in (rng.uniform(300, 700), rng.uniform(900, 1500))) * np.exp(-d * 25) * 0.5
         cr[st0 : st0 + len(d)] += clank[: len(cr) - st0]
     write(f"{out}/crash.wav", cr)
+    # spray can: three hissy bursts
+    sp = np.zeros(int(SR * 1.1))
+    for i in range(3):
+        d = t_(0.24)
+        nz = rng.standard_normal(len(d))
+        hiss = (nz - lowpass(nz, 2500)) * env(len(d), 0.01, 0.08)
+        s0 = int(SR * i * 0.32)
+        sp[s0 : s0 + len(d)] += hiss
+    write(f"{out}/spray.wav", sp)
     # drill / car buffer: buzzy sawtooth with a wobbling motor pitch
     t = t_(1.6)
     f = 190 + 25 * np.sin(2 * np.pi * 6 * t) + 40 * np.sin(2 * np.pi * 0.7 * t)

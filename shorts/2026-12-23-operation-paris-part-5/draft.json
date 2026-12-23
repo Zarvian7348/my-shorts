@@ -1,0 +1,46 @@
+{
+  "slug": "2026-12-23-operation-paris-part-5",
+  "series": "OPERATION PARIS",
+  "part": "PART 5",
+  "nextPart": "PART 6",
+  "hero": "mike",
+  "heroName": "Mike",
+  "seed": 5,
+  "cast": {
+    "mike":  {"design": "mikeTeeth", "name": "Mike",  "voice": "en_US-ryan-high",                    "lengthScale": 0.86, "expr": "tired"},
+    "tony":  {"design": "tony",      "name": "Tony",  "voice": "en_GB-northern_english_male-medium", "lengthScale": 0.88, "expr": "smug"},
+    "chloe": {"design": "chloe",     "name": "Chloé", "voice": "en_US-amy-medium",                   "lengthScale": 0.88, "expr": "happy", "pose": "phone"}
+  },
+  "scenes": [
+    {"id": "garage", "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "medium", "on": "mike"}},
+    {"id": "after",  "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1, "design": "mikeEyes"}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "two"}},
+    {"id": "paris",  "background": "cafe",   "actors": [{"id": "chloe", "x": 560, "facing": 1}], "shot": {"type": "medium", "on": "chloe"}},
+    {"id": "end",    "background": "garage", "actors": [{"id": "mike", "x": 320, "facing": 1, "design": "mikeEyes"}, {"id": "tony", "x": 790, "facing": -1}], "shot": {"type": "close", "on": "mike"}}
+  ],
+  "lines": [
+    {"scene": "garage", "speaker": "mike", "text": "You guys picked B! Tony's tire-shine eye cream.", "expr": "tired", "pose": "explain", "turn": 0, "look": [0, 0],
+     "stamp": {"text": "YOU PICKED B ✅", "color": "#ff3b4e", "sfx": "ding", "dur": 2.2}},
+    {"scene": "garage", "speaker": "tony", "text": "Makes old tires look brand new. Close your eyes, kid.", "expr": "smug", "pose": "spray", "hold": true, "shot": {"type": "two"},
+     "sfx": [{"name": "spray", "at": "end", "vol": 0.7}], "react": {"mike": {"expr": "tired", "turn": 0.35, "look": [0.4, 0], "delay": 0.3}}},
+    {"scene": "garage", "speaker": "mike", "text": "It burns! It smells like a Jeep!", "expr": "panicked", "pose": "panicHead", "jump": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true, "pauseBefore": 0.7},
+
+    {"scene": "after", "speaker": "tony", "text": "Bags are gone, kid. Look at that shine.", "expr": "happy", "pose": "thumbsUp", "pauseBefore": 0.8,
+     "stamp": {"text": "1 HOUR LATER", "color": "#e0a100", "dur": 1.3, "sfx": "pop"}, "sfx": [{"name": "sparkle", "at": 1.2, "vol": 0.45}]},
+    {"scene": "after", "speaker": "mike", "text": "Whoa, no more raccoon! Wait... why can't I blink?", "expr": "happy", "pose": "touchJaw", "shot": {"type": "close", "on": "mike"}, "cut": true,
+     "react": {"mike": {"expr": "shocked", "delay": 1.6}}},
+    {"scene": "after", "speaker": "tony", "text": "Yeah, it's waterproof. For about a week.", "expr": "neutral", "pose": "shrug", "shot": {"type": "two"}, "cut": true, "punch": true, "sfx": [{"name": "boing", "at": "end", "vol": 0.4}]},
+    {"scene": "after", "speaker": "mike", "text": "A week?! I look like I saw a ghost!", "expr": "panicked", "pose": "explain", "jump": true},
+
+    {"scene": "paris", "speaker": "chloe", "text": "Mike! Big news! My friends want a beach day when I land!", "expr": "happy", "pose": "phone", "hold": true, "sfx": [{"name": "buzz", "at": "start", "vol": 0.5}]},
+    {"scene": "paris", "speaker": "chloe", "text": "I can't wait to see those abs, mon amour!", "expr": "flirty", "pose": "thinking", "shot": {"type": "close", "on": "chloe"}},
+
+    {"scene": "end", "speaker": "mike", "text": "The abs. I forgot about the abs.", "expr": "shocked", "pose": "clutchChest", "sfx": [{"name": "sting", "at": "end", "vol": 0.45}]},
+    {"scene": "end", "speaker": "tony", "text": "Seven days, kid. Good thing I got a marker.", "expr": "smug", "pose": "point", "shot": {"type": "two"}, "cut": true, "punch": true},
+    {"scene": "end", "speaker": "mike", "text": "Tony, no. Not the marker.", "expr": "panicked", "pose": "armsUp", "jump": true, "hold": true, "shot": {"type": "close", "on": "mike"}, "cut": true, "punch": true}
+  ],
+  "freeze": {"mike": {"expr": "panicked", "pose": "armsUp"}},
+  "optionA": "PROTEIN SHAKES + HEAVY LIFTING 💪",
+  "optionB": "DRAW ABS ON WITH TONY'S MARKER 🖊️",
+  "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 6",
+  "musicVolume": 0.1
+}

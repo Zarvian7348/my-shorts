@@ -39,6 +39,8 @@ export type CharacterDesign = {
     grease?: boolean; // grease smudges on the face
     teethGlow?: boolean; // blinding ultra-white teeth: glow + sparkles when the mouth opens
     eyeBags?: boolean; // permanent eye bags (lack of sleep), regardless of expression
+    shinyFace?: boolean; // tire-shine gloss: glossy highlights on the face, glinting eyes
+    noBlink?: boolean; // can't blink (waterproof tire shine)
   };
 };
 
@@ -121,6 +123,22 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     bottom: {color: '#3b4252', shade: '#2b303c'},
     shoes: '#f4f4f4',
     extras: {teethGlow: true, eyeBags: true},
+  },
+  // Part 5: tire-shine eye cream. Eye bags gone, but his face is glossy and he can't blink.
+  mikeEyes: {
+    id: 'mikeEyes',
+    name: 'Mike',
+    body: 'average',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2f7cf6', shade: '#2361c4'},
+    bottom: {color: '#3b4252', shade: '#2b303c'},
+    shoes: '#f4f4f4',
+    extras: {teethGlow: true, shinyFace: true, noBlink: true},
   },
   // Tony: Dev's cousin, a mechanic who "also does teeth"
   tony: {

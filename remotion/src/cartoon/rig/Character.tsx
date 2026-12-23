@@ -76,6 +76,16 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 30, 30, side * 30, 52, 12, 'w2')}
       </g>
     );
+  if (shape === 'spray')
+    return (
+      <g>
+        <rect x={-28} y={18} width={56} height={110} rx={12} fill="#2b2d36" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={-22} y={50} width={44} height={50} rx={6} fill="#ffd400" />
+        <rect x={-14} y={-6} width={28} height={26} rx={4} fill="#e2483d" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={-30} y={-2} width={18} height={10} rx={3} fill="#e2483d" stroke={OUTLINE} strokeWidth={3} />
+        {palm}
+      </g>
+    );
   if (shape === 'wrench')
     return (
       <g>
@@ -533,6 +543,18 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
               stubble.map((p, i) => <circle key={i} cx={hx + p.x + fx * 0.5} cy={hy + p.y} r={2.6} fill={D.hair.shade} opacity={0.45} />)}
             {D.extras?.freckles &&
               [-1, 1].map((sd) => [0, 1, 2].map((k) => <circle key={`${sd}${k}`} cx={hx + fx + sd * (58 + k * 9)} cy={hy + 34 + (k % 2) * 7} r={2.5} fill={D.skinShade} />))}
+            {D.extras?.shinyFace && (
+              <g fill="#ffffff">
+                <ellipse cx={hx + fx - 30} cy={hy - 90} rx={34} ry={12} opacity={0.75} transform={`rotate(-12 ${hx + fx - 30} ${hy - 90})`} />
+                <ellipse cx={hx + fx + 28} cy={hy - 84} rx={14} ry={7} opacity={0.6} />
+                <ellipse cx={hx + fx - 70} cy={hy + 34} rx={20} ry={10} opacity={0.6} />
+                <ellipse cx={hx + fx + 72} cy={hy + 34} rx={16} ry={8} opacity={0.5} />
+                <circle cx={hx + fx * 1.3 + 4} cy={hy + 30} r={6} opacity={0.8} />
+                <g transform={`translate(${hx + fx + 90} ${hy - 60}) scale(${0.4 + 0.4 * Math.abs(Math.sin(S.t * 4))}) rotate(${S.t * 60})`}>
+                  <path d="M 0 -26 L 6 -6 L 26 0 L 6 6 L 0 26 L -6 6 L -26 0 L -6 -6 Z" stroke={OUTLINE} strokeWidth={3} />
+                </g>
+              </g>
+            )}
             {D.extras?.grease && (
               <g fill="#3a3a3a" opacity={0.55}>
                 <ellipse cx={hx + fx - 72} cy={hy + 30} rx={20} ry={9} transform={`rotate(-20 ${hx + fx - 72} ${hy + 30})`} />

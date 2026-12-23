@@ -1,0 +1,1060 @@
+{
+ "slug": "2026-12-23-operation-paris-part-5",
+ "series": "OPERATION PARIS",
+ "part": "PART 5",
+ "nextPart": "PART 6",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1242,
+ "freezeFrame": 1092,
+ "cast": {
+  "mike": {
+   "design": "mikeTeeth",
+   "track": "track_mike.wav"
+  },
+  "tony": {
+   "design": "tony",
+   "track": "track_tony.wav"
+  },
+  "chloe": {
+   "design": "chloe",
+   "track": "track_chloe.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "garage",
+   "from": 0,
+   "background": "garage",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "tony",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "to": 289
+  },
+  {
+   "id": "after",
+   "from": 289,
+   "background": "garage",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeEyes"
+    },
+    {
+     "id": "tony",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 617
+  },
+  {
+   "id": "paris",
+   "from": 617,
+   "background": "cafe",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 560,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "chloe"
+   },
+   "to": 877
+  },
+  {
+   "id": "end",
+   "from": 877,
+   "background": "garage",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeEyes"
+    },
+    {
+     "id": "tony",
+     "x": 790,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "to": 1242
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "You guys picked B! Tony's tire-shine eye cream.",
+   "start": 0.15,
+   "end": 3.26
+  },
+  {
+   "speaker": "tony",
+   "text": "Makes old tires look brand new. Close your eyes, kid.",
+   "start": 3.54,
+   "end": 6.65,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "It burns! It smells like a Jeep!",
+   "start": 7.35,
+   "end": 9.195,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "Bags are gone, kid. Look at that shine.",
+   "start": 9.995,
+   "end": 12.49
+  },
+  {
+   "speaker": "mike",
+   "text": "Whoa, no more raccoon! Wait... why can't I blink?",
+   "start": 12.77,
+   "end": 15.369,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "Yeah, it's waterproof. For about a week.",
+   "start": 15.649,
+   "end": 18.307,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "A week?! I look like I saw a ghost!",
+   "start": 18.587,
+   "end": 20.35
+  },
+  {
+   "speaker": "chloe",
+   "text": "Mike! Big news! My friends want a beach day when I land!",
+   "start": 20.9,
+   "end": 26.018
+  },
+  {
+   "speaker": "chloe",
+   "text": "I can't wait to see those abs, mon amour!",
+   "start": 26.298,
+   "end": 29.038,
+   "shot": {
+    "type": "close",
+    "on": "chloe"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "The abs. I forgot about the abs.",
+   "start": 29.588,
+   "end": 31.223
+  },
+  {
+   "speaker": "tony",
+   "text": "Seven days, kid. Good thing I got a marker.",
+   "start": 31.503,
+   "end": 34.033,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Tony, no. Not the marker.",
+   "start": 34.313,
+   "end": 36.042,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "tired",
+    "pose": "idle"
+   },
+   {
+    "f": 0,
+    "expr": "tired",
+    "pose": "explain",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 106,
+    "pose": "idle"
+   },
+   {
+    "f": 115,
+    "expr": "tired",
+    "look": [
+     0.4,
+     0
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 217,
+    "expr": "panicked",
+    "pose": "panicHead",
+    "jump": true
+   },
+   {
+    "f": 284,
+    "pose": "idle"
+   },
+   {
+    "f": 379,
+    "expr": "happy",
+    "pose": "touchJaw"
+   },
+   {
+    "f": 431,
+    "expr": "shocked"
+   },
+   {
+    "f": 469,
+    "pose": "idle"
+   },
+   {
+    "f": 554,
+    "expr": "panicked",
+    "pose": "explain",
+    "jump": true
+   },
+   {
+    "f": 619,
+    "pose": "idle"
+   },
+   {
+    "f": 884,
+    "expr": "shocked",
+    "pose": "clutchChest"
+   },
+   {
+    "f": 945,
+    "pose": "idle"
+   },
+   {
+    "f": 1025,
+    "expr": "panicked",
+    "pose": "armsUp",
+    "jump": true
+   },
+   {
+    "f": 1082,
+    "expr": "panicked",
+    "pose": "armsUp"
+   }
+  ],
+  "tony": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 102,
+    "expr": "smug",
+    "pose": "spray"
+   },
+   {
+    "f": 296,
+    "expr": "happy",
+    "pose": "thumbsUp"
+   },
+   {
+    "f": 383,
+    "pose": "idle"
+   },
+   {
+    "f": 465,
+    "expr": "neutral",
+    "pose": "shrug"
+   },
+   {
+    "f": 557,
+    "pose": "idle"
+   },
+   {
+    "f": 941,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 1029,
+    "pose": "idle"
+   }
+  ],
+  "chloe": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 623,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 785,
+    "expr": "flirty",
+    "pose": "thinking"
+   },
+   {
+    "f": 879,
+    "pose": "idle"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "You",
+   "start": 0.15,
+   "end": 0.23,
+   "speaker": "mike"
+  },
+  {
+   "word": "guys",
+   "start": 0.23,
+   "end": 0.41,
+   "speaker": "mike"
+  },
+  {
+   "word": "picked",
+   "start": 0.41,
+   "end": 0.79,
+   "speaker": "mike"
+  },
+  {
+   "word": "B!",
+   "start": 0.79,
+   "end": 1.21,
+   "speaker": "mike"
+  },
+  {
+   "word": "Tony's",
+   "start": 1.53,
+   "end": 1.93,
+   "speaker": "mike"
+  },
+  {
+   "word": "tire-shine",
+   "start": 1.93,
+   "end": 2.59,
+   "speaker": "mike"
+  },
+  {
+   "word": "eye",
+   "start": 2.59,
+   "end": 2.75,
+   "speaker": "mike"
+  },
+  {
+   "word": "cream.",
+   "start": 2.75,
+   "end": 2.99,
+   "speaker": "mike"
+  },
+  {
+   "word": "Makes",
+   "start": 3.54,
+   "end": 3.86,
+   "speaker": "tony"
+  },
+  {
+   "word": "old",
+   "start": 3.86,
+   "end": 4.06,
+   "speaker": "tony"
+  },
+  {
+   "word": "tires",
+   "start": 4.06,
+   "end": 4.3,
+   "speaker": "tony"
+  },
+  {
+   "word": "look",
+   "start": 4.3,
+   "end": 4.5,
+   "speaker": "tony"
+  },
+  {
+   "word": "brand",
+   "start": 4.5,
+   "end": 4.68,
+   "speaker": "tony"
+  },
+  {
+   "word": "new.",
+   "start": 4.68,
+   "end": 4.96,
+   "speaker": "tony"
+  },
+  {
+   "word": "Close",
+   "start": 5.54,
+   "end": 5.68,
+   "speaker": "tony"
+  },
+  {
+   "word": "your",
+   "start": 5.68,
+   "end": 5.88,
+   "speaker": "tony"
+  },
+  {
+   "word": "eyes,",
+   "start": 5.88,
+   "end": 6.02,
+   "speaker": "tony"
+  },
+  {
+   "word": "kid.",
+   "start": 6.02,
+   "end": 6.26,
+   "speaker": "tony"
+  },
+  {
+   "word": "It",
+   "start": 7.35,
+   "end": 7.41,
+   "speaker": "mike"
+  },
+  {
+   "word": "burns!",
+   "start": 7.41,
+   "end": 7.65,
+   "speaker": "mike"
+  },
+  {
+   "word": "It",
+   "start": 8.03,
+   "end": 8.09,
+   "speaker": "mike"
+  },
+  {
+   "word": "smells",
+   "start": 8.09,
+   "end": 8.35,
+   "speaker": "mike"
+  },
+  {
+   "word": "like",
+   "start": 8.35,
+   "end": 8.67,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 8.67,
+   "end": 8.79,
+   "speaker": "mike"
+  },
+  {
+   "word": "Jeep!",
+   "start": 8.79,
+   "end": 8.99,
+   "speaker": "mike"
+  },
+  {
+   "word": "Bags",
+   "start": 9.995,
+   "end": 10.355,
+   "speaker": "tony"
+  },
+  {
+   "word": "are",
+   "start": 10.355,
+   "end": 10.455,
+   "speaker": "tony"
+  },
+  {
+   "word": "gone,",
+   "start": 10.455,
+   "end": 10.595,
+   "speaker": "tony"
+  },
+  {
+   "word": "kid.",
+   "start": 10.595,
+   "end": 10.835,
+   "speaker": "tony"
+  },
+  {
+   "word": "Look",
+   "start": 10.835,
+   "end": 11.735,
+   "speaker": "tony"
+  },
+  {
+   "word": "at",
+   "start": 11.735,
+   "end": 11.855,
+   "speaker": "tony"
+  },
+  {
+   "word": "that",
+   "start": 11.855,
+   "end": 11.905,
+   "speaker": "tony"
+  },
+  {
+   "word": "shine.",
+   "start": 11.855,
+   "end": 12.055,
+   "speaker": "tony"
+  },
+  {
+   "word": "Whoa,",
+   "start": 12.77,
+   "end": 13.25,
+   "speaker": "mike"
+  },
+  {
+   "word": "no",
+   "start": 13.25,
+   "end": 13.33,
+   "speaker": "mike"
+  },
+  {
+   "word": "more",
+   "start": 13.33,
+   "end": 13.51,
+   "speaker": "mike"
+  },
+  {
+   "word": "raccoon!",
+   "start": 13.51,
+   "end": 13.89,
+   "speaker": "mike"
+  },
+  {
+   "word": "Wait...",
+   "start": 14.11,
+   "end": 14.21,
+   "speaker": "mike"
+  },
+  {
+   "word": "why",
+   "start": 14.21,
+   "end": 14.45,
+   "speaker": "mike"
+  },
+  {
+   "word": "can't",
+   "start": 14.45,
+   "end": 14.79,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 14.79,
+   "end": 14.87,
+   "speaker": "mike"
+  },
+  {
+   "word": "blink?",
+   "start": 14.87,
+   "end": 15.07,
+   "speaker": "mike"
+  },
+  {
+   "word": "Yeah,",
+   "start": 15.649,
+   "end": 15.969,
+   "speaker": "tony"
+  },
+  {
+   "word": "it's",
+   "start": 16.049,
+   "end": 16.169,
+   "speaker": "tony"
+  },
+  {
+   "word": "waterproof.",
+   "start": 16.169,
+   "end": 16.509,
+   "speaker": "tony"
+  },
+  {
+   "word": "For",
+   "start": 16.509,
+   "end": 17.429,
+   "speaker": "tony"
+  },
+  {
+   "word": "about",
+   "start": 17.429,
+   "end": 17.609,
+   "speaker": "tony"
+  },
+  {
+   "word": "a",
+   "start": 17.609,
+   "end": 17.769,
+   "speaker": "tony"
+  },
+  {
+   "word": "week.",
+   "start": 17.769,
+   "end": 17.929,
+   "speaker": "tony"
+  },
+  {
+   "word": "A",
+   "start": 18.587,
+   "end": 18.817,
+   "speaker": "mike"
+  },
+  {
+   "word": "week?!",
+   "start": 18.817,
+   "end": 19.047,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 19.047,
+   "end": 19.107,
+   "speaker": "mike"
+  },
+  {
+   "word": "look",
+   "start": 19.107,
+   "end": 19.287,
+   "speaker": "mike"
+  },
+  {
+   "word": "like",
+   "start": 19.287,
+   "end": 19.447,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 19.447,
+   "end": 19.587,
+   "speaker": "mike"
+  },
+  {
+   "word": "saw",
+   "start": 19.587,
+   "end": 19.787,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 19.787,
+   "end": 19.907,
+   "speaker": "mike"
+  },
+  {
+   "word": "ghost!",
+   "start": 19.907,
+   "end": 20.067,
+   "speaker": "mike"
+  },
+  {
+   "word": "Mike!",
+   "start": 20.9,
+   "end": 21.3,
+   "speaker": "chloe"
+  },
+  {
+   "word": "Big",
+   "start": 21.94,
+   "end": 22.2,
+   "speaker": "chloe"
+  },
+  {
+   "word": "news!",
+   "start": 22.2,
+   "end": 22.54,
+   "speaker": "chloe"
+  },
+  {
+   "word": "My",
+   "start": 23.44,
+   "end": 23.5,
+   "speaker": "chloe"
+  },
+  {
+   "word": "friends",
+   "start": 23.5,
+   "end": 23.82,
+   "speaker": "chloe"
+  },
+  {
+   "word": "want",
+   "start": 23.82,
+   "end": 24.14,
+   "speaker": "chloe"
+  },
+  {
+   "word": "a",
+   "start": 24.14,
+   "end": 24.38,
+   "speaker": "chloe"
+  },
+  {
+   "word": "beach",
+   "start": 24.38,
+   "end": 24.52,
+   "speaker": "chloe"
+  },
+  {
+   "word": "day",
+   "start": 24.52,
+   "end": 24.82,
+   "speaker": "chloe"
+  },
+  {
+   "word": "when",
+   "start": 24.82,
+   "end": 25.08,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 25.08,
+   "end": 25.24,
+   "speaker": "chloe"
+  },
+  {
+   "word": "land!",
+   "start": 25.24,
+   "end": 25.54,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 26.298,
+   "end": 26.598,
+   "speaker": "chloe"
+  },
+  {
+   "word": "can't",
+   "start": 26.598,
+   "end": 26.918,
+   "speaker": "chloe"
+  },
+  {
+   "word": "wait",
+   "start": 26.918,
+   "end": 27.058,
+   "speaker": "chloe"
+  },
+  {
+   "word": "to",
+   "start": 27.058,
+   "end": 27.338,
+   "speaker": "chloe"
+  },
+  {
+   "word": "see",
+   "start": 27.338,
+   "end": 27.498,
+   "speaker": "chloe"
+  },
+  {
+   "word": "those",
+   "start": 27.498,
+   "end": 27.718,
+   "speaker": "chloe"
+  },
+  {
+   "word": "abs,",
+   "start": 27.718,
+   "end": 27.938,
+   "speaker": "chloe"
+  },
+  {
+   "word": "mon",
+   "start": 27.938,
+   "end": 28.488,
+   "speaker": "chloe"
+  },
+  {
+   "word": "amour!",
+   "start": 28.488,
+   "end": 29.038,
+   "speaker": "chloe"
+  },
+  {
+   "word": "The",
+   "start": 29.588,
+   "end": 29.788,
+   "speaker": "mike"
+  },
+  {
+   "word": "abs.",
+   "start": 29.788,
+   "end": 29.988,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 29.988,
+   "end": 30.108,
+   "speaker": "mike"
+  },
+  {
+   "word": "forgot",
+   "start": 30.108,
+   "end": 30.268,
+   "speaker": "mike"
+  },
+  {
+   "word": "about",
+   "start": 30.268,
+   "end": 30.588,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 30.588,
+   "end": 30.768,
+   "speaker": "mike"
+  },
+  {
+   "word": "abs.",
+   "start": 30.768,
+   "end": 30.968,
+   "speaker": "mike"
+  },
+  {
+   "word": "Seven",
+   "start": 31.503,
+   "end": 31.903,
+   "speaker": "tony"
+  },
+  {
+   "word": "days,",
+   "start": 31.903,
+   "end": 32.083,
+   "speaker": "tony"
+  },
+  {
+   "word": "kid.",
+   "start": 32.083,
+   "end": 32.283,
+   "speaker": "tony"
+  },
+  {
+   "word": "Good",
+   "start": 32.743,
+   "end": 32.903,
+   "speaker": "tony"
+  },
+  {
+   "word": "thing",
+   "start": 32.903,
+   "end": 33.103,
+   "speaker": "tony"
+  },
+  {
+   "word": "I",
+   "start": 33.103,
+   "end": 33.203,
+   "speaker": "tony"
+  },
+  {
+   "word": "got",
+   "start": 33.203,
+   "end": 33.303,
+   "speaker": "tony"
+  },
+  {
+   "word": "a",
+   "start": 33.303,
+   "end": 33.403,
+   "speaker": "tony"
+  },
+  {
+   "word": "marker.",
+   "start": 33.403,
+   "end": 33.583,
+   "speaker": "tony"
+  },
+  {
+   "word": "Tony,",
+   "start": 34.313,
+   "end": 34.473,
+   "speaker": "mike"
+  },
+  {
+   "word": "no.",
+   "start": 34.833,
+   "end": 34.973,
+   "speaker": "mike"
+  },
+  {
+   "word": "Not",
+   "start": 35.293,
+   "end": 35.473,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 35.473,
+   "end": 35.593,
+   "speaker": "mike"
+  },
+  {
+   "word": "marker.",
+   "start": 35.593,
+   "end": 35.773,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 200,
+   "name": "spray",
+   "vol": 0.7
+  },
+  {
+   "f": 285,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 300,
+   "name": "pop",
+   "vol": 0.6
+  },
+  {
+   "f": 336,
+   "name": "sparkle",
+   "vol": 0.45
+  },
+  {
+   "f": 549,
+   "name": "boing",
+   "vol": 0.4
+  },
+  {
+   "f": 613,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 627,
+   "name": "buzz",
+   "vol": 0.5
+  },
+  {
+   "f": 873,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 937,
+   "name": "sting",
+   "vol": 0.45
+  },
+  {
+   "f": 1092,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1100,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1108,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1116,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  264,
+  533,
+  1002,
+  1068
+ ],
+ "stamps": [
+  {
+   "f": 4,
+   "text": "YOU PICKED B ✅",
+   "color": "#ff3b4e",
+   "dur": 2.2
+  },
+  {
+   "f": 300,
+   "text": "1 HOUR LATER",
+   "color": "#e0a100",
+   "dur": 1.3
+  }
+ ],
+ "flashes": [],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "PROTEIN SHAKES + HEAVY LIFTING 💪",
+ "optionB": "DRAW ABS ON WITH TONY'S MARKER 🖊️",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 6"
+}

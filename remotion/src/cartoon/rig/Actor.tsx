@@ -172,7 +172,7 @@ const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, k
     pose,
     talk,
     viseme: m.viseme,
-    blink: blinkAt(f, fps, seed),
+    blink: design.extras?.noBlink ? 0 : blinkAt(f, fps, seed),
     look: {x: look.x + glance, y: look.y},
     turn,
     t,

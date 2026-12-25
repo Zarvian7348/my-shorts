@@ -76,6 +76,16 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 30, 30, side * 30, 52, 12, 'w2')}
       </g>
     );
+  if (shape === 'shaker')
+    return (
+      <g>
+        <rect x={-30} y={4} width={60} height={130} rx={14} fill="#f4f1ea" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={-30} y={60} width={60} height={74} rx={10} fill="#c9a27a" opacity={0.85} />
+        <rect x={-24} y={-14} width={48} height={22} rx={6} fill="#2b2d36" stroke={OUTLINE} strokeWidth={4} />
+        <text x={0} y={52} textAnchor="middle" fontFamily="Anton" fontSize={20} fill="#e2483d">WHEY</text>
+        {palm}
+      </g>
+    );
   if (shape === 'spray')
     return (
       <g>
@@ -157,7 +167,18 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
           </>
         ) : (
           <>
-            <Capsule d={`${upper} L ${hand.x} ${hand.y}`} w={40} color={D.skin} />
+            <Capsule d={`${upper} L ${hand.x} ${hand.y}`} w={D.body === 'muscular' ? 52 : 40} color={D.skin} />
+            {D.body === 'muscular' && (
+              <>
+                <circle cx={s.x + (elbow.x - s.x) * 0.55} cy={s.y + (elbow.y - s.y) * 0.55} r={38} fill={D.skin} stroke={OUTLINE} strokeWidth={5} />
+                <path
+                  d={`M ${s.x + (elbow.x - s.x) * 0.35} ${s.y + (elbow.y - s.y) * 0.35} Q ${s.x + (elbow.x - s.x) * 0.55 + 14} ${s.y + (elbow.y - s.y) * 0.55} ${s.x + (elbow.x - s.x) * 0.75} ${s.y + (elbow.y - s.y) * 0.75}`}
+                  stroke={D.skinShade}
+                  strokeWidth={5}
+                  fill="none"
+                />
+              </>
+            )}
             {D.top.style !== 'tank' && <Capsule d={`M ${s.x} ${s.y} L ${sleeveEnd.x} ${sleeveEnd.y}`} w={56} color={D.top.color} />}
             {D.top.style === 'stripes' && (
               <path d={`M ${s.x} ${s.y} L ${sleeveEnd.x} ${sleeveEnd.y}`} stroke={D.top.accent} strokeWidth={56} strokeDasharray="10 14" opacity={0.85} />
@@ -450,6 +471,20 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                   <path d={`M -46 ${top} L -6 -420 L -70 -470 Z M 46 ${top} L 6 -420 L 70 -470 Z`} fill={D.top.shade} stroke={OUTLINE} strokeWidth={4} />
                   <circle cx={0} cy={-380} r={7} fill="#c9a24a" />
                 </>
+              )}
+              {D.extras?.abs && (
+                <g stroke={D.top.shade} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.95}>
+                  <path d={`M -96 ${top + 96} Q -48 ${top + 140} -6 ${top + 104}`} />
+                  <path d={`M 96 ${top + 96} Q 48 ${top + 140} 6 ${top + 104}`} />
+                  <line x1={0} y1={top + 110} x2={0} y2={-300} />
+                  {[-450, -398, -346].map((y) => (
+                    <g key={y}>
+                      <path d={`M -54 ${y} Q -28 ${y + 10} -6 ${y}`} />
+                      <path d={`M 54 ${y} Q 28 ${y + 10} 6 ${y}`} />
+                    </g>
+                  ))}
+                  <path d={`M -70 -330 Q -40 -290 -10 -300 M 70 -330 Q 40 -290 10 -300`} />
+                </g>
               )}
               {D.extras?.overalls && (
                 <>

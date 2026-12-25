@@ -2,7 +2,7 @@
 
 export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick';
 export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat' | 'tank';
-export type BodyType = 'slim' | 'average' | 'chubby';
+export type BodyType = 'slim' | 'average' | 'chubby' | 'muscular';
 
 export type CharacterDesign = {
   id: string;
@@ -41,6 +41,7 @@ export type CharacterDesign = {
     eyeBags?: boolean; // permanent eye bags (lack of sleep), regardless of expression
     shinyFace?: boolean; // tire-shine gloss: glossy highlights on the face, glinting eyes
     noBlink?: boolean; // can't blink (waterproof tire shine)
+    abs?: boolean; // pecs + six-pack lines on the torso (best with tank tops)
   };
 };
 
@@ -140,6 +141,22 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     shoes: '#f4f4f4',
     extras: {teethGlow: true, shinyFace: true, noBlink: true},
   },
+  // Part 6: protein shakes + heavy lifting. Muscular V-taper, biceps, six-pack. Tire shine finally wore off.
+  mikeBuff: {
+    id: 'mikeBuff',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tank', color: '#2f7cf6', shade: '#2361c4'},
+    bottom: {color: '#2b2f3a', shade: '#1e212a', style: 'shorts'},
+    shoes: '#f4f4f4',
+    extras: {teethGlow: true, abs: true, sweatband: '#ffffff', sparkleJaw: true},
+  },
   // Tony: Dev's cousin, a mechanic who "also does teeth"
   tony: {
     id: 'tony',
@@ -227,4 +244,5 @@ export const BODY = {
   slim: {sw: 92, ww: 78, hw: 92, legGap: 46, headRx: 112, headRy: 124, chin: 0},
   average: {sw: 106, ww: 100, hw: 104, legGap: 52, headRx: 116, headRy: 126, chin: 0},
   chubby: {sw: 114, ww: 152, hw: 128, legGap: 62, headRx: 126, headRy: 126, chin: 1},
+  muscular: {sw: 138, ww: 90, hw: 100, legGap: 56, headRx: 116, headRy: 126, chin: 0},
 } as const;

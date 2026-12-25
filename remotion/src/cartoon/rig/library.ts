@@ -41,7 +41,7 @@ export const EXPRESSIONS: Record<ExpressionName, FaceParams> = {
   angry: {browAngle: -24, browY: 8, eyeOpen: 0.85, pupil: 0.85, smile: -0.6, mouthW: 32, mouthOpen: 0.2, sweat: 0, blush: 0.25, bags: 0, lidTilt: -6},
 };
 
-export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray';
+export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker';
 
 export type PoseName =
   | 'idle'
@@ -63,7 +63,8 @@ export type PoseName =
   | 'lift'
   | 'flex'
   | 'wrenchWork'
-  | 'spray';
+  | 'spray'
+  | 'drink';
 
 type ArmTarget = {x: number; y: number; hand: HandShape; front?: boolean; handRot?: number};
 /** L arm = screen-left side of a character facing the camera (x < 0); R = screen-right side (x > 0).
@@ -132,6 +133,12 @@ export const POSES: Record<PoseName, Pose> = {
     R: {x: 170, y: -470, hand: 'dumbbell'},
     shoulderLift: 4, headTilt: -4, lean: -2,
     wiggle: {arm: 'R', ax: 10, ay: 120, hz: 0.9},
+  },
+  drink: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 75, y: -650, hand: 'shaker', front: true},
+    shoulderLift: 0, headTilt: -10, lean: -2,
+    wiggle: {arm: 'R', ax: 4, ay: 8, hz: 2.2},
   },
   spray: {
     L: {x: -150, y: -300, hand: 'open'},

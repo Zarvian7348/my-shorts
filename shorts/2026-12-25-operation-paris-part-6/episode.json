@@ -1,0 +1,1098 @@
+{
+ "slug": "2026-12-25-operation-paris-part-6",
+ "series": "OPERATION PARIS",
+ "part": "PART 6",
+ "nextPart": "PART 7",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1281,
+ "freezeFrame": 1131,
+ "cast": {
+  "mike": {
+   "design": "mikeEyes",
+   "track": "track_mike.wav"
+  },
+  "dev": {
+   "design": "devCoach",
+   "track": "track_dev.wav"
+  },
+  "chloe": {
+   "design": "chloe",
+   "track": "track_chloe.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "gym",
+   "from": 0,
+   "background": "gym",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "to": 350
+  },
+  {
+   "id": "day3",
+   "from": 350,
+   "background": "gym",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": {
+      "id": "mikePump",
+      "name": "Mike",
+      "body": "average",
+      "jaw": "chiseled",
+      "teeth": "#ffffff",
+      "skin": "#f2c19d",
+      "skinShade": "#d99c78",
+      "eye": "#5b3b22",
+      "hair": {
+       "style": "messy",
+       "color": "#3a2a20",
+       "shade": "#241912"
+      },
+      "top": {
+       "style": "tank",
+       "color": "#2f7cf6",
+       "shade": "#2361c4"
+      },
+      "bottom": {
+       "color": "#2b2f3a",
+       "shade": "#1e212a",
+       "style": "shorts"
+      },
+      "shoes": "#f4f4f4",
+      "extras": {
+       "teethGlow": true,
+       "sweatband": "#ffffff"
+      }
+     }
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "to": 434
+  },
+  {
+   "id": "day6",
+   "from": 434,
+   "background": "gym",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeBuff"
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "to": 619
+  },
+  {
+   "id": "paris",
+   "from": 619,
+   "background": "cafe",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 560,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "chloe"
+   },
+   "to": 872
+  },
+  {
+   "id": "end",
+   "from": 872,
+   "background": "gym",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 320,
+     "facing": 1,
+     "design": "mikeBuff"
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "to": 1281
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "You guys picked A! Protein shakes and heavy lifting.",
+   "start": 0.15,
+   "end": 2.865
+  },
+  {
+   "speaker": "dev",
+   "text": "Six days. Six shakes a day. No marker.",
+   "start": 3.145,
+   "end": 6.707,
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Dev, these taste like chalk and regret.",
+   "start": 6.987,
+   "end": 8.88,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "dev",
+   "text": "Chalk builds abs. Now lift!",
+   "start": 9.16,
+   "end": 11.469,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Day three. My muscles have muscles!",
+   "start": 12.019,
+   "end": 14.223
+  },
+  {
+   "speaker": "mike",
+   "text": "Day six. Dev... I have abs!",
+   "start": 14.823,
+   "end": 16.552
+  },
+  {
+   "speaker": "dev",
+   "text": "Bro... you're a beach god now.",
+   "start": 16.832,
+   "end": 18.364,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "I'm so swole I can't even text!",
+   "start": 18.644,
+   "end": 20.444,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "chloe",
+   "text": "Mike! I booked the fanciest restaurant in town!",
+   "start": 20.994,
+   "end": 24.754
+  },
+  {
+   "speaker": "chloe",
+   "text": "And you're paying, mon amour. It's very expensive!",
+   "start": 25.034,
+   "end": 28.853,
+   "shot": {
+    "type": "close",
+    "on": "chloe"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Dev. I spent my rent on a chin.",
+   "start": 29.403,
+   "end": 31.039
+  },
+  {
+   "speaker": "dev",
+   "text": "Relax. I made a crypto coin. DevCoin.",
+   "start": 31.319,
+   "end": 34.973
+  },
+  {
+   "speaker": "mike",
+   "text": "DevCoin sounds like a scam, Dev!",
+   "start": 35.253,
+   "end": 37.343,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "idle"
+   },
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "flex",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 94,
+    "pose": "idle"
+   },
+   {
+    "f": 130,
+    "expr": "neutral",
+    "pose": "drink",
+    "look": [
+     0.4,
+     0
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 206,
+    "expr": "sad",
+    "pose": "drink"
+   },
+   {
+    "f": 357,
+    "expr": "happy",
+    "pose": "lift"
+   },
+   {
+    "f": 441,
+    "expr": "grin",
+    "pose": "armsUp",
+    "jump": true
+   },
+   {
+    "f": 505,
+    "pose": "idle"
+   },
+   {
+    "f": 529,
+    "expr": "smug",
+    "pose": "flex"
+   },
+   {
+    "f": 555,
+    "expr": "panicked",
+    "pose": "phone"
+   },
+   {
+    "f": 621,
+    "pose": "idle"
+   },
+   {
+    "f": 878,
+    "expr": "shocked",
+    "pose": "clutchChest"
+   },
+   {
+    "f": 939,
+    "pose": "idle"
+   },
+   {
+    "f": 1054,
+    "expr": "panicked",
+    "pose": "armsUp",
+    "jump": true
+   },
+   {
+    "f": 1121,
+    "expr": "panicked",
+    "pose": "armsUp"
+   }
+  ],
+  "dev": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 90,
+    "expr": "smug",
+    "pose": "explain"
+   },
+   {
+    "f": 209,
+    "pose": "idle"
+   },
+   {
+    "f": 271,
+    "expr": "angry",
+    "pose": "point"
+   },
+   {
+    "f": 352,
+    "pose": "idle"
+   },
+   {
+    "f": 501,
+    "expr": "shocked",
+    "pose": "clutchChest",
+    "jump": true
+   },
+   {
+    "f": 559,
+    "pose": "idle"
+   },
+   {
+    "f": 936,
+    "expr": "smug",
+    "pose": "point"
+   },
+   {
+    "f": 1057,
+    "pose": "idle"
+   }
+  ],
+  "chloe": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 626,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 747,
+    "expr": "flirty",
+    "pose": "thinking"
+   },
+   {
+    "f": 874,
+    "pose": "idle"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "You",
+   "start": 0.15,
+   "end": 0.23,
+   "speaker": "mike"
+  },
+  {
+   "word": "guys",
+   "start": 0.23,
+   "end": 0.43,
+   "speaker": "mike"
+  },
+  {
+   "word": "picked",
+   "start": 0.43,
+   "end": 0.82,
+   "speaker": "mike"
+  },
+  {
+   "word": "A!",
+   "start": 0.82,
+   "end": 1.21,
+   "speaker": "mike"
+  },
+  {
+   "word": "Protein",
+   "start": 1.21,
+   "end": 1.43,
+   "speaker": "mike"
+  },
+  {
+   "word": "shakes",
+   "start": 1.43,
+   "end": 1.83,
+   "speaker": "mike"
+  },
+  {
+   "word": "and",
+   "start": 1.83,
+   "end": 2.15,
+   "speaker": "mike"
+  },
+  {
+   "word": "heavy",
+   "start": 2.15,
+   "end": 2.35,
+   "speaker": "mike"
+  },
+  {
+   "word": "lifting.",
+   "start": 2.35,
+   "end": 2.61,
+   "speaker": "mike"
+  },
+  {
+   "word": "Six",
+   "start": 3.145,
+   "end": 3.525,
+   "speaker": "dev"
+  },
+  {
+   "word": "days.",
+   "start": 3.525,
+   "end": 3.805,
+   "speaker": "dev"
+  },
+  {
+   "word": "Six",
+   "start": 3.805,
+   "end": 4.395,
+   "speaker": "dev"
+  },
+  {
+   "word": "shakes",
+   "start": 4.395,
+   "end": 4.985,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 4.985,
+   "end": 5.045,
+   "speaker": "dev"
+  },
+  {
+   "word": "day.",
+   "start": 5.045,
+   "end": 5.245,
+   "speaker": "dev"
+  },
+  {
+   "word": "No",
+   "start": 5.885,
+   "end": 5.985,
+   "speaker": "dev"
+  },
+  {
+   "word": "marker.",
+   "start": 5.985,
+   "end": 6.225,
+   "speaker": "dev"
+  },
+  {
+   "word": "Dev,",
+   "start": 6.987,
+   "end": 7.147,
+   "speaker": "mike"
+  },
+  {
+   "word": "these",
+   "start": 7.367,
+   "end": 7.527,
+   "speaker": "mike"
+  },
+  {
+   "word": "taste",
+   "start": 7.527,
+   "end": 7.707,
+   "speaker": "mike"
+  },
+  {
+   "word": "like",
+   "start": 7.707,
+   "end": 7.987,
+   "speaker": "mike"
+  },
+  {
+   "word": "chalk",
+   "start": 7.987,
+   "end": 8.207,
+   "speaker": "mike"
+  },
+  {
+   "word": "and",
+   "start": 8.207,
+   "end": 8.447,
+   "speaker": "mike"
+  },
+  {
+   "word": "regret.",
+   "start": 8.447,
+   "end": 8.607,
+   "speaker": "mike"
+  },
+  {
+   "word": "Chalk",
+   "start": 9.16,
+   "end": 9.5,
+   "speaker": "dev"
+  },
+  {
+   "word": "builds",
+   "start": 9.5,
+   "end": 9.86,
+   "speaker": "dev"
+  },
+  {
+   "word": "abs.",
+   "start": 9.86,
+   "end": 10.04,
+   "speaker": "dev"
+  },
+  {
+   "word": "Now",
+   "start": 10.68,
+   "end": 10.88,
+   "speaker": "dev"
+  },
+  {
+   "word": "lift!",
+   "start": 10.88,
+   "end": 11.469,
+   "speaker": "dev"
+  },
+  {
+   "word": "Day",
+   "start": 12.019,
+   "end": 12.239,
+   "speaker": "mike"
+  },
+  {
+   "word": "three.",
+   "start": 12.239,
+   "end": 12.629,
+   "speaker": "mike"
+  },
+  {
+   "word": "My",
+   "start": 12.629,
+   "end": 13.019,
+   "speaker": "mike"
+  },
+  {
+   "word": "muscles",
+   "start": 13.019,
+   "end": 13.359,
+   "speaker": "mike"
+  },
+  {
+   "word": "have",
+   "start": 13.359,
+   "end": 13.579,
+   "speaker": "mike"
+  },
+  {
+   "word": "muscles!",
+   "start": 13.579,
+   "end": 14.039,
+   "speaker": "mike"
+  },
+  {
+   "word": "Day",
+   "start": 14.823,
+   "end": 14.923,
+   "speaker": "mike"
+  },
+  {
+   "word": "six.",
+   "start": 14.923,
+   "end": 15.563,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dev...",
+   "start": 15.563,
+   "end": 15.703,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 15.703,
+   "end": 15.903,
+   "speaker": "mike"
+  },
+  {
+   "word": "have",
+   "start": 15.903,
+   "end": 16.083,
+   "speaker": "mike"
+  },
+  {
+   "word": "abs!",
+   "start": 16.083,
+   "end": 16.303,
+   "speaker": "mike"
+  },
+  {
+   "word": "Bro...",
+   "start": 16.832,
+   "end": 17.112,
+   "speaker": "dev"
+  },
+  {
+   "word": "you're",
+   "start": 17.192,
+   "end": 17.332,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 17.332,
+   "end": 17.352,
+   "speaker": "dev"
+  },
+  {
+   "word": "beach",
+   "start": 17.352,
+   "end": 17.492,
+   "speaker": "dev"
+  },
+  {
+   "word": "god",
+   "start": 17.492,
+   "end": 17.732,
+   "speaker": "dev"
+  },
+  {
+   "word": "now.",
+   "start": 17.732,
+   "end": 17.992,
+   "speaker": "dev"
+  },
+  {
+   "word": "I'm",
+   "start": 18.644,
+   "end": 18.804,
+   "speaker": "mike"
+  },
+  {
+   "word": "so",
+   "start": 18.804,
+   "end": 18.984,
+   "speaker": "mike"
+  },
+  {
+   "word": "swole",
+   "start": 18.984,
+   "end": 19.364,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 19.364,
+   "end": 19.484,
+   "speaker": "mike"
+  },
+  {
+   "word": "can't",
+   "start": 19.484,
+   "end": 19.744,
+   "speaker": "mike"
+  },
+  {
+   "word": "even",
+   "start": 19.744,
+   "end": 19.884,
+   "speaker": "mike"
+  },
+  {
+   "word": "text!",
+   "start": 19.884,
+   "end": 20.204,
+   "speaker": "mike"
+  },
+  {
+   "word": "Mike!",
+   "start": 20.994,
+   "end": 21.374,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 22.054,
+   "end": 22.254,
+   "speaker": "chloe"
+  },
+  {
+   "word": "booked",
+   "start": 22.254,
+   "end": 22.454,
+   "speaker": "chloe"
+  },
+  {
+   "word": "the",
+   "start": 22.454,
+   "end": 22.714,
+   "speaker": "chloe"
+  },
+  {
+   "word": "fanciest",
+   "start": 22.714,
+   "end": 23.314,
+   "speaker": "chloe"
+  },
+  {
+   "word": "restaurant",
+   "start": 23.314,
+   "end": 23.554,
+   "speaker": "chloe"
+  },
+  {
+   "word": "in",
+   "start": 23.554,
+   "end": 23.974,
+   "speaker": "chloe"
+  },
+  {
+   "word": "town!",
+   "start": 23.974,
+   "end": 24.254,
+   "speaker": "chloe"
+  },
+  {
+   "word": "And",
+   "start": 25.034,
+   "end": 25.354,
+   "speaker": "chloe"
+  },
+  {
+   "word": "you're",
+   "start": 25.354,
+   "end": 25.534,
+   "speaker": "chloe"
+  },
+  {
+   "word": "paying,",
+   "start": 25.534,
+   "end": 25.794,
+   "speaker": "chloe"
+  },
+  {
+   "word": "mon",
+   "start": 25.794,
+   "end": 26.464,
+   "speaker": "chloe"
+  },
+  {
+   "word": "amour.",
+   "start": 26.464,
+   "end": 27.134,
+   "speaker": "chloe"
+  },
+  {
+   "word": "It's",
+   "start": 27.134,
+   "end": 27.414,
+   "speaker": "chloe"
+  },
+  {
+   "word": "very",
+   "start": 27.414,
+   "end": 27.614,
+   "speaker": "chloe"
+  },
+  {
+   "word": "expensive!",
+   "start": 27.614,
+   "end": 28.154,
+   "speaker": "chloe"
+  },
+  {
+   "word": "Dev.",
+   "start": 29.403,
+   "end": 29.703,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 29.703,
+   "end": 29.783,
+   "speaker": "mike"
+  },
+  {
+   "word": "spent",
+   "start": 29.783,
+   "end": 29.983,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 29.983,
+   "end": 30.183,
+   "speaker": "mike"
+  },
+  {
+   "word": "rent",
+   "start": 30.183,
+   "end": 30.363,
+   "speaker": "mike"
+  },
+  {
+   "word": "on",
+   "start": 30.363,
+   "end": 30.563,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 30.563,
+   "end": 30.643,
+   "speaker": "mike"
+  },
+  {
+   "word": "chin.",
+   "start": 30.643,
+   "end": 30.823,
+   "speaker": "mike"
+  },
+  {
+   "word": "Relax.",
+   "start": 31.319,
+   "end": 31.739,
+   "speaker": "dev"
+  },
+  {
+   "word": "I",
+   "start": 32.599,
+   "end": 32.639,
+   "speaker": "dev"
+  },
+  {
+   "word": "made",
+   "start": 32.639,
+   "end": 32.759,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 32.759,
+   "end": 32.859,
+   "speaker": "dev"
+  },
+  {
+   "word": "crypto",
+   "start": 32.859,
+   "end": 33.059,
+   "speaker": "dev"
+  },
+  {
+   "word": "coin.",
+   "start": 33.059,
+   "end": 33.439,
+   "speaker": "dev"
+  },
+  {
+   "word": "DevCoin.",
+   "start": 33.439,
+   "end": 34.973,
+   "speaker": "dev"
+  },
+  {
+   "word": "DevCoin",
+   "start": 35.253,
+   "end": 35.613,
+   "speaker": "mike"
+  },
+  {
+   "word": "sounds",
+   "start": 35.613,
+   "end": 36.013,
+   "speaker": "mike"
+  },
+  {
+   "word": "like",
+   "start": 36.013,
+   "end": 36.313,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 36.313,
+   "end": 36.393,
+   "speaker": "mike"
+  },
+  {
+   "word": "scam,",
+   "start": 36.393,
+   "end": 36.633,
+   "speaker": "mike"
+  },
+  {
+   "word": "Dev!",
+   "start": 36.853,
+   "end": 37.073,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 344,
+   "name": "boing",
+   "vol": 0.35
+  },
+  {
+   "f": 346,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 361,
+   "name": "pop",
+   "vol": 0.6
+  },
+  {
+   "f": 427,
+   "name": "thud",
+   "vol": 0.5
+  },
+  {
+   "f": 430,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 445,
+   "name": "sparkle",
+   "vol": 0.6
+  },
+  {
+   "f": 475,
+   "name": "choir",
+   "vol": 0.55
+  },
+  {
+   "f": 613,
+   "name": "buzz",
+   "vol": 0.5
+  },
+  {
+   "f": 615,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 866,
+   "name": "ding",
+   "vol": 0.35
+  },
+  {
+   "f": 868,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 931,
+   "name": "sting",
+   "vol": 0.45
+  },
+  {
+   "f": 1131,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1139,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1147,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1155,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  253,
+  597,
+  1003,
+  1106
+ ],
+ "stamps": [
+  {
+   "f": 4,
+   "text": "YOU PICKED A ✅",
+   "color": "#2f7cf6",
+   "dur": 2.2
+  },
+  {
+   "f": 361,
+   "text": "DAY 3",
+   "color": "#e0a100",
+   "dur": 1.3
+  },
+  {
+   "f": 445,
+   "text": "DAY 6",
+   "color": "#2fbf71",
+   "dur": 1.3
+  }
+ ],
+ "flashes": [
+  475
+ ],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "GET A REAL JOB 💼",
+ "optionB": "GO ALL IN ON DEVCOIN 📉",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 7"
+}

@@ -1,0 +1,631 @@
+{
+ "slug": "2026-12-27-operation-paris-part-7",
+ "series": "OPERATION PARIS",
+ "part": "PART 7",
+ "nextPart": "PART 8",
+ "hero": "mike",
+ "heroName": "Mike",
+ "seed": 7,
+ "cast": {
+  "mike": {
+   "design": "mikeBuffTee",
+   "name": "Mike",
+   "voice": "en_US-ryan-high",
+   "lengthScale": 0.86,
+   "expr": "happy"
+  },
+  "barb": {
+   "design": "barb",
+   "name": "Barb",
+   "voice": "en_US-kathleen-medium",
+   "lengthScale": 0.88,
+   "expr": "angry"
+  },
+  "doc": {
+   "design": "doc",
+   "name": "Dr. Max",
+   "voice": "en_GB-vctk-medium",
+   "lengthScale": 0.86,
+   "speaker": "p226",
+   "pitch": -2,
+   "expr": "neutral"
+  },
+  "captain": {
+   "design": "captain",
+   "name": "Captain",
+   "voice": "en_US-john-medium",
+   "lengthScale": 0.95,
+   "pitch": -1.5,
+   "expr": "sad"
+  },
+  "dev": {
+   "design": "dev",
+   "name": "Dev",
+   "voice": "en_US-joe-medium",
+   "lengthScale": 0.86,
+   "expr": "neutral"
+  },
+  "chloe": {
+   "design": "chloe",
+   "name": "Chloé",
+   "voice": "en_US-amy-medium",
+   "lengthScale": 0.88,
+   "expr": "sad",
+   "pose": "phone"
+  }
+ },
+ "scenes": [
+  {
+   "id": "room",
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 540,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   }
+  },
+  {
+   "id": "burger",
+   "background": "burger",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 310,
+     "facing": 1,
+     "design": "mikeBurger"
+    },
+    {
+     "id": "barb",
+     "x": 810,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "id": "hiring",
+   "background": "clinic",
+   "variant": "hiring",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 310,
+     "facing": 1
+    },
+    {
+     "id": "doc",
+     "x": 800,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "two"
+   }
+  },
+  {
+   "id": "harbor",
+   "background": "harbor",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 300,
+     "facing": 1,
+     "design": "mikeLight"
+    },
+    {
+     "id": "captain",
+     "x": 810,
+     "facing": -1,
+     "scale": 0.96
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   }
+  },
+  {
+   "id": "payday",
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 310,
+     "facing": 1,
+     "design": "mikeRich"
+    },
+    {
+     "id": "dev",
+     "x": 800,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "props": [
+    {
+     "name": "skateboard",
+     "x": 556,
+     "y": 1334,
+     "rot": 5,
+     "scale": 0.95
+    },
+    {
+     "name": "cashRain",
+     "dur": 3.6
+    },
+    {
+     "name": "cashRain",
+     "front": true,
+     "dur": 3.4
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   }
+  },
+  {
+   "id": "gate",
+   "background": "airport",
+   "variant": "delayed",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 520,
+     "facing": 1
+    }
+   ],
+   "props": [
+    {
+     "name": "suitcase",
+     "x": 800,
+     "y": 1726,
+     "scale": 0.95
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   }
+  },
+  {
+   "id": "car",
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 310,
+     "facing": 1,
+     "design": "mikeRich"
+    },
+    {
+     "id": "dev",
+     "x": 800,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "props": [
+    {
+     "name": "skateboard",
+     "x": 556,
+     "y": 1334,
+     "rot": 5,
+     "scale": 0.95
+    }
+   ],
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   }
+  },
+  {
+   "id": "insert",
+   "background": "bedroom",
+   "quiet": true,
+   "actors": [],
+   "props": [
+    {
+     "name": "skateboard",
+     "x": 548,
+     "y": 1334,
+     "rot": 3,
+     "wobble": true
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 552,
+    "y": 1118,
+    "zoom": 2.15
+   }
+  },
+  {
+   "id": "car2",
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 310,
+     "facing": 1,
+     "design": "mikeRich"
+    },
+    {
+     "id": "dev",
+     "x": 800,
+     "facing": -1,
+     "scale": 0.97
+    }
+   ],
+   "props": [
+    {
+     "name": "skateboard",
+     "x": 556,
+     "y": 1334,
+     "rot": 5,
+     "scale": 0.95
+    }
+   ],
+   "shot": {
+    "type": "two"
+   },
+   "quiet": true
+  }
+ ],
+ "lines": [
+  {
+   "scene": "room",
+   "speaker": "mike",
+   "text": "You guys picked A! She lands tomorrow. I need money!",
+   "tts": "You guys picked, A! She lands tomorrow. I need money!",
+   "expr": "happy",
+   "pose": "flex",
+   "turn": 0,
+   "look": [
+    0,
+    0
+   ],
+   "stamp": {
+    "text": "YOU PICKED A ✅",
+    "color": "#2f7cf6",
+    "sfx": "ding",
+    "dur": 2.0
+   },
+   "react": {
+    "mike": {
+     "expr": "panicked",
+     "pose": "panicHead",
+     "delay": 1.25
+    }
+   }
+  },
+  {
+   "scene": "burger",
+   "speaker": "barb",
+   "text": "Mike, you crushed forty burgers today.",
+   "expr": "angry",
+   "pose": "hips",
+   "shot": {
+    "type": "two"
+   },
+   "react": {
+    "mike": {
+     "expr": "sad",
+     "pose": "holdBurger",
+     "hold": true,
+     "turn": 0.35,
+     "look": [
+      0.4,
+      0
+     ],
+     "delay": -0.4
+    }
+   }
+  },
+  {
+   "scene": "burger",
+   "speaker": "mike",
+   "text": "I was being gentle!",
+   "expr": "panicked",
+   "pose": "holdBurger",
+   "hold": true,
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "cut": true,
+   "punch": true,
+   "sfx": [
+    {
+     "name": "splat",
+     "at": "gentle",
+     "vol": 0.6
+    }
+   ],
+   "stamp": {
+    "text": "FIRED 🔥",
+    "color": "#ff3b4e",
+    "at": "end",
+    "dur": 0.95,
+    "sfx": "thud"
+   }
+  },
+  {
+   "scene": "hiring",
+   "speaker": "mike",
+   "text": "Hey! I saw the hiring sign.",
+   "expr": "happy",
+   "pose": "wave",
+   "pauseBefore": 0.95
+  },
+  {
+   "scene": "hiring",
+   "speaker": "doc",
+   "text": "You! You're still banned!",
+   "expr": "angry",
+   "pose": "point",
+   "jump": true,
+   "punch": true,
+   "sfx": [
+    {
+     "name": "scratch",
+     "at": -0.45,
+     "vol": 0.45
+    }
+   ],
+   "stamp": {
+    "text": "STILL BANNED 🚫",
+    "color": "#ff3b4e",
+    "at": "banned",
+    "dur": 1.35,
+    "sfx": "thud"
+   },
+   "react": {
+    "mike": {
+     "expr": "shocked",
+     "pose": "armsUp",
+     "delay": 0.45
+    }
+   },
+   "pauseBefore": 0.4
+  },
+  {
+   "scene": "harbor",
+   "speaker": "captain",
+   "text": "The lighthouse is broken! Show me those teeth!",
+   "expr": "sad",
+   "pose": "explain",
+   "shot": {
+    "type": "two"
+   },
+   "pauseBefore": 0.95,
+   "sfx": [
+    {
+     "name": "waves",
+     "at": -0.35,
+     "vol": 0.1,
+     "dur": 9
+    },
+    {
+     "name": "gull",
+     "at": -0.45,
+     "vol": 0.2
+    }
+   ],
+   "react": {
+    "captain": {
+     "expr": "angry",
+     "pose": "point",
+     "delay": 1.5
+    },
+    "mike": {
+     "expr": "sad",
+     "pose": "idle",
+     "delay": -0.4
+    }
+   }
+  },
+  {
+   "scene": "harbor",
+   "speaker": "mike",
+   "text": "Like this?",
+   "expr": "grin",
+   "pose": "hips",
+   "hold": true,
+   "pauseBefore": 0.5,
+   "flash": 0.1,
+   "punch": true,
+   "sfx": [
+    {
+     "name": "horn",
+     "at": 0.62,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "harbor",
+   "speaker": "captain",
+   "text": "Ha! You're hired! Best lighthouse ever!",
+   "expr": "happy",
+   "pose": "armsUp",
+   "hold": true,
+   "jump": true,
+   "shot": {
+    "type": "wide"
+   },
+   "pauseBefore": 1.1,
+   "stamp": {
+    "text": "HIRED! ⚓",
+    "color": "#1fa05a",
+    "at": "hired",
+    "dur": 1.6,
+    "sfx": "ding"
+   },
+   "lengthScale": 0.98
+  },
+  {
+   "scene": "payday",
+   "speaker": "mike",
+   "text": "Fresh haircut, gold chain, and dinner money!",
+   "expr": "grin",
+   "pose": "holdCash",
+   "hold": true,
+   "pauseBefore": 0.75,
+   "stamp": {
+    "text": "PAYDAY 💰",
+    "color": "#1fa05a",
+    "dur": 1.6,
+    "sfx": "chaching",
+    "y": 1080
+   }
+  },
+  {
+   "scene": "payday",
+   "speaker": "dev",
+   "text": "Bro, you got rich by smiling?",
+   "expr": "shocked",
+   "pose": "clutchChest",
+   "jump": true,
+   "shot": {
+    "type": "two"
+   },
+   "cut": true
+  },
+  {
+   "scene": "payday",
+   "speaker": "mike",
+   "text": "Fifty ships. Zero crashes.",
+   "expr": "smug",
+   "pose": "holdCash",
+   "hold": true,
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "cut": true,
+   "punch": true,
+   "sfx": [
+    {
+     "name": "sparkle",
+     "at": "end",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "speaker": "chloe",
+   "text": "Mike! My flight is delayed. One more week!",
+   "expr": "sad",
+   "pose": "phone",
+   "hold": true,
+   "sfx": [
+    {
+     "name": "buzz",
+     "at": -0.75,
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "speaker": "chloe",
+   "text": "So pick me up in your nice car, mon amour!",
+   "expr": "flirty",
+   "pose": "phone",
+   "hold": true,
+   "shot": {
+    "type": "medium",
+    "on": "chloe"
+   }
+  },
+  {
+   "scene": "car",
+   "speaker": "mike",
+   "text": "My nice what?!",
+   "expr": "shocked",
+   "pose": "phone",
+   "hold": true,
+   "jump": true,
+   "punch": true,
+   "sfx": [
+    {
+     "name": "scratch",
+     "at": -0.62,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "scene": "insert",
+   "speaker": "dev",
+   "text": "Bro... that's your car.",
+   "expr": "smug",
+   "pose": "point",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": 0.62,
+     "vol": 0.45
+    },
+    {
+     "name": "slide_down",
+     "at": "end",
+     "vol": 0.35
+    }
+   ],
+   "pauseBefore": 0.4
+  },
+  {
+   "scene": "car2",
+   "speaker": "dev",
+   "text": "Buy a cheap used car, or rent a Lambo.",
+   "expr": "smug",
+   "pose": "explain",
+   "shot": {
+    "type": "two"
+   },
+   "pauseBefore": 0.75,
+   "react": {
+    "mike": {
+     "expr": "sad",
+     "pose": "idle",
+     "delay": -0.5
+    }
+   }
+  },
+  {
+   "scene": "car2",
+   "speaker": "mike",
+   "text": "I can't even parallel park the skateboard!",
+   "expr": "panicked",
+   "pose": "armsUp",
+   "jump": true,
+   "hold": true,
+   "shot": {
+    "type": "close",
+    "on": "mike"
+   },
+   "cut": true,
+   "punch": true
+  }
+ ],
+ "freeze": {
+  "mike": {
+   "expr": "panicked",
+   "pose": "armsUp"
+  }
+ },
+ "optionA": "BUY A USED CAR WITH 300K MILES 🚗",
+ "optionB": "RENT A LAMBO FOR ONE DAY 🏎️",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 8",
+ "musicVolume": 0.1
+}

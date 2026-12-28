@@ -85,13 +85,15 @@ export const buildChunks = (words: TimedWord[], untilSec: number): Chunk[] => {
 };
 
 /** Bold rounded white subtitles, thick black outline, lower third. */
-export const Subtitles: React.FC<{words: TimedWord[]; hideFrom: number; y?: number}> = ({words, hideFrom, y = 1430}) => {
+export const Subtitles: React.FC<{words: TimedWord[]; hideFrom: number; cuts?: number[]; y?: number}> = ({words, hideFrom, cuts = [], y = 1430}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const chunks = React.useMemo(() => buildChunks(words, hideFrom / fps), [words, hideFrom, fps]);
   if (frame >= hideFrom) return null;
   const t = frame / fps;
-  const i = chunks.findIndex((c, k) => t >= c.start && t < Math.min(chunks[k + 1]?.start ?? Infinity, c.end + 0.35));
+  // a finished subtitle never hangs over into the next scene
+  const nextCut = (end: number) => cuts.map((c) => c / fps).find((c) => c > end - 0.08) ?? Infinity;
+  const i = chunks.findIndex((c, k) => t >= c.start && t < Math.min(chunks[k + 1]?.start ?? Infinity, c.end + 0.35, nextCut(c.end)));
   if (i < 0) return null;
   const c = chunks[i];
   const local = frame - Math.round(c.start * fps);
@@ -160,7 +162,7 @@ const ChoiceCard: React.FC<{tag: string; text: string; color: string; top: numbe
       >
         {tag}
       </div>
-      <div style={{fontFamily: ROUNDED, fontWeight: 700, fontSize: 56, lineHeight: 1.12, color: '#111', padding: '20px 34px 26px', textAlign: 'center'}}>
+      <div style={{fontFamily: ROUNDED, fontWeight: 700, fontSize: 56, lineHeight: 1.12, color: '#111', padding: '20px 34px 26px', textAlign: 'center', textWrap: 'balance'} as React.CSSProperties}>
         {text}
       </div>
     </div>

@@ -1,6 +1,6 @@
 // Character designs: pure data, so a new character is a new entry here (or inline in episode.json).
 
-export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick';
+export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick' | 'fade';
 export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat' | 'tank';
 export type BodyType = 'slim' | 'average' | 'chubby' | 'muscular';
 
@@ -41,7 +41,15 @@ export type CharacterDesign = {
     eyeBags?: boolean; // permanent eye bags (lack of sleep), regardless of expression
     shinyFace?: boolean; // tire-shine gloss: glossy highlights on the face, glinting eyes
     noBlink?: boolean; // can't blink (waterproof tire shine)
-    abs?: boolean; // pecs + six-pack lines on the torso (best with tank tops)
+    abs?: boolean; // pecs + six-pack lines on the torso (subtler under a tee)
+    teethBeam?: boolean; // the teeth throw a sweeping lighthouse beam whenever they glow
+    watch?: string; // wristwatch colour
+    beard?: string; // full beard colour
+    captainHat?: boolean;
+    goldButtons?: boolean; // double-breasted buttons (pair with a blazer)
+    visor?: string; // fast-food visor colour
+    apron?: string; // apron colour
+    nameTag?: string; // text on the chest tag
   };
 };
 
@@ -157,6 +165,82 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     shoes: '#f4f4f4',
     extras: {teethGlow: true, abs: true, sweatband: '#ffffff', sparkleJaw: true},
   },
+  // Part 7 stages. Same muscles as mikeBuff, in everyday clothes.
+  mikeBuffTee: {
+    id: 'mikeBuffTee',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2f7cf6', shade: '#2361c4'},
+    bottom: {color: '#3b4252', shade: '#2b303c'},
+    shoes: '#f4f4f4',
+    extras: {teethGlow: true, abs: true},
+  },
+  // First job: the burger place (fired within the day)
+  mikeBurger: {
+    id: 'mikeBurger',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'messy', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#e2483d', shade: '#b8362d'},
+    bottom: {color: '#2b2f3a', shade: '#1e212a'},
+    shoes: '#f4f4f4',
+    extras: {visor: '#ffd400', apron: '#fff3d6', nameTag: 'MIKE'},
+  },
+  // Payday: first proper haircut, gold chain, watch, black tee. The money upgrade.
+  mikeRich: {
+    id: 'mikeRich',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'fade', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2a2d38', shade: '#1b1d26'},
+    bottom: {color: '#4a6a94', shade: '#3a5478'},
+    shoes: '#ffffff',
+    extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a'},
+  },
+  // Barb: runs the burger place, has seen it all
+  barb: {
+    id: 'barb',
+    name: 'Barb',
+    body: 'average',
+    skin: '#e9b795',
+    skinShade: '#cc9270',
+    eye: '#3f5a4a',
+    hair: {style: 'bun', color: '#8c4a2f', shade: '#5f2f1c'},
+    top: {style: 'tee', color: '#e2483d', shade: '#b8362d'},
+    bottom: {color: '#2b2f3a', shade: '#1e212a'},
+    shoes: '#2b2d36',
+    extras: {visor: '#ffd400', apron: '#fff3d6', nameTag: 'BARB', lashes: true, lipstick: '#b0384a'},
+  },
+  // The harbor captain who needs a new lighthouse
+  captain: {
+    id: 'captain',
+    name: 'Captain',
+    body: 'chubby',
+    skin: '#e6a988',
+    skinShade: '#c78565',
+    eye: '#2f6d8f',
+    hair: {style: 'short', color: '#eceae4', shade: '#a19e92'},
+    top: {style: 'blazer', color: '#24345c', shade: '#182544', accent: '#f4f1ea'},
+    bottom: {color: '#1b2236', shade: '#121828'},
+    shoes: '#1a1a1a',
+    extras: {beard: '#eceae4', captainHat: true, goldButtons: true},
+  },
   // Tony: Dev's cousin, a mechanic who "also does teeth"
   tony: {
     id: 'tony',
@@ -240,9 +324,13 @@ export const DESIGNS: Record<string, CharacterDesign> = {
   },
 };
 
+// On the job as a lighthouse: same clothes, but a grin throws a beam
+DESIGNS.mikeLight = {...DESIGNS.mikeBuffTee, id: 'mikeLight', extras: {...DESIGNS.mikeBuffTee.extras, teethBeam: true}};
+
+// headLift raises the head to show a neck (the other bodies sit their head right on the shoulders)
 export const BODY = {
-  slim: {sw: 92, ww: 78, hw: 92, legGap: 46, headRx: 112, headRy: 124, chin: 0},
-  average: {sw: 106, ww: 100, hw: 104, legGap: 52, headRx: 116, headRy: 126, chin: 0},
-  chubby: {sw: 114, ww: 152, hw: 128, legGap: 62, headRx: 126, headRy: 126, chin: 1},
-  muscular: {sw: 138, ww: 90, hw: 100, legGap: 56, headRx: 116, headRy: 126, chin: 0},
+  slim: {sw: 92, ww: 78, hw: 92, legGap: 46, headRx: 112, headRy: 124, chin: 0, headLift: 0},
+  average: {sw: 106, ww: 100, hw: 104, legGap: 52, headRx: 116, headRy: 126, chin: 0, headLift: 0},
+  chubby: {sw: 114, ww: 152, hw: 128, legGap: 62, headRx: 126, headRy: 126, chin: 1, headLift: 0},
+  muscular: {sw: 138, ww: 92, hw: 100, legGap: 56, headRx: 116, headRy: 126, chin: 0, headLift: 38},
 } as const;

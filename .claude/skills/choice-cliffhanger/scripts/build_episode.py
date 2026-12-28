@@ -20,6 +20,8 @@ import re
 import shutil
 import subprocess
 import sys
+import wave
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -28,6 +30,7 @@ FPS = 30
 SR = 48000
 VOICES = os.path.expanduser("~/.cache/piper-voices")
 MIN_DUR, MAX_DUR, FREEZE_LEN = 40.0, 50.0, 5.0
+LINE_LUFS = -16.0  # every line is levelled to this, so no character is quieter than another
 
 
 def sh(*a, **k):
@@ -43,8 +46,22 @@ def load16k(path):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
 def norm(w):
-    return re.sub(r"[^a-z0-9']", "", w.lower().replace("é", "e").replace("’", "'"))
+    w = re.sub(r"[^a-z0-9']", "", w.lower().replace("é", "e").replace("’", "'"))
+    if w.isdigit() and int(w) < 100:  # whisper writes "40" for "forty"
+        n = int(w)
+        return ONES[n] if n < 20 else TENS[n // 10 - 2] + (ONES[n % 10] if n % 10 else "")
+    return w
+
+
+def clarity(tokens, heard):
+    """How much of the line speech recognition understood, 0..1."""
+    a, b = [norm(t) for t in tokens], [norm(w[0]) for w in heard]
+    return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
 
 
 _model = None
@@ -85,11 +102,64 @@ def align(tokens, heard, dur):
     return times
 
 
-def piper(text, voice, length_scale, out):
+def tighten(src, dst, max_pause=0.2, sr=22050):
+    """Copy a spoken line without its dead air: no silence before/after, and pauses inside capped at max_pause."""
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", src, "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"])
+    x = np.frombuffer(raw, np.int16).astype(np.float32)
+    h = sr // 100
+    e = np.array([np.sqrt((x[i : i + h] ** 2).mean()) for i in range(0, max(1, len(x) - h), h)])
+    on = np.flatnonzero(e > max(e.max() * 0.03, 90))
+    if len(on) == 0:
+        shutil.copy(src, dst)
+        return
+    # keep 50 ms before and 80 ms after each voiced run, so soft consonants and word tails aren't clipped
+    runs = []
+    for i in on:
+        a, b = max(0, i - 5), min(len(e), i + 9)
+        if runs and a - runs[-1][1] <= max_pause * 100:
+            runs[-1][1] = max(runs[-1][1], b)
+        else:
+            runs.append([a, b])
+    fade = np.linspace(0, 1, sr // 200)
+    out = []
+    for k, (a, b) in enumerate(runs):
+        seg = x[a * h : b * h].copy()
+        seg[: len(fade)] *= fade
+        seg[-len(fade) :] *= fade[::-1]
+        if k:
+            out.append(np.zeros(int(max_pause * sr), np.float32))
+        out.append(seg)
+    with wave.open(dst, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(np.concatenate(out).astype(np.int16).tobytes())
+
+
+def line_gain(path):
+    """Linear gain that brings one spoken line to LINE_LUFS (falls back to RMS for clips too short to gate)."""
+    t = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", t)
+    lufs = float(m[-1]) if m else -70.0
+    if lufs <= -60:
+        x = load16k(path)
+        lufs = 20 * math.log10(max(1e-6, float(np.sqrt((x[np.abs(x) > 0.02] ** 2).mean() if (np.abs(x) > 0.02).any() else 1e-6))))
+    return 10 ** (max(-10.0, min(10.0, LINE_LUFS - lufs)) / 20)
+
+
+def piper(text, voice, length_scale, out, speaker=None, pitch=0.0):
     model = os.path.join(VOICES, voice + ".onnx")
     if not os.path.exists(model):
         sys.exit(f"missing Piper voice {model}: download {voice}.onnx and .onnx.json from huggingface.co/rhasspy/piper-voices")
-    sh(sys.executable, "-m", "piper", "-m", model, "--length-scale", str(length_scale), "--sentence-silence", "0.08", "-f", out, input=text.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    extra = []
+    if speaker is not None:  # multi-speaker voices such as en_GB-vctk-medium: name ("p226") or number
+        ids = json.load(open(model + ".json")).get("speaker_id_map", {})
+        extra = ["--speaker", str(ids.get(str(speaker), speaker))]
+    raw = out + ".raw.wav" if pitch else out
+    sh(sys.executable, "-m", "piper", "-m", model, "--length-scale", str(length_scale), "--sentence-silence", "0.08", *extra, "-f", raw, input=text.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, "OMP_NUM_THREADS": "1"})
+    if pitch:  # semitones; tempo is kept
+        sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"rubberband=pitch={2 ** (pitch / 12):.5f}:formant=preserved,highpass=f=80,equalizer=f=2800:t=q:w=1:g=3", out)  # presence keeps low voices clear
+        os.remove(raw)
 
 
 def place(files_starts, total, out, gains=None):
@@ -102,7 +172,7 @@ def place(files_starts, total, out, gains=None):
         inputs += ["-i", f]
         g = 1.0 if gains is None else gains[i]
         flt.append(f"[{i}:a]aresample={SR},volume={g},adelay={int(st * 1000)}:all=1[a{i}]")
-    flt.append("".join(f"[a{i}]" for i in range(len(files_starts))) + f"amix=inputs={len(files_starts)}:normalize=0,apad=whole_dur={total}[o]")
+    flt.append("".join(f"[a{i}]" for i in range(len(files_starts))) + f"amix=inputs={len(files_starts)}:normalize=0,alimiter=limit=0.95:level=disabled,apad=whole_dur={total}[o]")
     sh("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(flt), "-map", "[o]", "-t", str(total), "-ac", "2", "-ar", str(SR), out)
 
 
@@ -111,12 +181,14 @@ def main():
     ap.add_argument("draft")
     ap.add_argument("--voice", help="user recording of the whole dialogue (my_voice.mp3)")
     ap.add_argument("--skip-tts", action="store_true")
+    ap.add_argument("--retake", help="re-voice only these line numbers (from 0), e.g. 7,12; keep every other take")
     ap.add_argument("--repo", default=os.path.abspath(os.path.join(HERE, "../../../..")))
     a = ap.parse_args()
 
     D = json.load(open(a.draft))
     work = os.path.dirname(os.path.abspath(a.draft))
     os.makedirs(f"{work}/audio/lines", exist_ok=True)
+    os.makedirs(f"{work}/audio/tight", exist_ok=True)
     lines = D["lines"]
     cast = D["cast"]
     if not a.voice:
@@ -145,15 +217,49 @@ def main():
             l["_dur"] = l["end"] - l["start"]
         story_end = lines[-1]["end"]
     else:
+        only = {int(n) for n in a.retake.split(",")} if a.retake else None
         for i, l in enumerate(lines):
-            f = f"{work}/audio/lines/{i:02d}.wav"
-            if not a.skip_tts:
-                c = cast[l["speaker"]]
-                piper(l["text"], c.get("voice", "en_US-ryan-high"), l.get("lengthScale", c.get("lengthScale", 0.95)), f)
-            elif not os.path.exists(f):
-                sys.exit(f"--skip-tts but {f} is missing")
-            l["_file"] = f
-            l["_dur"] = duration(f)
+            l["_file"] = f"{work}/audio/lines/{i:02d}.wav"
+            l["_new"] = not a.skip_tts and (only is None or i in only)
+            if not l["_new"] and not os.path.exists(l["_file"]):
+                sys.exit(f"{l['_file']} is missing; run without --skip-tts / --retake")
+
+        def record(l, dst):
+            c = cast[l["speaker"]]
+            # "tts" lets the spoken text differ from the subtitle (pronunciation, a comma for timing)
+            piper(l.get("tts", l["text"]), c.get("voice", "en_US-ryan-high"), l.get("lengthScale", c.get("lengthScale", 0.95)), dst, c.get("speaker"), c.get("pitch", 0.0))
+
+        def trim(l, src):
+            if not D.get("tighten", True):
+                return src
+            tight = f"{work}/audio/tight/{os.path.basename(src)}"
+            tighten(src, tight, l.get("maxPause", D.get("maxPause", 0.2)))
+            return tight
+
+        with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as pool:
+            list(pool.map(lambda l: record(l, l["_file"]), [l for l in lines if l["_new"]]))
+            for l in lines:
+                l["_src"] = l["_file"]
+            # listen back: a line speech recognition can't follow gets three more takes, and the clearest one wins
+            for l, f in zip(lines, pool.map(lambda l: trim(l, l["_src"]), lines)):
+                l["_file"], l["_heard"] = f, whisper_words(f)
+                l["_clear"] = clarity(l["text"].split(), l["_heard"])
+            unclear = [l for l in lines if l["_new"] and l["_clear"] < 0.92]
+            jobs = [(l, l["_src"].replace(".wav", f".take{k}.wav")) for l in unclear for k in (2, 3, 4)]
+            list(pool.map(lambda j: record(*j), jobs))
+            for l, take in jobs:
+                heard = whisper_words(trim(l, take))
+                c = clarity(l["text"].split(), heard)
+                if c > l["_clear"] + 0.01:
+                    shutil.copy(take, l["_src"])
+                    trim(l, l["_src"])
+                    l["_clear"], l["_heard"] = c, heard
+                os.remove(take)
+            for l in unclear:
+                print(f"  retook {l['speaker']}: {l['text']!r} -> clarity {l['_clear']:.2f}")
+        for l in lines:
+            l["_dur"] = duration(l["_file"])
+            l["_gain"] = line_gain(l["_file"])
         # gaps: pauseBefore, or 0.28 s (0.55 s on a scene change); stretch to reach the 40 s minimum
         gaps = []
         for i, l in enumerate(lines):
@@ -177,9 +283,8 @@ def main():
             l["end"] = t
         story_end = t
         for l in lines:
-            heard = whisper_words(l["_file"])
             toks = l["text"].split()
-            tm = align(toks, heard, l["_dur"])
+            tm = align(toks, l["_heard"], l["_dur"])
             l["_words"] = [(tok, s, e) for tok, (s, e) in zip(toks, tm)]
 
     total = max(MIN_DUR, math.ceil((story_end + 0.35 + FREEZE_LEN) * FPS) / FPS)
@@ -198,9 +303,10 @@ def main():
             expr = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in spans) or "0"
             sh("ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"volume='if({expr},1,0)':eval=frame", "-t", str(total), f"{work}/audio/track_{spk}.wav")
     else:
-        place([(l["_file"], l["start"]) for l in lines], total, f"{work}/audio/vo.wav")
+        place([(l["_file"], l["start"]) for l in lines], total, f"{work}/audio/vo.wav", [l["_gain"] for l in lines])
         for spk in speakers:
-            place([(l["_file"], l["start"]) for l in lines if l["speaker"] == spk], total, f"{work}/audio/track_{spk}.wav")
+            mine = [l for l in lines if l["speaker"] == spk]
+            place([(l["_file"], l["start"]) for l in mine], total, f"{work}/audio/track_{spk}.wav", [l["_gain"] for l in mine])
 
     # ---------- 3. SFX + music ----------
     if not os.path.exists(f"{work}/audio/sfx/bassdrop.wav") or not os.path.exists(f"{work}/audio/music.wav"):
@@ -212,8 +318,9 @@ def main():
         first = next(l for l in lines if l.get("scene") == s["id"])
         start_f = 0 if si == 0 else round((first["start"] - 0.35) * FPS)
         sc = {"id": s["id"], "from": start_f, "background": s["background"], "actors": s["actors"], "shot": s.get("shot", {"type": "wide"})}
-        if s.get("variant"):
-            sc["variant"] = s["variant"]
+        for k in ("variant", "props", "quiet"):
+            if s.get(k):
+                sc[k] = s[k]
         scenes.append(sc)
     for i, s in enumerate(scenes):
         s["to"] = scenes[i + 1]["from"] if i + 1 < len(scenes) else n_frames
@@ -225,6 +332,21 @@ def main():
     flashes = []
     punches = []
     words = []
+
+    def cue(l, at):
+        """Frame for a cue: "start", "end", seconds into the line, or the word it should land on."""
+        f0 = round(l["start"] * FPS)
+        if at == "start":
+            return f0
+        if at == "end":
+            return round(l["end"] * FPS)
+        if isinstance(at, str):
+            hit = next((s for tok, s, _ in l["_words"] if norm(tok) == norm(at)), None)
+            if hit is None:
+                sys.exit(f"cue word {at!r} is not in the line {l['text']!r}")
+            return round((l["start"] + hit) * FPS)
+        return f0 + round(float(at) * FPS)
+
     for l in lines:
         f0 = round(l["start"] * FPS)
         f1 = round(l["end"] * FPS)
@@ -246,17 +368,15 @@ def main():
             if r.get("pose") and not r.get("hold"):
                 keys[who].append({"f": f1 + 10, "pose": "idle", "_revert": True, "_owner": rf})
         for s in l.get("sfx") or []:
-            at = s.get("at", "start")
-            ff = f0 if at == "start" else f1 if at == "end" else f0 + round(float(at) * FPS)
-            sfx.append({"f": max(0, ff), "name": s["name"], "vol": s.get("vol", 0.6)})
+            ff = cue(l, s.get("at", "start"))
+            sfx.append({"f": max(0, ff), "name": s["name"], "vol": s.get("vol", 0.6), **({"dur": s["dur"]} if "dur" in s else {})})
         if l.get("flash"):
             at = l["flash"] if isinstance(l["flash"], (int, float)) and not isinstance(l["flash"], bool) else 0.15
             flashes.append(f0 + round(float(at) * FPS))
             sfx.append({"f": f0 + round(float(at) * FPS), "name": "choir", "vol": 0.55})
         if l.get("stamp"):
             st = l["stamp"]
-            at = st.get("at", "start")
-            ff = f0 if at == "start" else f1 if at == "end" else f0 + round(float(at) * FPS)
+            ff = cue(l, st.get("at", "start"))
             stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "y") if k in st}})
             sfx.append({"f": max(0, ff), "name": st.get("sfx", "thud"), "vol": 0.6})
         for tok, s, e in l["_words"]:
@@ -278,6 +398,8 @@ def main():
             kept.append(k)
         keys[c] = kept
     for s in scenes[1:]:
+        if s.get("quiet"):
+            continue
         sfx.append({"f": max(0, s["from"] - 4), "name": "whoosh", "vol": 0.45})
     sfx += [
         {"f": freeze_frame, "name": "bassdrop", "vol": 1.0},

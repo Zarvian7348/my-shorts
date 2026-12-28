@@ -36,6 +36,7 @@ export type ActorProps = {
   audioSrc?: string; // this character's own VO track (full timeline). Drives the mouth when present.
   seed: number;
   uid: string;
+  facing?: 1 | -1; // lets the rig un-mirror text (name tags) on characters who face left
 };
 
 const EXPR_BLEND = 6;
@@ -103,7 +104,18 @@ const mouthFromAudio = (audio: AudioData, frame: number, fps: number) => {
   return {talk, viseme};
 };
 
-const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, keys, frame, speech, lines, seed, uid, audio}) => {
+/** Hop: dip, spring up, soft landing. Eased between keys, so no frame snaps even in a tight close-up. */
+const HOP: [number, number][] = [[0, 1], [4, 0.958], [9, 1.028], [14, 1.004], [17, 0.966], [21, 1.01], [25, 1]];
+const hopAt = (d: number) => {
+  if (d <= 0 || d >= 25) return {bob: 0, squash: 1};
+  const i = HOP.findIndex(([f]) => f > d) - 1;
+  const [f0, v0] = HOP[i];
+  const [f1, v1] = HOP[i + 1];
+  const air = clamp01((d - 4) / 12);
+  return {bob: -46 * 4 * air * (1 - air), squash: v0 + (v1 - v0) * (0.5 - 0.5 * Math.cos((Math.PI * (d - f0)) / (f1 - f0)))};
+};
+
+const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, keys, frame, speech, lines, seed, uid, facing, audio}) => {
   const {fps} = useVideoConfig();
   const f = frame;
   const t = f / fps;
@@ -119,7 +131,7 @@ const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, k
   const wig = {L: {x: 0, y: 0}, R: {x: 0, y: 0}};
   if (pose.wiggle) {
     const w = pose.wiggle;
-    const amt = (w.whenTalking ? energy : 1) * po.t;
+    const amt = (w.whenTalking ? energy : 1) * Math.abs(2 * po.t - 1);
     const ph = 2 * Math.PI * w.hz * t + seed;
     const dx = Math.sin(ph) * w.ax * amt;
     const dy = Math.sin(ph * 1.31 + 1.2) * w.ay * amt;
@@ -140,29 +152,24 @@ const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, k
   const talk = m.talk * gate;
 
   // jump with squash & stretch
-  let bob = 0;
+  let hop = 0;
   let squash = 1;
   for (const k of keys) {
     if (!k.jump) continue;
-    const d = f - k.f;
-    if (d < 0 || d > 16) continue;
-    if (d < 3) squash = 1 - 0.08 * (d / 3); // anticipation
-    else if (d < 13) {
-      const p = (d - 3) / 10;
-      bob = -Math.sin(Math.PI * p) * 46;
-      squash = 1 + 0.06 * Math.sin(Math.PI * p);
-    } else squash = 1 - 0.07 * Math.sin(Math.PI * ((d - 13) / 3)); // landing
+    const h = hopAt(f - k.f);
+    hop += h.bob;
+    squash *= h.squash;
   }
 
   // idle life
   const breath = Math.sin((2 * Math.PI * t) / 3.4 + seed);
   const sway = Math.sin((2 * Math.PI * t) / 5.3 + seed * 2) * 0.8 + energy * Math.sin(2 * Math.PI * 1.1 * t) * 0.7;
   const nod = talk * 2.2 + energy * Math.sin(2 * Math.PI * 1.7 * t + seed) * 1.5;
-  bob += -talk * 3;
+  const bob = -talk * 3;
   // hair follow-through: lags behind head tilt changes and bobs
   const tiltNow = pose.headTilt;
   const prevPose = blendPose(POSES[po.a], POSES[po.b], keyed<PoseName>(keys, f - 4, 'pose', 'idle', POSE_BLEND).t);
-  const hairLag = (prevPose.headTilt - tiltNow) * 0.6 + Math.sin(2 * Math.PI * t * 0.7 + seed) * 0.6 - bob * 0.05;
+  const hairLag = (prevPose.headTilt - tiltNow) * 0.6 + Math.sin(2 * Math.PI * t * 0.7 + seed) * 0.6 - (hop + bob) * 0.05;
 
   // occasional glance-aways when idle and not keyed recently
   const glance = hash01(Math.floor(t / 1.7), seed + 4) > 0.82 && energy < 0.1 ? 0.3 : 0;
@@ -176,6 +183,7 @@ const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, k
     look: {x: look.x + glance, y: look.y},
     turn,
     t,
+    hop,
     bob,
     squash,
     breath,
@@ -184,7 +192,7 @@ const ActorInner: React.FC<ActorProps & {audio: AudioData | null}> = ({design, k
     hairLag,
     armWiggle: wig,
   };
-  return <Character design={design} state={state} uid={uid} />;
+  return <Character design={design} state={state} uid={uid} facing={facing ?? 1} />;
 };
 
 const ActorWithAudio: React.FC<ActorProps & {audioSrc: string}> = (p) => {

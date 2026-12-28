@@ -70,3 +70,23 @@ export const RigPreview: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- lineup: any characters in any pose, for checking designs at full size ----------
+export type LineupItem = {design: string; pose: PoseName; expr: ExpressionName; x: number; y?: number; scale?: number; facing?: 1 | -1; talk?: boolean};
+export const RigLineup: React.FC<{bg?: BackgroundName; items?: LineupItem[]}> = ({bg = 'gym', items = []}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const span = [{start: 0, end: 60, text: 'bla'}];
+  return (
+    <AbsoluteFill style={{background: '#111'}}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <Background name={bg} t={frame / fps} />
+        {items.map((it, i) => (
+          <g key={i} transform={`translate(${it.x} ${it.y ?? 1730}) scale(${(it.facing ?? 1) * (it.scale ?? 1)} ${it.scale ?? 1})`}>
+            <Actor design={DESIGNS[it.design]} keys={[{f: -100, expr: it.expr, pose: it.pose}]} frame={frame} speech={it.talk ? span : []} lines={it.talk ? span : []} seed={i * 3.7 + 1} uid={`lu${i}`} facing={it.facing ?? 1} />
+          </g>
+        ))}
+      </svg>
+    </AbsoluteFill>
+  );
+};

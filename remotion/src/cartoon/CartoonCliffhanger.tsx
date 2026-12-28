@@ -5,6 +5,7 @@ import {Actor, ActorKey} from './rig/Actor';
 import {CharacterDesign, DESIGNS} from './rig/designs';
 import {clamp01, easeInOut} from './rig/library';
 import {Background, BackgroundName, BackgroundVariant, SceneShade} from './scenes/Backgrounds';
+import {Prop, SceneProp} from './scenes/Props';
 import {ChoiceEndCard, SeriesBadge, Stamps, Subtitles, TimedWord} from './ui/Overlays';
 
 loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
@@ -15,10 +16,11 @@ export type Shot =
   | {type: 'wide'}
   | {type: 'two'}
   | {type: 'medium'; on: string}
-  | {type: 'close'; on: string};
+  | {type: 'close'; on: string}
+  | {type: 'spot'; x: number; y: number; zoom?: number}; // cutaway to a prop
 
 export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign};
-export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; shot?: Shot};
+export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; props?: SceneProp[]; shot?: Shot; quiet?: boolean}; // quiet: a plain cut, no flash or whoosh
 export type EpisodeLine = {speaker: string; text: string; start: number; end: number; shot?: Shot; cut?: boolean};
 export type Episode = {
   slug: string;
@@ -34,7 +36,7 @@ export type Episode = {
   lines: EpisodeLine[];
   keys: Record<string, ActorKey[]>;
   words: TimedWord[];
-  sfx: {f: number; name: string; vol?: number}[];
+  sfx: {f: number; name: string; vol?: number; dur?: number}[];
   punches?: number[];
   stamps?: {f: number; text: string; color?: string; dur?: number; y?: number}[];
   flashes?: number[]; // blinding white flashes (e.g. glowing teeth)
@@ -52,6 +54,7 @@ const SHOT_BLEND = 14;
 type Cam = {cx: number; cy: number; zoom: number};
 
 const camFor = (shot: Shot, scene: EpisodeScene): Cam => {
+  if (shot.type === 'spot') return {cx: shot.x, cy: shot.y, zoom: shot.zoom ?? 2};
   const find = (id: string) => scene.actors.find((a) => a.id === id) ?? scene.actors[0];
   const head = (a: Placement, k: number) => (a.y ?? FEET_Y) - k * (a.scale ?? 1);
   if (shot.type === 'medium') {
@@ -67,7 +70,7 @@ const camFor = (shot: Shot, scene: EpisodeScene): Cam => {
     const a0 = scene.actors[0];
     return {cx: (Math.min(...xs) + Math.max(...xs)) / 2, cy: head(a0, 520), zoom: 1.22};
   }
-  return {cx: 540, cy: 960, zoom: 1};
+  return {cx: 540, cy: 960, zoom: 1.02}; // a hair of overscan leaves room for the drift
 };
 
 const clampCam = (c: Cam): Cam => {
@@ -117,7 +120,9 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
   }
   const drift = {x: Math.sin(f / 70) * 5, y: Math.cos(f / 90) * 4};
   const z = cam.zoom * punch;
-  const worldTransform = `translate(540 960) scale(${z}) translate(${-cam.cx + drift.x / z} ${-cam.cy + drift.y / z})`;
+  // clamp after adding the drift, so the edge of the set can never slide into frame
+  const view = clampCam({cx: cam.cx - drift.x / z, cy: cam.cy - drift.y / z, zoom: z});
+  const worldTransform = `translate(540 960) scale(${z}) translate(${-view.cx} ${-view.cy})`;
   const a = (n: string) => staticFile(`${ep.slug}/${n}`);
 
   return (
@@ -125,6 +130,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <g transform={worldTransform}>
           <Background name={scene.background} variant={scene.variant} t={f / fps} />
+          {(scene.props ?? []).filter((pr) => !pr.front).map((pr, i) => <Prop key={i} p={pr} t={f / fps} sceneT={(f - scene.from) / fps} />)}
           {scene.actors.map((p, i) => {
             const c = ep.cast[p.id];
             const spk = ep.words.filter((w) => w.speaker === p.id);
@@ -140,10 +146,12 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
                   audioSrc={c.track ? a(c.track) : undefined}
                   seed={i * 3.7 + 1}
                   uid={`${scene.id}-${p.id}`}
+                  facing={p.facing ?? 1}
                 />
               </g>
             );
           })}
+          {(scene.props ?? []).filter((pr) => pr.front).map((pr, i) => <Prop key={i} p={pr} t={f / fps} sceneT={(f - scene.from) / fps} />)}
         </g>
         <SceneShade />
       </svg>
@@ -154,10 +162,10 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
         return <AbsoluteFill key={fl} style={{background: 'radial-gradient(circle at 50% 45%, #ffffff 0%, #fffbe0 55%, rgba(255,251,224,0.85) 100%)', opacity: d < 3 ? 1 : 1 - (d - 3) / 11}} />;
       })}
       {/* scene-cut flash */}
-      {f - scene.from < 2 && scene.from > 0 && !frozen ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
+      {f - scene.from < 2 && scene.from > 0 && !frozen && !scene.quiet ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
       <AbsoluteFill style={{filter: frozen ? 'none' : undefined}} />
       <Stamps stamps={ep.stamps ?? []} hideFrom={ep.freezeFrame} />
-      <Subtitles words={ep.words} hideFrom={ep.freezeFrame} />
+      <Subtitles words={ep.words} hideFrom={ep.freezeFrame} cuts={ep.scenes.map((s) => s.from)} />
       <ChoiceEndCard freezeFrame={ep.freezeFrame} hero={ep.hero} optionA={ep.optionA} optionB={ep.optionB} cta={ep.cta} nextPart={ep.nextPart} />
       <SeriesBadge series={ep.series} part={ep.part} />
 
@@ -170,7 +178,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
         />
       )}
       {ep.sfx.map((s, i) => (
-        <Sequence key={i} from={s.f} durationInFrames={Math.round(fps * 3)}>
+        <Sequence key={i} from={s.f} durationInFrames={Math.round(fps * (s.dur ?? 3))}>
           <Audio src={a(`sfx/${s.name}.wav`)} volume={s.vol ?? 0.7} />
         </Sequence>
       ))}

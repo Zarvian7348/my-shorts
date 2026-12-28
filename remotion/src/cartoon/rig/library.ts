@@ -41,7 +41,7 @@ export const EXPRESSIONS: Record<ExpressionName, FaceParams> = {
   angry: {browAngle: -24, browY: 8, eyeOpen: 0.85, pupil: 0.85, smile: -0.6, mouthW: 32, mouthOpen: 0.2, sweat: 0, blush: 0.25, bags: 0, lidTilt: -6},
 };
 
-export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker';
+export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker' | 'burger' | 'cash';
 
 export type PoseName =
   | 'idle'
@@ -64,9 +64,14 @@ export type PoseName =
   | 'flex'
   | 'wrenchWork'
   | 'spray'
-  | 'drink';
+  | 'drink'
+  | 'holdBurger'
+  | 'holdCash'
+  | 'salute';
 
-type ArmTarget = {x: number; y: number; hand: HandShape; front?: boolean; handRot?: number};
+/** bend: which way the elbow goes. 1 = out to the side (default), -1 = tucked in at the waist. It blends, so poses can swap sides.
+ *  upright: 1 = keep the hand level (for held objects) instead of following the forearm. */
+type ArmTarget = {x: number; y: number; hand: HandShape; front?: boolean; handRot?: number; bend?: number; upright?: number};
 /** L arm = screen-left side of a character facing the camera (x < 0); R = screen-right side (x > 0).
  *  When a character faces left the whole rig is mirrored, so R is always the arm on the side they face. */
 export type Pose = {
@@ -84,13 +89,13 @@ export const POSES: Record<PoseName, Pose> = {
   hips: {L: {x: -150, y: -360, hand: 'fist', handRot: 40}, R: {x: 150, y: -360, hand: 'fist', handRot: -40}, shoulderLift: 0, headTilt: -3, lean: -2},
   talk: {
     L: {x: -150, y: -300, hand: 'open'},
-    R: {x: 120, y: -430, hand: 'open', handRot: -30},
+    R: {x: 205, y: -490, hand: 'open', bend: -1},
     shoulderLift: 0, headTilt: 2, lean: 1,
     wiggle: {arm: 'R', ax: 14, ay: 18, hz: 1.6, whenTalking: true},
   },
   explain: {
-    L: {x: -125, y: -440, hand: 'open', handRot: 30},
-    R: {x: 125, y: -440, hand: 'open', handRot: -30},
+    L: {x: -222, y: -470, hand: 'open', bend: -1},
+    R: {x: 222, y: -470, hand: 'open', bend: -1},
     shoulderLift: 0, headTilt: 0, lean: 0,
     wiggle: {arm: 'both', ax: 12, ay: 16, hz: 1.8, whenTalking: true},
   },
@@ -102,8 +107,8 @@ export const POSES: Record<PoseName, Pose> = {
   },
   point: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 360, y: -610, hand: 'point'}, shoulderLift: 0, headTilt: 3, lean: 4},
   shrug: {
-    L: {x: -235, y: -520, hand: 'open', handRot: 150},
-    R: {x: 235, y: -520, hand: 'open', handRot: -150},
+    L: {x: -250, y: -515, hand: 'open', bend: -1},
+    R: {x: 250, y: -515, hand: 'open', bend: -1},
     shoulderLift: 18, headTilt: 8, lean: 0,
   },
   facepalm: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 15, y: -745, hand: 'open', front: true, handRot: -170}, shoulderLift: 6, headTilt: -8, lean: -3},
@@ -113,7 +118,7 @@ export const POSES: Record<PoseName, Pose> = {
     shoulderLift: 14, headTilt: 0, lean: 0,
     wiggle: {arm: 'both', ax: 6, ay: 6, hz: 5},
   },
-  phone: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 70, y: -610, hand: 'phone', front: true, handRot: -170}, shoulderLift: 0, headTilt: 10, lean: 2},
+  phone: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 205, y: -655, hand: 'phone', front: true}, shoulderLift: 0, headTilt: 6, lean: 1},
   thinking: {L: {x: 30, y: -430, hand: 'fist', front: true}, R: {x: 30, y: -655, hand: 'fist', front: true, handRot: -160}, shoulderLift: 0, headTilt: 6, lean: 0},
   armsUp: {
     L: {x: -210, y: -900, hand: 'open', handRot: 180},
@@ -140,6 +145,23 @@ export const POSES: Record<PoseName, Pose> = {
     shoulderLift: 0, headTilt: -10, lean: -2,
     wiggle: {arm: 'R', ax: 4, ay: 8, hz: 2.2},
   },
+  holdBurger: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 205, y: -520, hand: 'burger', bend: -1, upright: 1},
+    shoulderLift: 0, headTilt: 3, lean: 0,
+    wiggle: {arm: 'R', ax: 4, ay: 8, hz: 1.4},
+  },
+  holdCash: {
+    L: {x: -150, y: -360, hand: 'fist'},
+    R: {x: 232, y: -618, hand: 'cash', upright: 1},
+    shoulderLift: 2, headTilt: 4, lean: 1,
+    wiggle: {arm: 'R', ax: 10, ay: 7, hz: 1.5},
+  },
+  salute: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 128, y: -800, hand: 'open', front: true},
+    shoulderLift: 6, headTilt: -2, lean: 0,
+  },
   spray: {
     L: {x: -150, y: -300, hand: 'open'},
     R: {x: 330, y: -720, hand: 'spray'},
@@ -158,7 +180,7 @@ export const POSES: Record<PoseName, Pose> = {
     shoulderLift: 10, headTilt: 3, lean: 0,
   },
   touchJaw: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 70, y: -640, hand: 'open', front: true}, shoulderLift: 0, headTilt: 8, lean: 1},
-  thumbsUp: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 190, y: -560, hand: 'thumbsUp', handRot: -170}, shoulderLift: 0, headTilt: 5, lean: 3},
+  thumbsUp: {L: {x: -150, y: -300, hand: 'open'}, R: {x: 218, y: -612, hand: 'thumbsUp', upright: 1}, shoulderLift: 0, headTilt: 5, lean: 3},
 };
 
 // ---------- math ----------
@@ -174,7 +196,7 @@ export const blendFace = (a: FaceParams, b: FaceParams, t: number): FaceParams =
 };
 
 /** Hand rotation is blended along the shortest arc so hands never spin the long way round. */
-const lerpAngle = (a: number, b: number, t: number) => {
+export const lerpAngle = (a: number, b: number, t: number) => {
   let d = ((b - a + 540) % 360) - 180;
   return a + d * t;
 };
@@ -186,6 +208,8 @@ const blendArm = (a: ArmTarget, b: ArmTarget, t: number): ArmTarget => ({
   hand: t < 0.5 ? a.hand : b.hand,
   front: t < 0.5 ? a.front : b.front,
   handRot: lerpAngle(a.handRot ?? 0, b.handRot ?? 0, t),
+  bend: lerp(a.bend ?? 1, b.bend ?? 1, t),
+  upright: lerp(a.upright ?? 0, b.upright ?? 0, t),
 });
 
 export const blendPose = (a: Pose, b: Pose, t: number): Pose => {
@@ -204,7 +228,8 @@ export const blendPose = (a: Pose, b: Pose, t: number): Pose => {
   };
 };
 
-/** Two-bone IK. Returns the elbow position for a shoulder→hand chain, bending the elbow outward. */
+/** Two-bone IK. Returns the elbow position for a shoulder→hand chain. `bend` 1 = elbow outward, -1 = tucked in;
+ *  values between swing the elbow through the middle, which reads as foreshortening while a pose changes. */
 export const solveIK = (
   sx: number,
   sy: number,
@@ -213,6 +238,7 @@ export const solveIK = (
   upper: number,
   lower: number,
   outward: -1 | 1,
+  bend = 1,
 ) => {
   let dx = tx - sx;
   let dy = ty - sy;
@@ -236,7 +262,9 @@ export const solveIK = (
   const e1 = {x: sx + upper * Math.cos(base + a), y: sy + upper * Math.sin(base + a)};
   const e2 = {x: sx + upper * Math.cos(base - a), y: sy + upper * Math.sin(base - a)};
   const score = (e: {x: number; y: number}) => e.x * outward + e.y * 0.25;
-  const elbow = score(e1) > score(e2) ? e1 : e2;
+  const [out, tucked] = score(e1) > score(e2) ? [e1, e2] : [e2, e1];
+  const k = (bend + 1) / 2;
+  const elbow = {x: lerp(tucked.x, out.x, k), y: lerp(tucked.y, out.y, k)};
   return {elbow, hand: {x: sx + dx, y: sy + dy}};
 };
 

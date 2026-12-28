@@ -123,6 +123,48 @@ def sfx(out, rng):
         clank = sum(np.sin(2 * np.pi * f * d) for f in (rng.uniform(300, 700), rng.uniform(900, 1500))) * np.exp(-d * 25) * 0.5
         cr[st0 : st0 + len(d)] += clank[: len(cr) - st0]
     write(f"{out}/crash.wav", cr)
+    # ship horn: two low reedy notes, slow attack, long tail
+    t = t_(2.0)
+    hn = sum(np.sin(2 * np.pi * fr * h * t + h) / h ** 0.8 for fr in (98.0, 98.7, 123.5) for h in range(1, 13))
+    hn = lowpass(np.tanh(hn * 0.45), 1500)
+    write(f"{out}/horn.wav", hn * np.minimum(1, t / 0.14) * np.where(t > 0.85, np.exp(-(t - 0.85) * 4.6), 1))
+    # cha-ching: drawer clunk, two bells, a spill of coins
+    cc = np.zeros(int(SR * 1.3))
+
+    def drop(sig, at, vol=1.0):
+        s0 = int(SR * at)
+        cc[s0 : s0 + len(sig)] += sig[: len(cc) - s0] * vol
+
+    d = t_(0.09)
+    drop((lowpass(rng.standard_normal(len(d)), 2600) * 2 + np.sin(2 * np.pi * 150 * d)) * np.exp(-d * 45), 0, 0.9)
+    for at, fr in ((0.07, 2093.0), (0.17, 2793.8)):
+        d = t_(0.9)
+        drop(sum(a_ * np.sin(2 * np.pi * fr * r * d) * np.exp(-d * k) for r, a_, k in ((1, 1, 6), (2.01, 0.5, 9), (2.76, 0.35, 12))), at, 0.8)
+    for i in range(16):
+        d = t_(0.09)
+        drop(np.sin(2 * np.pi * rng.uniform(3200, 6800) * d) * np.exp(-d * 55), 0.28 + i * 0.045 + rng.uniform(0, 0.03), rng.uniform(0.15, 0.4))
+    write(f"{out}/chaching.wav", cc)
+    # splat: wet slap plus a falling squelch
+    t = t_(0.45)
+    wet = lowpass(rng.standard_normal(len(t)), 1800) * np.exp(-t * 22) * 2.2
+    f_ = 420 * np.exp(-t * 7) + 70 + 45 * np.sin(2 * np.pi * 31 * t) * np.exp(-t * 6)
+    write(f"{out}/splat.wav", wet + np.sin(2 * np.pi * np.cumsum(f_) / SR) * np.exp(-t * 9) * 0.8)
+    # sea wash: slow swells of filtered noise, for harbour scenes
+    t = t_(9.0)
+    nz = rng.standard_normal(len(t))
+    sea = lowpass(nz, 700) * 2.2 + (lowpass(nz, 3000) - lowpass(nz, 700)) * 0.5
+    write(f"{out}/waves.wav", sea * (0.45 + 0.55 * np.sin(np.pi * t / 3.1) ** 2) * env(len(t), 0.5, 0.8))
+    # gull: two falling cries
+    gl = np.zeros(int(SR * 1.2))
+    for i, (at, ln) in enumerate(((0.0, 0.42), (0.5, 0.55))):
+        d = t_(ln)
+        x_ = d / ln
+        fr = 1050 + 1150 * np.sin(np.pi * np.minimum(1, x_ * 1.25)) ** 0.7 * (1 - 0.35 * x_) + 55 * np.sin(2 * np.pi * 33 * d)
+        ph = 2 * np.pi * np.cumsum(fr) / SR
+        cry = (np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * np.sin(np.pi * x_) ** 0.6
+        s0 = int(SR * at)
+        gl[s0 : s0 + len(d)] += cry * (0.8 if i == 0 else 1.0)
+    write(f"{out}/gull.wav", gl)
     # spray can: three hissy bursts
     sp = np.zeros(int(SR * 1.1))
     for i in range(3):

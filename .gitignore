@@ -1,4 +1,5 @@
 node_modules/
+__pycache__/
 remotion/out/
 remotion/public/*/
 !remotion/public/fonts/
@@ -8,4 +9,5 @@ shorts/*/check_*.png
 shorts/*/audio/track_*.wav
 shorts/*/audio/music.wav
 shorts/*/audio/sfx/
+shorts/*/audio/tight/
 shorts/*-part-*/audio/vo.wav

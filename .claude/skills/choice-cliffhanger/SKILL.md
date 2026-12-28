@@ -18,16 +18,20 @@ If the user gives a premise, characters, names or options, use them. Otherwise c
 ```
 remotion/src/cartoon/
   rig/library.ts       expressions, poses, blending math, 2-bone IK, deterministic blinks
-  rig/designs.ts       character designs (data): mike → mikeJaw → mikeGym → mikeFit → mikeTeeth → mikeEyes → mikeBuff → mikeGlowUp (glow-up stages), chloe, dev, devCoach, doc, tony
+  rig/limbs.ts         tapered muscle limbs for the muscular body
+  rig/designs.ts       character designs (data): mike → mikeJaw → mikeGym → mikeFit → mikeTeeth → mikeEyes → mikeBuff → mikeBuffTee / mikeBurger / mikeLight → mikeRich → mikeGlowUp (glow-up stages), chloe, dev, devCoach, doc, tony, barb, captain
   rig/Character.tsx    the layered SVG rig: body, IK arms, hands, head, eyes/lids, brows, mouth, hair, props
   rig/Actor.tsx        timeline keys → per-frame rig state; lip sync from the character's own audio track
-  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport | clinic (+ variant "trashed") | gym | garage
+  scenes/Backgrounds.tsx   bedroom | bathroom | cafe | street | airport | clinic (+ variants "trashed", "hiring") | gym | garage | burger | harbor; airport has a "delayed" variant
+  scenes/Props.tsx     skateboard, cashRain, suitcase (a scene's "props" list)
   ui/Overlays.tsx      SeriesBadge, Subtitles, Stamps, ChoiceEndCard
   CartoonCliffhanger.tsx   the episode composition, driven entirely by episode.json
-  RigPreview.tsx       turntable of every expression and pose (for checking rig changes)
+  RigPreview.tsx       RigPreview: turntable of every pose. RigLineup: any characters and poses side by side, at any size
 remotion/public/fonts/   Fredoka (rounded subtitles), Anton (badge and card tags): bundled locally
 .claude/skills/choice-cliffhanger/scripts/
   build_episode.py     draft.json → voices, timing, word alignment, keys, SFX cues → episode.json + assets
+  render_episode.sh    <slug>: render, finish to −14 LUFS, measure loudness and the bass drop
+  check_episode.py     <slug>: is every line understandable, any glitch frames or exposed edges, contact sheets
   make_audio_assets.py synthesised cartoon SFX + a light music loop (numpy, no downloads)
 ```
 
@@ -45,9 +49,8 @@ New characters, backgrounds, poses or expressions are **additions** to these fil
       → audio/lines/NN.wav (Piper, one voice per character)  or  my_voice.mp3 override
       → audio/vo.wav, audio/track_<char>.wav (lip-sync sources), audio/music.wav, audio/sfx/*.wav
       → episode.json (timings, words, keys, shots, SFX cues), assets copied to remotion/public/<slug>/
-3. cd remotion && npx remotion render CartoonCliffhanger ../shorts/<slug>/out/raw.mp4 \
-      --props=../shorts/<slug>/episode.json --codec=h264 --crf=18 --concurrency=4
-4. FFmpeg finish → shorts/<slug>/final_short.mp4
+3. .claude/skills/choice-cliffhanger/scripts/render_episode.sh <slug>      → shorts/<slug>/final_short.mp4  (about 90 s; run it in the background)
+4. .claude/skills/choice-cliffhanger/scripts/check_episode.py <slug>      → fix what it reports, then look at the sheets
 5. Verify (see the checklist), commit, push
 ```
 
@@ -56,7 +59,8 @@ A full 48 s episode renders in about 1 minute on 4 cores. TTS plus alignment tak
 ### One-time setup (skip what's already there)
 - `cd remotion && npm i`
 - `pip install piper-tts faster-whisper numpy`
-- Piper voices in `~/.cache/piper-voices/`: download `<voice>.onnx` and `<voice>.onnx.json` from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/<en_US|en_GB>/<name>/<quality>/`. Use **ryan/high** for Mike, **joe/medium** for Dev, **amy/medium** for Chloé, **en_GB alan/medium** for Dr. Max, **en_GB northern_english_male/medium** for Tony. Use other `en_US`/`en_GB` voices for new characters, so each character sounds distinct.
+- Piper voices in `~/.cache/piper-voices/`: download `<voice>.onnx` and `<voice>.onnx.json` from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/<en_US|en_GB>/<name>/<quality>/`. Use **ryan/high** for Mike, **joe/medium** for Dev, **amy/medium** for Chloé, **en_GB vctk/medium speaker p226, pitch −2** for Dr. Max, **en_GB northern_english_male/medium** for Tony, **kathleen/medium** for Barb, **john/medium, pitch −1.5** for the captain.
+- **Voice licences** (each voice's `MODEL_CARD` states one; read it before casting a voice, because the user publishes these): ryan is CC BY-NC-SA (**non-commercial**), and en_GB alan, Dr. Max's voice in Part 2, is **not licensed for commercial use**. amy's card doesn't name a licence. Free for any use: joe, mike and kathleen (CC0); john, norman, bryce, kristin and en_GB cori (public domain). Fine with credit: vctk and alba (CC BY), northern_english_male (CC BY-SA). Don't cast a new character with a non-commercial voice. Mike's voice only changes if the user says so.
 - edge-tts uses WebSockets and fails behind proxies that block them. Don't depend on it.
 
 ---
@@ -75,20 +79,20 @@ long hair (back) → legs and shoes → torso (gradient shading, outfit details)
   - *tired/messy*: heavy lids, eye bags, droopy frown.
 - **Blinking:** automatic, deterministic per character, every 2–4.5 s, sometimes a double blink. Never keyed by hand.
 - **Mouth flap and lip sync:** `Actor` reads the character's own track (`track_<id>.wav`) with `useAudioData`. Low-band energy opens the jaw, and the high/low ratio chooses a wide "E" or round "O" shape. The audio is gated to that character's word timings. Without a track, it falls back to syllable-timed flapping from `words`.
-- **Arms:** a 2-bone IK chain (shoulder → elbow → hand), so a pose is just two hand targets. Pose changes interpolate the targets along a lifted arc over 9 frames, which reads as a real gesture instead of a slide. Hands: open, fist, point, phone, thumbsUp.
-- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips, tantrum (flailing fists), touchJaw, lift (dumbbell curl), flex, wrenchWork, spray, drink. Hands also include `dumbbell`, `wrench`, `spray` and `shaker`. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
+- **Arms:** a 2-bone IK chain (shoulder → elbow → hand), so a pose is just two hand targets. Pose changes interpolate the targets along a lifted arc over 9 frames, which reads as a real gesture instead of a slide. Hands: open, fist, point, phone, thumbsUp. Each arm target can set `bend` (1 = elbow out, −1 = tucked at the waist, which suits talking and explaining) and `upright` (held objects stay level).
+- **Poses** (`POSES`): idle, talk, explain, wave, point, shrug, facepalm, panicHead, phone, thinking, armsUp, clutchChest, thumbsUp, hips, tantrum (flailing fists), touchJaw, lift (dumbbell curl), flex, wrenchWork, spray, drink, holdBurger, holdCash, salute. Hands also include `dumbbell`, `wrench`, `spray`, `shaker`, `burger` and `cash`. `thinking`, `touchJaw` and `drink` cover the mouth, so don't use them on a speaking line in a close-up. `talk` and `explain` gesture in rhythm **only while the character is speaking**. `wave`, `panicHead` and `armsUp` loop while held.
 - **Idle life (always on):** breathing, slow sway, a talk bob and nod, glance-aways, and hair follow-through. `jump` adds anticipation, stretch and a squash on landing.
-- **Look changes mid-episode:** a scene's actor can override the cast design (`{"id": "mike", "design": "mikeJaw"}`), so a transformation lands on a scene cut. A one-off in-between stage can be an inline design object instead of a name. Design fields for glow-up steps: `body` (slim / average / chubby / muscular: V-taper with biceps), `jaw` (round / chiseled), `teeth` (colour; yellow `#e6cf4f`), `hair.greasy`, `top.style` (… / labcoat / tank), `bottom.style` (pants / shorts), and extras such as `stink`, `stubble`, `bandage`, `sparkleJaw`, `sweatband`, `whistle`, `cap`, `overalls`, `grease`, `teethGlow`, `eyeBags`, `shinyFace`, `noBlink`, `abs`, `mustache`, `headMirror`, `chain`. **Each new part adds a stage design** (copy the previous stage, then change what this episode fixes), so the glow-up is visible part by part.
+- **Look changes mid-episode:** a scene's actor can override the cast design (`{"id": "mike", "design": "mikeJaw"}`), so a transformation lands on a scene cut. A one-off in-between stage can be an inline design object instead of a name. Design fields for glow-up steps: `body` (slim / average / chubby / muscular: V-taper with biceps), `jaw` (round / chiseled), `teeth` (colour; yellow `#e6cf4f`), `hair.greasy`, `top.style` (… / labcoat / tank), `bottom.style` (pants / shorts), and extras such as `stink`, `stubble`, `bandage`, `sparkleJaw`, `sweatband`, `whistle`, `cap`, `overalls`, `grease`, `teethGlow`, `eyeBags`, `shinyFace`, `noBlink`, `abs`, `mustache`, `headMirror`, `chain`, `watch`, `teethBeam` (a grin throws a lighthouse beam), `beard`, `captainHat`, `goldButtons`, `visor`, `apron`, `nameTag`; hair `fade` is Mike's proper haircut. **Each new part adds a stage design** (copy the previous stage, then change what this episode fixes), so the glow-up is visible part by part.
 - **Fourth wall:** set `"turn": 0, "look": [0, 0]` on a line, and the character talks straight to camera (use this for the "You guys picked A!" opener).
 - **Facing:** `facing: -1` mirrors a character. Two characters in a scene face each other: the left one `1`, the right one `-1`. `turn` (default 0.35) slides the face toward the facing side for a 3/4 look.
 
 ### Backgrounds (`Backgrounds.tsx`)
 These are clean, soft-shaded vector sets in a 1080x1920 world. The floor line is at y ≈ 1330 and feet at y ≈ 1730. Each set has light ambient animation (monitor flicker, steam, clouds, a passing plane):
-`clinic` ("Looksmaxx Underground": flickering neon, JAWLINES ONLY sign, CASH ONLY, jaw poster, operating chair; `"variant": "trashed"` tips the chair, tears the poster, half-kills the neon and scatters tools, cash and glass), `bedroom` (messy bedroom, night city window, monitor glow, energy drinks, pizza box), `bathroom` (tiles, mirror, sink, flickering fluorescent light), `cafe` (Paris café, Eiffel Tower in the window, striped awning, checker floor), `street` (Haussmann buildings, Eiffel Tower, sunset), `airport` (arrivals board, plane outside).
+`clinic` ("Looksmaxx Underground": flickering neon, JAWLINES ONLY sign, CASH ONLY, jaw poster, operating chair; `"variant": "trashed"` tips the chair, tears the poster, half-kills the neon and scatters tools, cash and glass), `bedroom` (messy bedroom, night city window, monitor glow, energy drinks, pizza box), `bathroom` (tiles, mirror, sink, flickering fluorescent light), `cafe` (Paris café, Eiffel Tower in the window, striped awning, checker floor), `street` (Haussmann buildings, Eiffel Tower, sunset), `airport` (arrivals board, plane outside; `"delayed"`: a storm and a departures board with TO MIKE · DELAYED), `gym`, `garage` (Tony's Auto), `burger` (Big Buns counter with a pile of crushed burgers), `harbor` (night pier, broken lighthouse, ships).
 If an episode needs a new location, add a component with the same conventions, then add it to `BackgroundName`.
 
 ### Camera
-Each scene has a default `shot`, and any line can set a new one: `wide`, `two`, `medium` (on a character) or `close` (on a character). Shots ease over 14 frames, or hard-cut with `"cut": true`. There's a gentle constant drift, a 5% zoom punch on lines marked `punch`, and a soft white flash on scene changes. Use close-ups with a cut for punchlines and reactions, two-shots for back-and-forth, and medium shots for setups.
+Each scene has a default `shot`, and any line can set a new one: `wide`, `two`, `medium` (on a character), `close` (on a character) or `spot` (`x`, `y`, `zoom`: a cutaway to a prop). Shots ease over 14 frames, or hard-cut with `"cut": true`. There's a gentle constant drift, a 5% zoom punch on lines marked `punch`, and a soft white flash on scene changes. Use close-ups with a cut for punchlines and reactions, two-shots for back-and-forth, and medium shots for setups. When a prop is the punchline, give it its own scene with no actors, a `spot` shot and `"quiet": true` (a plain cut, no flash or whoosh), so no arm blocks it. In a medium shot, put stamps at `"y": 1080` if the face or hair is the point.
 
 ---
 
@@ -141,17 +145,13 @@ The badge stays visible throughout.
 
 ## Rule 4: Audio and export
 
-- **Voices:** one Piper voice per character (`cast.<id>.voice`, `lengthScale` around 0.85–0.9 for a snappy comedic pace). Lines are rendered one by one and placed on the timeline with natural gaps: 0.28 s, or 0.55 s at a scene change, or `pauseBefore` per line. If the total is under 40 s, gaps stretch evenly. If the story would end after 44.7 s, the script stops and asks you to cut words or lower `lengthScale`.
+- **Voices:** one Piper voice per character (`cast.<id>.voice`, plus `speaker` for multi-speaker voices and `pitch` in semitones; `lengthScale` around 0.85–0.9 for a snappy comedic pace). Every line is levelled to the same loudness, its dead air is trimmed (pauses inside a line are capped at 0.2 s; `maxPause` overrides), and the builder listens back: a line speech recognition can't follow gets three more takes, and the clearest wins. If a line still scores low, reword it. `tts` on a line changes what's spoken without changing the subtitle. Lines are rendered one by one and placed on the timeline with natural gaps: 0.28 s, or 0.55 s at a scene change, or `pauseBefore` per line. If the total is under 40 s, gaps stretch evenly. If the story would end after 44.7 s, the script stops and asks you to cut words or lower `lengthScale`.
 - **Word timings:** faster-whisper (`base.en`), aligned to the script tokens with difflib, so subtitles keep the script's spelling. Audio is decoded through ffmpeg into numpy, because some PyAV builds break faster-whisper's own loader.
 - **`my_voice.mp3` override:** if `shorts/<slug>/my_voice.mp3` or `<repo>/my_voice.mp3` exists, or `--voice` is passed, it's used as the whole dialogue track. It's transcribed, aligned to the script lines, and gated into per-character tracks for lip sync. The user should read the lines in script order.
 - **Premade lines** (for example ElevenLabs, if the user wants it and accepts that it uses their credits): save them as `audio/lines/NN.wav`, then run with `--skip-tts`.
 - **Music:** `make_audio_assets.py` synthesises a light, bouncy plucked-string loop (C–G–Am–F, 108 BPM) with soft bass, a shaker and a glockenspiel. It plays at `musicVolume` (default 0.1) under the dialogue.
-- **Cartoon SFX** (synthesised): boing, pop, whoosh, slide_up, slide_down, scratch, ding, sparkle, thud, buzz, sting, crash, drill, choir, spray, bassdrop. Cue them per line with `"sfx": [{"name": "boing", "at": "start" | "end" | <seconds>, "vol": 0.5}]`. Scene-change whooshes, the freeze bass drop, the card pops and the CTA ding are added automatically.
-- **Export:**
-  ```bash
-  ffmpeg -y -i out/raw.mp4 -vf "format=yuv420p" -r 30 -c:v libx264 -preset slow -crf 19 -profile:v high \
-    -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 192k -ar 48000 -movflags +faststart final_short.mp4
-  ```
+- **Cartoon SFX** (synthesised): boing, pop, whoosh, slide_up, slide_down, scratch, ding, sparkle, thud, buzz, sting, crash, drill, choir, spray, horn, chaching, splat, waves, gull, bassdrop. Keep them off the first word of a line: cue them just before it (`"at": -0.4`) or in the pause after it, and keep ambience under 0.12. Cue them per line with `"sfx": [{"name": "boing", "at": "start" | "end" | <seconds> | "<word in the line>", "vol": 0.5}]`. Stamps take the same `at`, so land a stamp on its word (`"at": "hired"`). Scene-change whooshes, the freeze bass drop, the card pops and the CTA ding are added automatically.
+- **Export:** `render_episode.sh` does it: H.264 (CRF 19) + AAC 192k, one gain to −14 LUFS and a limiter at −1 dB. Don't use single-pass `loudnorm`, which rides the level and softens the bass drop.
 
 ---
 
@@ -191,6 +191,7 @@ Staging: in a two-shot, put the characters at x ≈ 320 and x ≈ 790. Put a sol
 
 ## Series continuity
 - Never put kissing in the series (the user's rule). End the date beats on other choices (handshake vs hug, walk her to the hotel vs call a cab, and so on).
+- **Count the days.** Part 7 ended with Chloé's flight delayed, so she lands 7 days after it. Every time jump spends some of them.
 - Keep the same `series`, character designs and voices across parts. Increase `part` and `nextPart`.
 - **Part N+1 opens by resolving the option** the user says won (or the one they name). Recap it in the first line ("Okay. I chose the clinic."). Then escalate to a new choice.
 - A transformation goes through a new design entry (for example `mikeGlowUp`), not by editing the original.
@@ -199,9 +200,9 @@ Staging: in a two-shot, put the characters at x ≈ 320 and x ≈ 790. Put a sol
 
 ## Verification (always, before reporting done)
 1. `npx tsc -p remotion` is clean.
-2. If you changed the rig: render `RigPreview` stills (frames `i*45+28` for i = 0–11) into a contact sheet and look at it.
+2. If you changed the rig or added a design: render `RigLineup` stills at a scale where a face is at least 300 px wide, and look at them. Problems that hide in thumbnails (stray lines, ball-like biceps, eyebrows with the angle flipped) shipped in Parts 1–6 because only thumbnails were checked.
 3. `ffprobe final_short.mp4` shows 1080x1920, 30 fps, 40–50 s, and both h264 and aac streams.
-4. Pull about 14 frames across the episode (`ffmpeg -ss T … -frames:v 1`) into an hstack sheet and look at it. Check:
+4. Run `check_episode.py`, then look at every contact sheet it writes. Check:
    - the badge is on every frame;
    - subtitles sit in the lower third and are readable;
    - mouths are open on speech frames;

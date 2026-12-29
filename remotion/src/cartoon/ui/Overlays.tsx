@@ -170,7 +170,7 @@ const ChoiceCard: React.FC<{tag: string; text: string; color: string; top: numbe
 };
 
 /** Big rubber-stamp callout ("YOU PICKED A ✅", "BANNED 🚫") that slams in, holds, then fades. */
-export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string; dur?: number; y?: number}[]; hideFrom: number}> = ({stamps, hideFrom}) => {
+export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number}[]; hideFrom: number}> = ({stamps, hideFrom}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (frame >= hideFrom) return null;
@@ -183,17 +183,19 @@ export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string;
         const s = spring({frame: d, fps, config: {damping: 13, stiffness: 320}});
         const out = interpolate(d, [dur - 6, dur], [1, 0], clamp);
         const color = st.color ?? '#ff3b4e';
+        const k = (st.size ?? 120) / 120; // x: centre (540), y: top (330), size: font px (120)
         return (
-          <div key={i} style={{position: 'absolute', top: st.y ?? 330, width: '100%', display: 'flex', justifyContent: 'center', opacity: out}}>
+          <div key={i} style={{position: 'absolute', top: st.y ?? 330, left: (st.x ?? 540) - 540, width: '100%', display: 'flex', justifyContent: 'center', opacity: out}}>
             <div
               style={{
                 fontFamily: CONDENSED,
-                fontSize: 120,
-                letterSpacing: 4,
+                fontSize: 120 * k,
+                letterSpacing: 4 * k,
+                whiteSpace: 'nowrap',
                 color,
-                border: `14px solid ${color}`,
-                borderRadius: 26,
-                padding: '6px 40px 0',
+                border: `${14 * k}px solid ${color}`,
+                borderRadius: 26 * k,
+                padding: `${6 * k}px ${40 * k}px 0`,
                 background: 'rgba(255,255,255,0.92)',
                 transform: `rotate(${i % 2 ? 6 : -7}deg) scale(${Math.max(0.88, 2.6 - 1.6 * s)})`,
                 boxShadow: '0 12px 0 rgba(0,0,0,0.45)',

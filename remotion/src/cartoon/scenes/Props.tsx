@@ -1,11 +1,17 @@
 import React from 'react';
 import {OUTLINE} from '../rig/designs';
-import {hash01} from '../rig/library';
+import {clamp01, easeOutBack, hash01} from '../rig/library';
+import {CarBack, CarFront, CarFrontBack, CarSide, CarState, Rubble, Since, WallHole} from './Car';
 
 // Set dressing placed by a scene's "props" list in draft.json. (x, y) is where the prop touches the floor.
-export type PropName = 'skateboard' | 'cashRain' | 'suitcase';
+export type PropName = 'skateboard' | 'cashRain' | 'suitcase' | 'car' | 'carFront' | 'wallHole' | 'rubble' | 'speedLines';
 export type SceneProp = {
   name: PropName;
+  id?: string; // lets a line change this prop's state mid-scene (see PropKey)
+  state?: CarState;
+  layer?: 'back' | 'front'; // cars: draw the far side and the near side separately, with the driver in between
+  z?: number; // draw order; characters are at 1, props default to 0 (2 with front)
+  crash?: boolean; // carFront: bursts in instead of just standing there
   x?: number;
   y?: number;
   scale?: number;
@@ -96,9 +102,40 @@ const Suitcase: React.FC = () => (
   </g>
 );
 
-export const Prop: React.FC<{p: SceneProp; t: number; sceneT: number}> = ({p, t, sceneT}) => {
+/** A cue that changes a prop: from frame f on, its state includes `set`. */
+export type PropKey = {f: number; id: string; set: CarState};
+
+/** A prop's state at frame f, plus how long ago each part of it changed (only this scene's cues count). */
+export const propStateAt = (p: SceneProp, keys: PropKey[], sceneFrom: number, f: number, fps: number): {state: CarState; since: Since} => {
+  const state: Record<string, unknown> = {...(p.state ?? {})};
+  const at: Record<string, number> = {};
+  for (const k of keys) {
+    if (k.id !== p.id || k.f < sceneFrom || k.f > f) continue;
+    for (const [key, v] of Object.entries(k.set)) {
+      state[key] = v;
+      at[key] = k.f;
+    }
+  }
+  return {state: state as CarState, since: (key) => (key in at ? (f - at[key]) / fps : 999)};
+};
+
+const SpeedLines: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {Array.from({length: 20}).map((_, i) => {
+      const w = 160 + 260 * hash01(i, 3);
+      const x = 1240 - ((t * (2300 + 900 * hash01(i, 5)) + i * 311) % 1900);
+      const y = 250 + hash01(i, 7) * 1000;
+      return <rect key={i} x={x} y={y} width={w} height={6 + 7 * hash01(i, 9)} rx={6} fill="#ffffff" opacity={0.28 + 0.4 * hash01(i, 11)} />;
+    })}
+  </g>
+);
+
+const none: Since = () => 999;
+
+export const Prop: React.FC<{p: SceneProp; t: number; sceneT: number; state?: CarState; since?: Since; uid?: string}> = ({p, t, sceneT, state, since = none, uid = 'prop'}) => {
   const local = sceneT - (p.from ?? 0);
   if (local < 0 || (p.dur !== undefined && local > p.dur)) return null;
+  if (p.name === 'speedLines') return <SpeedLines t={t} />;
   if (p.name === 'cashRain') return <CashRain t={local} life={p.dur ?? 4} front={!!p.front} />;
   return (
     <g transform={`translate(${p.x ?? 540} ${p.y ?? 1730}) rotate(${p.rot ?? 0}) scale(${p.scale ?? 1})`}>
@@ -109,6 +146,20 @@ export const Prop: React.FC<{p: SceneProp; t: number; sceneT: number}> = ({p, t,
         </g>
       )}
       {p.name === 'suitcase' && <Suitcase />}
+      {p.name === 'car' && (
+        <>
+          {p.layer !== 'front' && <CarBack state={state ?? p.state ?? {}} since={since} t={t} />}
+          {p.layer !== 'back' && <CarSide state={state ?? p.state ?? {}} since={since} t={t} uid={uid} />}
+        </>
+      )}
+      {p.name === 'carFront' && (
+        <g transform={p.crash ? `translate(0 ${10 * Math.exp(-local * 6) * Math.sin(local * 40)}) rotate(${-3 + 5 * Math.exp(-local * 5) * Math.sin(local * 26)}) scale(${0.7 + 0.3 * easeOutBack(clamp01(local / 0.2))})` : ''}>
+          {p.layer !== 'front' && <CarFrontBack t={t} />}
+          {p.layer !== 'back' && <CarFront t={t} uid={uid} cracked={p.crash} />}
+        </g>
+      )}
+      {p.name === 'wallHole' && <WallHole s={local} />}
+      {p.name === 'rubble' && <Rubble s={local} />}
     </g>
   );
 };

@@ -4,7 +4,8 @@ import {loadFont} from '@remotion/fonts';
 import {Actor, ActorKey} from './rig/Actor';
 import {DESIGNS} from './rig/designs';
 import {ExpressionName, PoseName} from './rig/library';
-import {Background, BackgroundName, SceneShade} from './scenes/Backgrounds';
+import {Background, BackgroundName, BackgroundVariant, SceneShade} from './scenes/Backgrounds';
+import {Prop, SceneProp} from './scenes/Props';
 import {SeriesBadge} from './ui/Overlays';
 
 loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
@@ -72,20 +73,20 @@ export const RigPreview: React.FC = () => {
 };
 
 // ---------- lineup: any characters in any pose, for checking designs at full size ----------
-export type LineupItem = {design: string; pose: PoseName; expr: ExpressionName; x: number; y?: number; scale?: number; facing?: 1 | -1; talk?: boolean};
-export const RigLineup: React.FC<{bg?: BackgroundName; items?: LineupItem[]}> = ({bg = 'gym', items = []}) => {
+export type LineupItem = {design: string; pose: PoseName; expr: ExpressionName; x: number; y?: number; scale?: number; facing?: 1 | -1; talk?: boolean; z?: number};
+export const RigLineup: React.FC<{bg?: BackgroundName; variant?: BackgroundVariant; items?: LineupItem[]; props?: SceneProp[]}> = ({bg = 'gym', variant, items = [], props = []}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const span = [{start: 0, end: 60, text: 'bla'}];
   return (
     <AbsoluteFill style={{background: '#111'}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-        <Background name={bg} t={frame / fps} />
-        {items.map((it, i) => (
+        <Background name={bg} variant={variant} t={frame / fps} />
+        {[...props.map((p, i) => ({z: p.z ?? (p.front ? 2 : 0), node: <Prop key={`p${i}`} p={p} t={frame / fps} sceneT={frame / fps} uid={`lp${i}`} />})), ...items.map((it, i) => ({z: it.z ?? 1, node: (
           <g key={i} transform={`translate(${it.x} ${it.y ?? 1730}) scale(${(it.facing ?? 1) * (it.scale ?? 1)} ${it.scale ?? 1})`}>
             <Actor design={DESIGNS[it.design]} keys={[{f: -100, expr: it.expr, pose: it.pose}]} frame={frame} speech={it.talk ? span : []} lines={it.talk ? span : []} seed={i * 3.7 + 1} uid={`lu${i}`} facing={it.facing ?? 1} />
           </g>
-        ))}
+        )}))].sort((m, n) => m.z - n.z).map((d) => d.node)}
       </svg>
     </AbsoluteFill>
   );

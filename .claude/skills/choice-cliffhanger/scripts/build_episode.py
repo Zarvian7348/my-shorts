@@ -30,6 +30,7 @@ FPS = 30
 SR = 48000
 VOICES = os.path.expanduser("~/.cache/piper-voices")
 MIN_DUR, MAX_DUR, FREEZE_LEN = 40.0, 50.0, 5.0
+BEAT = 60 / 108  # the music loop's tempo (make_audio_assets.py)
 LINE_LUFS = -16.0  # every line is levelled to this, so no character is quieter than another
 
 
@@ -58,9 +59,21 @@ def norm(w):
     return w
 
 
+def spoken(words):
+    """Words as a listener hears them: "she's" is "she is", and "headlight's" sounds just like "headlights"."""
+    out = []
+    for w in map(norm, words):
+        m = re.fullmatch(r"(\w+)'(s|re|ll|ve|m)", w)
+        if m and (m[2] != "s" or m[1] in ("she", "he", "it", "that", "there", "what", "where", "who", "here")):
+            out += [m[1], {"s": "is", "re": "are", "ll": "will", "ve": "have", "m": "am"}[m[2]]]
+        else:
+            out.append(w.replace("'", ""))
+    return [w for w in out if w]
+
+
 def clarity(tokens, heard):
     """How much of the line speech recognition understood, 0..1."""
-    a, b = [norm(t) for t in tokens], [norm(w[0]) for w in heard]
+    a, b = spoken(tokens), spoken(w[0] for w in heard)
     return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
 
 
@@ -313,15 +326,27 @@ def main():
         sh(sys.executable, os.path.join(HERE, "make_audio_assets.py"), f"{work}/audio", "--seconds", str(math.ceil(total) + 1), "--seed", str(D.get("seed", 1)))
 
     # ---------- 4. scenes ----------
+    # A scene starts "lead" seconds (0.35) before its first line. A scene with no lines is a silent beat: it takes
+    # the "hold" seconds right before the next scene, so leave room for it with pauseBefore on that scene's line.
     scenes = []
-    for si, s in enumerate(D["scenes"]):
-        first = next(l for l in lines if l.get("scene") == s["id"])
-        start_f = 0 if si == 0 else round((first["start"] - 0.35) * FPS)
+    next_from = n_frames
+    for si, s in reversed(list(enumerate(D["scenes"]))):
+        first = next((l for l in lines if l.get("scene") == s["id"]), None)
+        if si == 0:
+            start_f = 0
+        elif first:
+            start_f = round((first["start"] - s.get("lead", 0.35)) * FPS)
+        else:
+            start_f = next_from - round(s["hold"] * FPS)
+        next_from = start_f
         sc = {"id": s["id"], "from": start_f, "background": s["background"], "actors": s["actors"], "shot": s.get("shot", {"type": "wide"})}
-        for k in ("variant", "props", "quiet"):
+        for k in ("variant", "props", "quiet", "subY"):
             if s.get(k):
                 sc[k] = s[k]
-        scenes.append(sc)
+        scenes.insert(0, sc)
+    for x, y in zip(scenes, scenes[1:]):
+        if y["from"] <= x["from"]:
+            sys.exit(f"scene {y['id']} starts before {x['id']}: give its first line a longer pauseBefore")
     for i, s in enumerate(scenes):
         s["to"] = scenes[i + 1]["from"] if i + 1 < len(scenes) else n_frames
 
@@ -330,11 +355,18 @@ def main():
     sfx = []
     stamps = []
     flashes = []
+    prop_keys = []
+    shakes = []
     punches = []
     words = []
 
-    def cue(l, at):
-        """Frame for a cue: "start", "end", seconds into the line, or the word it should land on."""
+    def many(v):
+        return v if isinstance(v, list) else [v] if v else []
+
+    def cue(l, at, offset=0.0):
+        """Frame for a cue: "start", "end", seconds into the line, or the word it should land on, plus an offset in seconds."""
+        if offset:
+            return cue(l, at) + round(offset * FPS)
         f0 = round(l["start"] * FPS)
         if at == "start":
             return f0
@@ -368,17 +400,23 @@ def main():
             if r.get("pose") and not r.get("hold"):
                 keys[who].append({"f": f1 + 10, "pose": "idle", "_revert": True, "_owner": rf})
         for s in l.get("sfx") or []:
-            ff = cue(l, s.get("at", "start"))
+            ff = cue(l, s.get("at", "start"), s.get("offset", 0.0))
+            if s.get("snap"):  # onto the nearest beat of the music, for drum loops
+                ff = round(round(ff / FPS / BEAT) * BEAT * FPS)
             sfx.append({"f": max(0, ff), "name": s["name"], "vol": s.get("vol", 0.6), **({"dur": s["dur"]} if "dur" in s else {})})
         if l.get("flash"):
             at = l["flash"] if isinstance(l["flash"], (int, float)) and not isinstance(l["flash"], bool) else 0.15
             flashes.append(f0 + round(float(at) * FPS))
             sfx.append({"f": f0 + round(float(at) * FPS), "name": "choir", "vol": 0.55})
-        if l.get("stamp"):
-            st = l["stamp"]
-            ff = cue(l, st.get("at", "start"))
-            stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "y") if k in st}})
-            sfx.append({"f": max(0, ff), "name": st.get("sfx", "thud"), "vol": 0.6})
+        for pk in many(l.get("prop")):  # change a prop on cue: {"id": "car", "at": "flames", "set": {"flames": true}}
+            prop_keys.append({"f": max(0, cue(l, pk.get("at", "start"), pk.get("offset", 0.0))), "id": pk["id"], "set": pk["set"]})
+        for sh_ in many(l.get("shake")):
+            shakes.append({"f": max(0, cue(l, sh_.get("at", "start"), sh_.get("offset", 0.0))), "dur": sh_.get("dur", 0.3), "amp": sh_.get("amp", 12), **({"flat": True} if sh_.get("flat") else {})})
+        for st in many(l.get("stamp")):
+            ff = cue(l, st.get("at", "start"), st.get("offset", 0.0))
+            stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "x", "y", "size") if k in st}})
+            if st.get("sfx", "thud"):
+                sfx.append({"f": max(0, ff), "name": st.get("sfx", "thud"), "vol": st.get("vol", 0.6)})
         for tok, s, e in l["_words"]:
             words.append({"word": tok, "start": round(l["start"] + s, 3), "end": round(l["start"] + e, 3), "speaker": spk})
         if l.get("punch"):
@@ -427,6 +465,8 @@ def main():
         "punches": punches,
         "stamps": stamps,
         "flashes": flashes,
+        "propKeys": sorted(prop_keys, key=lambda k: k["f"]),
+        "shakes": shakes,
         "music": "music.wav",
         "musicVolume": D.get("musicVolume", 0.1),
         "vo": "vo.wav",

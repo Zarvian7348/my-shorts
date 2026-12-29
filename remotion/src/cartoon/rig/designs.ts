@@ -50,6 +50,9 @@ export type CharacterDesign = {
     visor?: string; // fast-food visor colour
     apron?: string; // apron colour
     nameTag?: string; // text on the chest tag
+    sunglasses?: boolean;
+    soot?: boolean; // smudged after an explosion
+    dizzy?: boolean; // stars circling the head
   };
 };
 
@@ -212,6 +215,37 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     bottom: {color: '#4a6a94', shade: '#3a5478'},
     shoes: '#ffffff',
     extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a'},
+  },
+  // Part 8: showing off the car, then climbing out of it
+  mikeCool: {
+    id: 'mikeCool',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'fade', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2a2d38', shade: '#1b1d26'},
+    bottom: {color: '#4a6a94', shade: '#3a5478'},
+    shoes: '#ffffff',
+    extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a', sunglasses: true},
+  },
+  mikeCrash: {
+    id: 'mikeCrash',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'fade', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2a2d38', shade: '#1b1d26'},
+    bottom: {color: '#4a6a94', shade: '#3a5478'},
+    shoes: '#ffffff',
+    extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a', soot: true, dizzy: true},
   },
   // Barb: runs the burger place, has seen it all
   barb: {

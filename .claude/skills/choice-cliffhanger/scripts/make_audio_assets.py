@@ -123,6 +123,100 @@ def sfx(out, rng):
         clank = sum(np.sin(2 * np.pi * f * d) for f in (rng.uniform(300, 700), rng.uniform(900, 1500))) * np.exp(-d * 25) * 0.5
         cr[st0 : st0 + len(d)] += clank[: len(cr) - st0]
     write(f"{out}/crash.wav", cr)
+    def noise(d):
+        return rng.standard_normal(int(SR * d))
+
+    def saw(f):
+        return 2 * (np.cumsum(f) / SR % 1) - 1
+
+    # engine rev: two throttle blips, then it settles
+    t = t_(1.7)
+    rpm = 42 + 150 * np.exp(-((t - 0.32) / 0.17) ** 2) + 215 * np.exp(-((t - 0.95) / 0.27) ** 2)
+    eng = saw(rpm) + 0.7 * saw(rpm * 0.5) + 0.45 * saw(rpm * 1.51)
+    write(f"{out}/rev.wav", lowpass(np.tanh(eng * 1.3), 1500) * (0.45 + rpm / 330) * env(len(t), 0.04, 0.3))
+    # tired engine: coughs, sputters, gives up
+    sp = np.zeros(int(SR * 1.5))
+    for k, at in enumerate((0, 0.1, 0.19, 0.3, 0.43, 0.6, 0.82, 1.1)):
+        d = t_(0.13)
+        puff = (lowpass(noise(0.13), 900) * 2.4 + np.sin(2 * np.pi * (78 - k * 4) * d)) * np.exp(-d * 26)
+        s0 = int(SR * at)
+        sp[s0 : s0 + len(d)] += puff[: len(sp) - s0] * (1 - k * 0.07)
+    write(f"{out}/sputter.wav", sp)
+    # tyres squealing
+    t = t_(1.0)
+    f = 1500 - 420 * t + 50 * np.sin(2 * np.pi * 27 * t) + lowpass(noise(1.0), 60) * 900
+    sq = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.6 * np.sin(2 * np.pi * np.cumsum(f * 1.47) / SR)
+    nz = noise(1.0)
+    write(f"{out}/screech.wav", (sq + (nz - lowpass(nz, 1800)) * 0.35) * env(len(t), 0.05, 0.16))
+    # metal hitting the floor: clang, then a rattle
+    cl = np.zeros(int(SR * 1.2))
+    for at, v in ((0, 1), (0.17, 0.5), (0.27, 0.32), (0.34, 0.2), (0.39, 0.13)):
+        d = t_(0.7)
+        hit = sum(a_ * np.sin(2 * np.pi * fr * d) * np.exp(-d * k) for fr, a_, k in ((412, 1, 9), (691, 0.8, 11), (1130, 0.7, 13), (1787, 0.5, 17), (2660, 0.35, 23)))
+        s0 = int(SR * at)
+        cl[s0 : s0 + len(d)] += hit[: len(cl) - s0] * v
+    cl[: int(SR * 0.03)] += noise(0.03) * 1.6
+    write(f"{out}/clang.wav", cl)
+    # impact wrench: brrrt-CLUNK, for bolting parts on
+    t = t_(0.42)
+    br = saw(np.full(len(t), 34.0)) * lowpass(noise(0.42), 5200) * 2 + 0.35 * saw(170 + 90 * t / 0.42)
+    br *= env(len(t), 0.01, 0.05)
+    d = t_(0.3)
+    ck = (np.sin(2 * np.pi * 96 * d) * 1.5 + 0.6 * np.sin(2 * np.pi * 870 * d) + lowpass(noise(0.3), 3000)) * np.exp(-d * 24)
+    write(f"{out}/bolt.wav", np.concatenate([ck * 1.25, br * 0.5]))
+    # sad trombone: wah, wah, wah, waaah
+    tb = []
+    for k, (n_, ln) in enumerate(((58, 0.27), (57, 0.27), (56, 0.27), (55, 0.95))):
+        d = t_(ln)
+        f = 440 * 2 ** ((n_ - 69) / 12) * (1 + (0.016 * np.sin(2 * np.pi * 5.6 * d) * np.minimum(1, d / 0.3) if k == 3 else 0) - (0.03 * (d / ln) ** 2 if k == 3 else 0))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        open_ = 0.35 + 0.65 * np.sin(np.pi * np.minimum(1, d / 0.24)) ** 2 if k < 3 else 0.4 + 0.6 * np.exp(-d * 1.6)
+        tone = sum(np.sin(h * ph) * np.exp(-h * (0.62 - 0.44 * open_)) for h in range(1, 13))
+        tb.append(tone * env(len(d), 0.02, 0.06 if k < 3 else 0.4))
+    write(f"{out}/trombone.wav", np.concatenate(tb))
+    # rocket burn: roar that builds, for take-offs
+    t = t_(2.4)
+    nz = noise(2.4)
+    ro = lowpass(nz, 900) * 2.6 + (lowpass(nz, 4200) - lowpass(nz, 900)) * 0.7 + 0.5 * np.sin(2 * np.pi * 52 * t)
+    write(f"{out}/rocket.wav", np.tanh(ro * 0.9) * (0.35 + 0.65 * np.minimum(1, t / 0.5)) * (1 + 0.16 * np.sin(2 * np.pi * 17 * t)) * env(len(t), 0.06, 0.5))
+    # wall meets car: sub thump, brick burst, glass, long rumble of debris
+    t = t_(2.6)
+    nz = noise(2.6)
+    bm = np.sin(2 * np.pi * np.cumsum(38 + 82 * np.exp(-t * 9)) / SR) * np.exp(-t * 3.1) * 1.8
+    bm += lowpass(nz, 2600) * np.exp(-t * 7) * 2.6 + lowpass(nz, 420) * np.exp(-t * 1.7) * 2.2
+    for i in range(34):
+        at = 0.05 + rng.uniform(0, 1.7) ** 1.3
+        d = t_(0.12)
+        s0 = int(SR * at)
+        if s0 + len(d) < len(bm):
+            brick = i % 3
+            bm[s0 : s0 + len(d)] += (np.sin(2 * np.pi * rng.uniform(150, 330) * d) if brick else np.sin(2 * np.pi * rng.uniform(2800, 6000) * d) * 0.5) * np.exp(-d * 44) * rng.uniform(0.25, 0.7) * np.exp(-at * 0.8)
+    write(f"{out}/boom.wav", np.tanh(bm * 0.9) * env(len(t), 0.004, 0.6))
+    # workshop groove for build montages: two bars at 108 BPM, kick, snare, hats, anvil
+    bt = 60 / 108
+    gr = np.zeros(int(SR * bt * 8) + SR)
+
+    def put(sig, beat_, v):
+        s0 = int(SR * bt * beat_)
+        gr[s0 : s0 + len(sig)] += sig[: len(gr) - s0] * v
+
+    d = t_(0.28)
+    kick = np.sin(2 * np.pi * np.cumsum(46 + 120 * np.exp(-d * 34)) / SR) * np.exp(-d * 13)
+    n1 = noise(0.2)
+    snare = (n1 - lowpass(n1, 900)) * np.exp(-t_(0.2) * 22) * 0.7 + np.sin(2 * np.pi * 190 * t_(0.2)) * np.exp(-t_(0.2) * 26) * 0.6
+    n2 = noise(0.05)
+    hat = (n2 - lowpass(n2, 6500)) * np.exp(-t_(0.05) * 85)
+    anvil = sum(np.sin(2 * np.pi * fr * t_(0.4)) * np.exp(-t_(0.4) * 13) for fr in (1318, 1975, 3140)) / 3
+    for b in range(8):
+        put(kick, b if b % 2 == 0 else b + 0.5, 1.0)
+        if b % 2:
+            put(snare, b, 0.8)
+        for h in (0, 0.5):
+            put(hat, b + h, 0.42)
+        put(hat, b + 0.75, 0.22)
+    for b in (3.5, 7, 7.5):
+        put(anvil, b, 0.33)
+    write(f"{out}/groove.wav", gr[: int(SR * bt * 8)] * env(int(SR * bt * 8), 0.002, 0.03))
     # ship horn: two low reedy notes, slow attack, long tail
     t = t_(2.0)
     hn = sum(np.sin(2 * np.pi * fr * h * t + h) / h ** 0.8 for fr in (98.0, 98.7, 123.5) for h in range(1, 13))

@@ -3,8 +3,8 @@ import {OUTLINE} from '../rig/designs';
 
 // All backgrounds are drawn in a 1080x1920 world. Floor/ground line is around y=1330,
 // characters stand with their feet around y=1700-1760.
-export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym' | 'garage' | 'burger' | 'harbor';
-export type BackgroundVariant = 'normal' | 'trashed' | 'hiring' | 'delayed';
+export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym' | 'garage' | 'burger' | 'harbor' | 'lot' | 'bay' | 'nightDrive';
+export type BackgroundVariant = 'normal' | 'trashed' | 'hiring' | 'delayed' | 'show' | 'crashed';
 
 const O = {stroke: OUTLINE, strokeWidth: 6, strokeLinejoin: 'round' as const};
 
@@ -27,7 +27,7 @@ const Defs: React.FC = () => (
   </defs>
 );
 
-const Bedroom: React.FC<{t: number}> = ({t}) => {
+const Bedroom: React.FC<{t: number; crashed?: boolean}> = ({t, crashed}) => {
   const glow = 0.75 + 0.1 * Math.sin(t * 7) + 0.05 * Math.sin(t * 23);
   return (
     <g>
@@ -50,12 +50,14 @@ const Bedroom: React.FC<{t: number}> = ({t}) => {
       <line x1={110} y1={490} x2={530} y2={490} {...O} />
       <path d="M 90 230 L 560 230 L 560 250 L 90 250 Z" fill="#3c375f" {...O} />
       {/* poster */}
-      <g transform="rotate(4 820 420)">
+      <g transform={crashed ? 'rotate(-24 730 300)' : 'rotate(4 820 420)'}>
         <rect x={700} y={290} width={240} height={320} fill="#ff6b5b" {...O} />
         <circle cx={820} cy={410} r={70} fill="#ffd35b" />
         <rect x={730} y={520} width={180} height={22} fill="#1d1b24" />
         <rect x={760} y={556} width={120} height={14} fill="#1d1b24" />
       </g>
+      {!crashed && (
+        <g>
       {/* desk + monitor glow */}
       <rect x={640} y={900} width={440} height={30} fill="#3b2f2a" {...O} />
       <rect x={700} y={720} width={290} height={180} rx={12} fill="#14161f" {...O} />
@@ -66,6 +68,8 @@ const Bedroom: React.FC<{t: number}> = ({t}) => {
       {[0, 1, 2].map((i) => (
         <rect key={i} x={1000 - i * 34} y={846 - (i === 1 ? 8 : 0)} width={26} height={54} rx={6} fill={i === 1 ? '#9be15d' : '#2fd2a0'} {...O} strokeWidth={4} />
       ))}
+        </g>
+      )}
       {/* floor */}
       <rect y={1330} width={1080} height={590} fill="url(#bg-floor-wood)" />
       {Array.from({length: 8}).map((_, i) => (
@@ -83,6 +87,18 @@ const Bedroom: React.FC<{t: number}> = ({t}) => {
       </g>
       <path d="M 520 1440 q 40 -60 110 -30 q 60 -10 70 40 q -60 30 -180 -10 Z" fill="#6b7a5a" {...O} />
       <path d="M 560 1420 q 30 -30 70 -6" stroke="#d6d1c4" strokeWidth={14} fill="none" strokeLinecap="round" />
+      {crashed && (
+        <g>
+          {/* what's left of the desk and the monitor */}
+          <path d="M 900 1392 L 1090 1300 L 1096 1326 L 912 1420 L 900 1410 L 884 1414 Z" fill="#3b2f2a" {...O} />
+          <g transform="rotate(17 960 1450)">
+            <rect x={840} y={1370} width={230} height={146} rx={12} fill="#14161f" {...O} />
+            <rect x={854} y={1384} width={202} height={118} rx={5} fill="#4fd1ff" opacity={Math.sin(t * 31) > 0.2 ? 0.85 : 0.3} />
+            <path d="M 940 1440 l -60 -44 M 940 1440 l 70 -40 M 940 1440 l 30 60 M 940 1440 l -66 34" stroke="#14161f" strokeWidth={5} />
+          </g>
+          {Math.sin(t * 23) > 0.55 && <path d="M 1010 1364 l 14 -34 l 10 20 l 18 -30" stroke="#ffe66b" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+        </g>
+      )}
     </g>
   );
 };
@@ -306,6 +322,187 @@ const AirportDelayed: React.FC<{t: number}> = ({t}) => {
       {Array.from({length: 6}).map((_, i) => <rect key={i} x={0} y={1360 + i * 100} width={1080} height={6} fill="#b3bcc7" />)}
       <rect y={1140} width={1080} height={190} fill="#e9eef4" />
       <rect y={1318} width={1080} height={20} fill="#9aa6b4" />
+    </g>
+  );
+};
+
+// The next three sets keep their ground line high (about y=1090), so a car can park at y=1390 with people behind it.
+
+/** The kind of place that sells a car like that. */
+const Lot: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <defs>
+      <linearGradient id="bg-day" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#59b8f5" />
+        <stop offset="1" stopColor="#d9f2ff" />
+      </linearGradient>
+    </defs>
+    <rect width={1080} height={1100} fill="url(#bg-day)" />
+    <circle cx={930} cy={330} r={74} fill="#fff0a8" />
+    {[0, 1, 2].map((i) => {
+      const x = ((160 + i * 470 + t * 11) % 1400) - 160;
+      const y = 150 + i * 120;
+      return (
+        <g key={i} fill="#fff" opacity={0.92}>
+          <ellipse cx={x} cy={y} rx={104} ry={32} />
+          <ellipse cx={x - 34} cy={y - 22} rx={46} ry={34} />
+          <ellipse cx={x + 30} cy={y - 28} rx={54} ry={38} />
+        </g>
+      );
+    })}
+    <path d="M 0 960 Q 180 860 380 940 Q 620 850 820 930 Q 980 880 1080 940 L 1080 1100 L 0 1100 Z" fill="#8ccf86" />
+    <path d="M 0 1020 Q 240 950 480 1010 Q 760 940 1080 1010 L 1080 1100 L 0 1100 Z" fill="#6fbb6d" />
+    {/* the sign says it all */}
+    <rect x={84} y={290} width={22} height={810} fill="#7d848e" {...O} />
+    <rect x={506} y={290} width={22} height={810} fill="#7d848e" {...O} />
+    <rect x={34} y={104} width={544} height={196} rx={18} fill="#ffd400" {...O} strokeWidth={9} />
+    <rect x={51} y={121} width={510} height={162} rx={10} fill="#d6282f" />
+    <text x={306} y={213} textAnchor="middle" fontFamily="Anton" fontSize={82} letterSpacing={2} fill="#fff">CHEAP-O CARS</text>
+    <text x={306} y={266} textAnchor="middle" fontFamily="Anton" fontSize={36} letterSpacing={3} fill="#ffd400">NO REFUNDS. NO QUESTIONS.</text>
+    {/* bunting */}
+    {[[0, 520, 1080, 470, 90], [0, 640, 1080, 560, 110]].map(([x0, y0, x1, y1, sag], k) => (
+      <g key={k}>
+        <path d={`M ${x0} ${y0} Q 540 ${(y0 + y1) / 2 + sag * 2} ${x1} ${y1}`} stroke="#4a4e57" strokeWidth={4} fill="none" />
+        {Array.from({length: 15}).map((_, i) => {
+          const u = (i + 0.5) / 15;
+          const y = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * ((y0 + y1) / 2 + sag * 2) + u * u * y1;
+          return <path key={i} d="M -22 0 H 22 L 0 48 Z" transform={`translate(${u * 1080} ${y}) rotate(${Math.sin(t * 3 + i) * 9})`} fill={['#ff5a3c', '#ffd400', '#2f7cf6', '#2fbf71'][(i + k) % 4]} {...O} strokeWidth={4} />;
+        })}
+      </g>
+    ))}
+    {/* office */}
+    <rect x={790} y={800} width={310} height={300} fill="#f1e3c8" {...O} />
+    <path d="M 760 806 L 820 710 L 1100 710 L 1100 806 Z" fill="#c4664a" {...O} />
+    <rect x={830} y={880} width={120} height={90} rx={6} fill="#9fd3f1" {...O} strokeWidth={5} />
+    <rect x={980} y={880} width={90} height={220} fill="#7a4a35" {...O} strokeWidth={5} />
+    <g transform="rotate(-5 890 1010)">
+      <rect x={812} y={984} width={156} height={62} rx={6} fill="#fff" {...O} strokeWidth={4} />
+      <text x={890} y={1028} textAnchor="middle" fontFamily="Anton" fontSize={34} fill="#d6282f">AS IS LOL</text>
+    </g>
+    {/* cracked tarmac */}
+    <rect y={1090} width={1080} height={830} fill="#8c929b" />
+    <rect y={1084} width={1080} height={16} fill="#6c717a" />
+    {[60, 420, 780].map((x) => <path key={x} d={`M ${x} 1130 L ${x - 60} 1400`} stroke="#e9edf2" strokeWidth={13} opacity={0.8} />)}
+    <path d="M 120 1620 l 90 -30 l 60 40 l 110 -26 l 70 34 M 700 1700 l 80 -40 l 70 26 l 90 -34 M 300 1820 l 120 -20 l 60 30" stroke="#737983" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    {[[90, 1600], [980, 1560], [640, 1790]].map(([x, y]) => <path key={x} d={`M ${x} ${y} q -16 -34 -26 -44 M ${x} ${y} q 0 -40 4 -56 M ${x} ${y} q 16 -30 30 -40`} stroke="#5fa35c" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+  </g>
+);
+
+/** Tony's bay. "show" turns the lights down and the spotlights on. */
+const Bay: React.FC<{t: number; show?: boolean}> = ({t, show}) => (
+  <g>
+    <rect width={1080} height={1920} fill="#8f9399" />
+    <rect width={1080} height={1100} fill="#c9b994" />
+    {Array.from({length: 27}).map((_, i) => <rect key={i} x={i * 40} y={0} width={18} height={1100} fill="#b9a983" />)}
+    <rect x={36} y={240} width={590} height={156} rx={16} fill="#e2483d" {...O} />
+    <text x={331} y={342} textAnchor="middle" fontFamily="Anton" fontSize={88} letterSpacing={4} fill="#fff">TONY'S AUTO</text>
+    <text x={331} y={382} textAnchor="middle" fontFamily="Anton" fontSize={27} letterSpacing={5} fill="#ffd400">BRAKES · TIRES · TEETH!</text>
+    {/* pegboard */}
+    <rect x={420} y={440} width={300} height={360} rx={8} fill="#a57e52" {...O} />
+    {Array.from({length: 7}).map((_, r) => Array.from({length: 6}).map((__, c) => <circle key={`${r}${c}`} cx={448 + c * 49} cy={468 + r * 50} r={4} fill="#6e5234" />))}
+    <g stroke={OUTLINE} strokeWidth={4}>
+      <rect x={456} y={500} width={18} height={140} rx={6} fill="#a9b0b8" />
+      <circle cx={465} cy={500} r={22} fill="#a9b0b8" />
+      <rect x={518} y={490} width={64} height={28} rx={8} fill="#2b2d36" />
+      <rect x={540} y={518} width={20} height={110} rx={6} fill="#e2483d" />
+      <path d="M 620 492 h 58 v 28 h -20 v 116 h -18 v -116 h -20 Z" fill="#ffd400" />
+      <circle cx={500} cy={720} r={42} fill="none" strokeWidth={11} />
+      <rect x={590} y={680} width={90} height={84} rx={8} fill="#2f7cf6" />
+    </g>
+    {/* tool chest, tyres, lift posts */}
+    <rect x={840} y={800} width={210} height={300} rx={12} fill="#d6282f" {...O} />
+    {[0, 1, 2, 3].map((i) => (
+      <g key={i}>
+        <rect x={858} y={822 + i * 66} width={174} height={52} rx={6} fill="#b81f27" {...O} strokeWidth={4} />
+        <rect x={912} y={842 + i * 66} width={66} height={11} rx={5} fill="#dfe4ea" />
+      </g>
+    ))}
+    {[0, 1, 2].map((i) => <ellipse key={i} cx={104} cy={1064 - i * 58} rx={92} ry={34} fill="#23242c" {...O} />)}
+    <path d="M 540 0 V 90" stroke={OUTLINE} strokeWidth={7} />
+    <path d="M 470 140 L 500 86 H 580 L 610 140 Z" fill="#3a5a40" {...O} />
+    <ellipse cx={540} cy={300} rx={460} ry={250} fill="url(#bg-lamp)" opacity={0.4} />
+    {/* floor */}
+    <rect y={1092} width={1080} height={26} fill="#ffd400" />
+    {Array.from({length: 15}).map((_, i) => <path key={i} d={`M ${i * 78 - 20} 1118 l 26 -26 h 36 l -26 26 Z`} fill="#23242c" />)}
+    {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={i * 260} y1={1118} x2={i * 260 - 190} y2={1920} stroke="#7f838a" strokeWidth={5} />)}
+    <ellipse cx={250} cy={1610} rx={170} ry={38} fill="#5d6166" opacity={0.6} />
+    <ellipse cx={820} cy={1740} rx={130} ry={30} fill="#5d6166" opacity={0.5} />
+    {show && (
+      <g>
+        <rect width={1080} height={1920} fill="#0a0b22" opacity={0.8} />
+        {[[180, '#ff4df2', 0], [540, '#fff3b0', 1.7], [900, '#3df0ff', 3.1]].map(([x, c, k]) => {
+          const a = Math.sin(t * 1.5 + Number(k)) * 13;
+          return (
+            <g key={String(x)} transform={`rotate(${a} ${x} -40)`}>
+              <path d={`M ${Number(x) - 26} -40 L ${Number(x) + 26} -40 L ${Number(x) + 300} 1420 L ${Number(x) - 300} 1420 Z`} fill={String(c)} opacity={0.17} />
+              <path d={`M ${Number(x) - 14} -40 L ${Number(x) + 14} -40 L ${Number(x) + 160} 1420 L ${Number(x) - 160} 1420 Z`} fill={String(c)} opacity={0.17} />
+            </g>
+          );
+        })}
+        <ellipse cx={540} cy={1400} rx={620} ry={120} fill="#fff" opacity={0.1} />
+        {Array.from({length: 11}).map((_, i) => <ellipse key={i} cx={((i * 131 + t * 40) % 1300) - 110} cy={1290 + (i % 3) * 60} rx={170} ry={44} fill="#cfd6ff" opacity={0.09} />)}
+      </g>
+    )}
+  </g>
+);
+
+/** Night street, scrolling fast to the left. Every layer tiles, so it can run forever. */
+const NightDrive: React.FC<{t: number}> = ({t}) => {
+  const layer = (speed: number, w: number, draw: (i: number) => React.ReactNode, n: number) => {
+    const off = (t * speed) % (w * n);
+    return Array.from({length: n * 2}).map((_, i) => {
+      const x = i * w - off;
+      return x > -w * 1.5 && x < 1080 + w * 0.5 ? <g key={i} transform={`translate(${x} 0)`}>{draw(i % n)}</g> : null;
+    });
+  };
+  const walls = ['#5a6fae', '#8a5c9c', '#4e8496', '#a0637a'];
+  return (
+    <g>
+      <defs>
+        <linearGradient id="bg-dusk" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#0d1240" />
+          <stop offset="0.7" stopColor="#3b3f94" />
+          <stop offset="1" stopColor="#8a62b0" />
+        </linearGradient>
+      </defs>
+      <rect width={1080} height={1110} fill="url(#bg-dusk)" />
+      {Array.from({length: 40}).map((_, i) => <circle key={i} cx={(i * 197 + 1080 * 9 - t * 14) % 1080} cy={30 + ((i * 113) % 620)} r={2 + (i % 3)} fill="#fff" opacity={0.45 + 0.4 * Math.sin(t * 2 + i)} />)}
+      <circle cx={210} cy={420} r={62} fill="#fdf3c8" />
+      {/* far skyline */}
+      {layer(150, 150, (i) => (
+        <g>
+          <rect x={0} y={760 - ((i * 53) % 190)} width={140} height={340 + ((i * 53) % 190)} fill="#2b2f74" />
+          {[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={22 + (k % 3) * 38} y={800 - ((i * 53) % 190) + Math.floor(k / 3) * 56} width={18} height={24} fill="#ffd98a" opacity={(i + k) % 3 ? 0.75 : 0.15} />)}
+        </g>
+      ), 10)}
+      {/* houses */}
+      {layer(820, 460, (i) => (
+        <g>
+          <rect x={20} y={820} width={330} height={290} fill={walls[i]} {...O} />
+          <path d="M -8 826 L 185 690 L 378 826 Z" fill="#33375f" {...O} />
+          <rect x={60} y={880} width={84} height={84} rx={5} fill="#ffe28a" {...O} strokeWidth={5} />
+          <path d="M 102 880 v 84 M 60 922 h 84" stroke={OUTLINE} strokeWidth={5} />
+          <rect x={226} y={930} width={82} height={180} rx={6} fill="#3a2a44" {...O} strokeWidth={5} />
+          <circle cx={292} cy={1022} r={6} fill="#ffd400" />
+          <rect x={394} y={960} width={18} height={150} fill="#4a3346" {...O} strokeWidth={4} />
+          <circle cx={403} cy={926} r={62} fill="#2f6f57" {...O} />
+        </g>
+      ), 4)}
+      {/* fence and lamp posts */}
+      {layer(1300, 90, () => <path d="M 8 1130 V 1052 L 24 1034 L 40 1052 V 1130 M 50 1130 V 1052 L 66 1034 L 82 1052 V 1130 M 0 1078 H 90 M 0 1106 H 90" stroke="#cfd6f2" strokeWidth={10} fill="none" />, 16)}
+      {layer(1650, 1240, () => (
+        <g>
+          <path d="M 200 1140 V 560 Q 200 520 240 520 H 300" stroke="#23264d" strokeWidth={18} fill="none" />
+          <path d="M 270 520 h 70 l -10 26 h -50 Z" fill="#ffe9a8" {...O} strokeWidth={5} />
+          <path d="M 280 546 h 50 L 460 1140 H 150 Z" fill="#ffe9a8" opacity={0.16} />
+        </g>
+      ), 2)}
+      {/* pavement and road */}
+      <rect y={1120} width={1080} height={70} fill="#7b80a6" />
+      <rect y={1186} width={1080} height={16} fill="#4d5178" />
+      <rect y={1202} width={1080} height={718} fill="#34375a" />
+      {layer(2300, 420, () => <rect x={0} y={1560} width={230} height={26} rx={8} fill="#ffd86b" />, 5)}
+      {layer(2600, 540, () => <path d="M 0 1330 h 150 M 240 1700 h 190 M 60 1840 h 120" stroke="#474b74" strokeWidth={9} strokeLinecap="round" />, 4)}
     </g>
   );
 };
@@ -756,7 +953,10 @@ export const Background: React.FC<{name: BackgroundName; t: number; variant?: Ba
     {name === 'harbor' && <Harbor t={t} />}
     {name === 'gym' && <Gym t={t} />}
     {name === 'garage' && <Garage t={t} />}
-    {name === 'bedroom' && <Bedroom t={t} />}
+    {name === 'bedroom' && <Bedroom t={t} crashed={variant === 'crashed'} />}
+    {name === 'lot' && <Lot t={t} />}
+    {name === 'bay' && <Bay t={t} show={variant === 'show'} />}
+    {name === 'nightDrive' && <NightDrive t={t} />}
     {name === 'bathroom' && <Bathroom t={t} />}
     {name === 'cafe' && <Cafe t={t} />}
     {name === 'street' && <Street t={t} />}

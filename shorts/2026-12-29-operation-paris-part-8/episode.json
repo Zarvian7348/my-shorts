@@ -1,0 +1,1839 @@
+{
+ "slug": "2026-12-29-operation-paris-part-8",
+ "series": "OPERATION PARIS",
+ "part": "PART 8",
+ "nextPart": "PART 9",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1484,
+ "freezeFrame": 1334,
+ "cast": {
+  "mike": {
+   "design": "mikeRich",
+   "track": "track_mike.wav"
+  },
+  "dev": {
+   "design": "dev",
+   "track": "track_dev.wav"
+  },
+  "tony": {
+   "design": "tony",
+   "track": "track_tony.wav"
+  },
+  "chloe": {
+   "design": "chloe",
+   "track": "track_chloe.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "lot",
+   "from": 0,
+   "background": "lot",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 262,
+     "y": 1215,
+     "scale": 0.8,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 822,
+     "y": 1215,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 300,
+    "y": 760,
+    "zoom": 1.95
+   },
+   "props": [
+    {
+     "name": "car",
+     "id": "car",
+     "x": 540,
+     "y": 1395,
+     "z": 2,
+     "state": {
+      "tarp": true
+     }
+    }
+   ],
+   "subY": 1500,
+   "to": 334
+  },
+  {
+   "id": "shop",
+   "from": 334,
+   "background": "bay",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 262,
+     "y": 1215,
+     "scale": 0.8,
+     "facing": 1
+    },
+    {
+     "id": "tony",
+     "x": 822,
+     "y": 1215,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "car",
+     "id": "car",
+     "x": 540,
+     "y": 1395,
+     "z": 2,
+     "state": {
+      "bumper": false,
+      "hubcap": false,
+      "tidy": true
+     }
+    }
+   ],
+   "subY": 1500,
+   "to": 425
+  },
+  {
+   "id": "mods",
+   "from": 425,
+   "background": "bay",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 232,
+     "y": 1268,
+     "scale": 0.8,
+     "facing": 1
+    },
+    {
+     "id": "tony",
+     "x": 868,
+     "y": 1268,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "car",
+     "id": "car",
+     "x": 592,
+     "y": 1395,
+     "scale": 0.88,
+     "z": 2,
+     "state": {
+      "bumper": false,
+      "hubcap": false,
+      "tidy": true
+     }
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "to": 646
+  },
+  {
+   "id": "reveal",
+   "from": 646,
+   "background": "bay",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 232,
+     "y": 1268,
+     "scale": 0.8,
+     "facing": 1,
+     "design": "mikeCool"
+    },
+    {
+     "id": "tony",
+     "x": 868,
+     "y": 1268,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "show",
+   "props": [
+    {
+     "name": "car",
+     "id": "car",
+     "x": 592,
+     "y": 1395,
+     "scale": 0.88,
+     "z": 2,
+     "state": {
+      "flames": true,
+      "rims": true,
+      "neon": true,
+      "spoiler": true,
+      "rockets": 2,
+      "blower": true,
+      "teeth": true,
+      "hydro": true
+     }
+    }
+   ],
+   "subY": 1500,
+   "to": 746
+  },
+  {
+   "id": "face",
+   "from": 746,
+   "background": "bay",
+   "actors": [],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "show",
+   "props": [
+    {
+     "name": "carFront",
+     "x": 540,
+     "y": 1330,
+     "scale": 1.5
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "to": 789
+  },
+  {
+   "id": "drive",
+   "from": 789,
+   "background": "nightDrive",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 622,
+     "y": 1452,
+     "scale": 0.47,
+     "facing": 1,
+     "z": 0.5,
+     "cropY": 1290
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "car",
+     "x": 590,
+     "y": 1395,
+     "scale": 0.9,
+     "layer": "back"
+    },
+    {
+     "name": "car",
+     "x": 590,
+     "y": 1395,
+     "scale": 0.9,
+     "layer": "front",
+     "z": 2,
+     "state": {
+      "flames": true,
+      "rims": true,
+      "neon": true,
+      "spoiler": true,
+      "rockets": 2,
+      "blower": true,
+      "teeth": true,
+      "drive": true
+     }
+    },
+    {
+     "name": "speedLines",
+     "z": 3
+    }
+   ],
+   "subY": 1500,
+   "to": 886
+  },
+  {
+   "id": "pedal",
+   "from": 886,
+   "background": "bay",
+   "actors": [
+    {
+     "id": "tony",
+     "x": 500,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "tony"
+   },
+   "quiet": true,
+   "to": 963
+  },
+  {
+   "id": "calm",
+   "from": 963,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "dev",
+     "x": 890,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "quiet": true,
+   "to": 991
+  },
+  {
+   "id": "crash",
+   "from": 991,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 430,
+     "y": 1372,
+     "scale": 0.5,
+     "facing": 1,
+     "design": "mikeCrash",
+     "z": 0.2,
+     "cropY": 1052
+    },
+    {
+     "id": "dev",
+     "x": 890,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "crashed",
+   "props": [
+    {
+     "name": "wallHole",
+     "x": 552,
+     "y": 1340,
+     "scale": 1.05
+    },
+    {
+     "name": "carFront",
+     "x": 552,
+     "y": 1362,
+     "scale": 1.12,
+     "crash": true,
+     "layer": "back",
+     "z": 0.1
+    },
+    {
+     "name": "carFront",
+     "x": 552,
+     "y": 1362,
+     "scale": 1.12,
+     "crash": true,
+     "layer": "front",
+     "z": 0.3
+    },
+    {
+     "name": "rubble",
+     "x": 552,
+     "y": 1340,
+     "z": 0.9
+    }
+   ],
+   "quiet": true,
+   "to": 1071
+  },
+  {
+   "id": "paris",
+   "from": 1071,
+   "background": "cafe",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 540,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "medium",
+    "on": "chloe"
+   },
+   "to": 1189
+  },
+  {
+   "id": "end",
+   "from": 1189,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 236,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": 1,
+     "design": "mikeCrash"
+    },
+    {
+     "id": "dev",
+     "x": 890,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "crashed",
+   "props": [
+    {
+     "name": "wallHole",
+     "x": 552,
+     "y": 1340,
+     "scale": 1.05,
+     "from": -9
+    },
+    {
+     "name": "carFront",
+     "x": 552,
+     "y": 1362,
+     "scale": 1.12,
+     "crash": true,
+     "from": -9,
+     "z": 0.1
+    },
+    {
+     "name": "rubble",
+     "x": 552,
+     "y": 1340,
+     "z": 0.9,
+     "from": -9
+    }
+   ],
+   "subY": 1500,
+   "to": 1484
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "You guys picked A!",
+   "start": 0.15,
+   "end": 1.287,
+   "shot": {
+    "type": "spot",
+    "x": 300,
+    "y": 760,
+    "zoom": 1.95
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Meet my new car!",
+   "start": 1.447,
+   "end": 2.256,
+   "shot": {
+    "type": "wide"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "dev",
+   "text": "Bro, that's not a car. That's tetanus with wheels.",
+   "start": 3.756,
+   "end": 6.739,
+   "shot": {
+    "type": "spot",
+    "x": 575,
+    "y": 985,
+    "zoom": 1.1
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "She has character!",
+   "start": 7.089,
+   "end": 7.997,
+   "shot": {
+    "type": "wide"
+   }
+  },
+  {
+   "speaker": "mike",
+   "text": "Okay. We're modifying the HECK out of it.",
+   "start": 8.997,
+   "end": 10.943,
+   "shot": {
+    "type": "spot",
+    "x": 268,
+    "y": 706,
+    "zoom": 2.4
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Tony! Go crazy!",
+   "start": 11.493,
+   "end": 12.82,
+   "shot": {
+    "type": "wide"
+   }
+  },
+  {
+   "speaker": "tony",
+   "text": "Say no more, kid.",
+   "start": 13.1,
+   "end": 14.008,
+   "shot": {
+    "type": "close",
+    "on": "tony"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "Flames! Gold rims! Neon! Spoiler!",
+   "start": 14.508,
+   "end": 18.169
+  },
+  {
+   "speaker": "mike",
+   "text": "Uh... is that a rocket?",
+   "start": 18.989,
+   "end": 19.867
+  },
+  {
+   "speaker": "tony",
+   "text": "Two rockets.",
+   "start": 20.167,
+   "end": 21.025
+  },
+  {
+   "speaker": "mike",
+   "text": "She's beautiful!",
+   "start": 22.525,
+   "end": 23.423
+  },
+  {
+   "speaker": "tony",
+   "text": "Headlights cost extra.",
+   "start": 23.703,
+   "end": 24.771,
+   "shot": {
+    "type": "close",
+    "on": "tony"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "So I used your teeth.",
+   "start": 24.971,
+   "end": 25.949
+  },
+  {
+   "speaker": "mike",
+   "text": "This is amazing!",
+   "start": 26.999,
+   "end": 27.867
+  },
+  {
+   "speaker": "mike",
+   "text": "Wait... where are the brakes?!",
+   "start": 28.167,
+   "end": 29.324,
+   "shot": {
+    "type": "spot",
+    "x": 650,
+    "y": 1085,
+    "zoom": 2.5
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "Brakes? I needed room for the rockets.",
+   "start": 29.874,
+   "end": 31.92
+  },
+  {
+   "speaker": "dev",
+   "text": "Nice parallel parking.",
+   "start": 34.22,
+   "end": 35.487
+  },
+  {
+   "speaker": "chloe",
+   "text": "Five days! I can't wait to see your big house!",
+   "start": 36.037,
+   "end": 39.47
+  },
+  {
+   "speaker": "dev",
+   "text": "Fix it yourself, or borrow my uncle's mansion.",
+   "start": 39.97,
+   "end": 42.434
+  },
+  {
+   "speaker": "mike",
+   "text": "There's a car in my bedroom!",
+   "start": 42.714,
+   "end": 44.101,
+   "shot": {
+    "type": "medium",
+    "on": "mike"
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "idle"
+   },
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "thumbsUp",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 39,
+    "expr": "grin",
+    "pose": "present"
+   },
+   {
+    "f": 101,
+    "expr": "shocked",
+    "look": [
+     0.4,
+     0.3
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 209,
+    "expr": "grin",
+    "pose": "thumbsUp"
+   },
+   {
+    "f": 266,
+    "expr": "smug",
+    "pose": "hips",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 341,
+    "expr": "happy",
+    "pose": "armsUp",
+    "look": [
+     0.4,
+     0
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 393,
+    "pose": "idle"
+   },
+   {
+    "f": 426,
+    "expr": "grin",
+    "pose": "idle"
+   },
+   {
+    "f": 555,
+    "pose": "idle"
+   },
+   {
+    "f": 566,
+    "expr": "shocked",
+    "pose": "clutchChest"
+   },
+   {
+    "f": 644,
+    "expr": "grin",
+    "pose": "hips",
+    "look": [
+     0.3,
+     0.2
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 672,
+    "expr": "grin",
+    "pose": "flex"
+   },
+   {
+    "f": 806,
+    "expr": "grin",
+    "pose": "drive",
+    "turn": 0.5
+   },
+   {
+    "f": 841,
+    "expr": "panicked",
+    "pose": "drive"
+   },
+   {
+    "f": 982,
+    "expr": "shocked",
+    "pose": "idle",
+    "turn": 0.1
+   },
+   {
+    "f": 1075,
+    "pose": "idle"
+   },
+   {
+    "f": 1184,
+    "expr": "sad",
+    "pose": "holdWheel",
+    "turn": 0.35
+   },
+   {
+    "f": 1277,
+    "expr": "shocked",
+    "pose": "holdWheel",
+    "jump": true,
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 1324,
+    "expr": "shocked",
+    "pose": "holdWheel"
+   }
+  ],
+  "dev": [
+   {
+    "f": 0,
+    "expr": "neutral",
+    "pose": "idle"
+   },
+   {
+    "f": 75,
+    "expr": "shocked"
+   },
+   {
+    "f": 109,
+    "expr": "neutral",
+    "pose": "shrug"
+   },
+   {
+    "f": 210,
+    "pose": "idle"
+   },
+   {
+    "f": 258,
+    "expr": "smug"
+   },
+   {
+    "f": 955,
+    "expr": "neutral",
+    "pose": "holdPizza"
+   },
+   {
+    "f": 1023,
+    "expr": "smug",
+    "pose": "holdPizza"
+   },
+   {
+    "f": 1195,
+    "expr": "smug",
+    "pose": "holdPizza"
+   }
+  ],
+  "tony": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 389,
+    "expr": "smug",
+    "pose": "hips"
+   },
+   {
+    "f": 431,
+    "expr": "happy",
+    "pose": "wrenchWork"
+   },
+   {
+    "f": 601,
+    "expr": "smug",
+    "pose": "thumbsUp"
+   },
+   {
+    "f": 646,
+    "expr": "happy",
+    "pose": "hips"
+   },
+   {
+    "f": 707,
+    "expr": "neutral",
+    "pose": "shrug"
+   },
+   {
+    "f": 745,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 786,
+    "pose": "idle"
+   },
+   {
+    "f": 881,
+    "expr": "smug",
+    "pose": "holdPedal"
+   },
+   {
+    "f": 892,
+    "expr": "smug",
+    "pose": "holdPedal",
+    "turn": 0.2
+   }
+  ],
+  "chloe": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 1077,
+    "expr": "happy",
+    "pose": "phone"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "You",
+   "start": 0.15,
+   "end": 0.25,
+   "speaker": "mike"
+  },
+  {
+   "word": "guys",
+   "start": 0.25,
+   "end": 0.43,
+   "speaker": "mike"
+  },
+  {
+   "word": "picked",
+   "start": 0.43,
+   "end": 0.77,
+   "speaker": "mike"
+  },
+  {
+   "word": "A!",
+   "start": 0.77,
+   "end": 1.13,
+   "speaker": "mike"
+  },
+  {
+   "word": "Meet",
+   "start": 1.447,
+   "end": 1.547,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 1.547,
+   "end": 1.667,
+   "speaker": "mike"
+  },
+  {
+   "word": "new",
+   "start": 1.667,
+   "end": 1.787,
+   "speaker": "mike"
+  },
+  {
+   "word": "car!",
+   "start": 1.787,
+   "end": 2.027,
+   "speaker": "mike"
+  },
+  {
+   "word": "Bro,",
+   "start": 3.756,
+   "end": 3.936,
+   "speaker": "dev"
+  },
+  {
+   "word": "that's",
+   "start": 4.236,
+   "end": 4.456,
+   "speaker": "dev"
+  },
+  {
+   "word": "not",
+   "start": 4.456,
+   "end": 4.596,
+   "speaker": "dev"
+  },
+  {
+   "word": "a",
+   "start": 4.596,
+   "end": 4.716,
+   "speaker": "dev"
+  },
+  {
+   "word": "car.",
+   "start": 4.716,
+   "end": 4.936,
+   "speaker": "dev"
+  },
+  {
+   "word": "That's",
+   "start": 5.296,
+   "end": 5.596,
+   "speaker": "dev"
+  },
+  {
+   "word": "tetanus",
+   "start": 5.596,
+   "end": 5.956,
+   "speaker": "dev"
+  },
+  {
+   "word": "with",
+   "start": 5.956,
+   "end": 6.196,
+   "speaker": "dev"
+  },
+  {
+   "word": "wheels.",
+   "start": 6.196,
+   "end": 6.436,
+   "speaker": "dev"
+  },
+  {
+   "word": "She",
+   "start": 7.089,
+   "end": 7.209,
+   "speaker": "mike"
+  },
+  {
+   "word": "has",
+   "start": 7.209,
+   "end": 7.349,
+   "speaker": "mike"
+  },
+  {
+   "word": "character!",
+   "start": 7.349,
+   "end": 7.649,
+   "speaker": "mike"
+  },
+  {
+   "word": "Okay.",
+   "start": 8.997,
+   "end": 9.237,
+   "speaker": "mike"
+  },
+  {
+   "word": "We're",
+   "start": 9.497,
+   "end": 9.617,
+   "speaker": "mike"
+  },
+  {
+   "word": "modifying",
+   "start": 9.617,
+   "end": 9.917,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 9.917,
+   "end": 10.257,
+   "speaker": "mike"
+  },
+  {
+   "word": "HECK",
+   "start": 10.257,
+   "end": 10.437,
+   "speaker": "mike"
+  },
+  {
+   "word": "out",
+   "start": 10.437,
+   "end": 10.617,
+   "speaker": "mike"
+  },
+  {
+   "word": "of",
+   "start": 10.617,
+   "end": 10.737,
+   "speaker": "mike"
+  },
+  {
+   "word": "it.",
+   "start": 10.737,
+   "end": 10.837,
+   "speaker": "mike"
+  },
+  {
+   "word": "Tony!",
+   "start": 11.493,
+   "end": 11.753,
+   "speaker": "mike"
+  },
+  {
+   "word": "Go",
+   "start": 11.933,
+   "end": 12.053,
+   "speaker": "mike"
+  },
+  {
+   "word": "crazy!",
+   "start": 12.053,
+   "end": 12.353,
+   "speaker": "mike"
+  },
+  {
+   "word": "Say",
+   "start": 13.1,
+   "end": 13.28,
+   "speaker": "tony"
+  },
+  {
+   "word": "no",
+   "start": 13.28,
+   "end": 13.46,
+   "speaker": "tony"
+  },
+  {
+   "word": "more,",
+   "start": 13.46,
+   "end": 13.6,
+   "speaker": "tony"
+  },
+  {
+   "word": "kid.",
+   "start": 13.6,
+   "end": 13.78,
+   "speaker": "tony"
+  },
+  {
+   "word": "Flames!",
+   "start": 14.508,
+   "end": 14.868,
+   "speaker": "tony"
+  },
+  {
+   "word": "Gold",
+   "start": 15.408,
+   "end": 15.668,
+   "speaker": "tony"
+  },
+  {
+   "word": "rims!",
+   "start": 15.668,
+   "end": 16.048,
+   "speaker": "tony"
+  },
+  {
+   "word": "Neon!",
+   "start": 16.708,
+   "end": 17.008,
+   "speaker": "tony"
+  },
+  {
+   "word": "Spoiler!",
+   "start": 17.568,
+   "end": 17.828,
+   "speaker": "tony"
+  },
+  {
+   "word": "Uh...",
+   "start": 18.989,
+   "end": 19.039,
+   "speaker": "mike"
+  },
+  {
+   "word": "is",
+   "start": 18.989,
+   "end": 19.169,
+   "speaker": "mike"
+  },
+  {
+   "word": "that",
+   "start": 19.169,
+   "end": 19.329,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 19.329,
+   "end": 19.429,
+   "speaker": "mike"
+  },
+  {
+   "word": "rocket?",
+   "start": 19.429,
+   "end": 19.609,
+   "speaker": "mike"
+  },
+  {
+   "word": "Two",
+   "start": 20.167,
+   "end": 20.307,
+   "speaker": "tony"
+  },
+  {
+   "word": "rockets.",
+   "start": 20.307,
+   "end": 20.587,
+   "speaker": "tony"
+  },
+  {
+   "word": "She's",
+   "start": 22.525,
+   "end": 22.745,
+   "speaker": "mike"
+  },
+  {
+   "word": "beautiful!",
+   "start": 22.745,
+   "end": 22.985,
+   "speaker": "mike"
+  },
+  {
+   "word": "Headlights",
+   "start": 23.703,
+   "end": 23.983,
+   "speaker": "tony"
+  },
+  {
+   "word": "cost",
+   "start": 23.983,
+   "end": 24.223,
+   "speaker": "tony"
+  },
+  {
+   "word": "extra.",
+   "start": 24.223,
+   "end": 24.503,
+   "speaker": "tony"
+  },
+  {
+   "word": "So",
+   "start": 24.971,
+   "end": 25.111,
+   "speaker": "tony"
+  },
+  {
+   "word": "I",
+   "start": 25.111,
+   "end": 25.231,
+   "speaker": "tony"
+  },
+  {
+   "word": "used",
+   "start": 25.231,
+   "end": 25.371,
+   "speaker": "tony"
+  },
+  {
+   "word": "your",
+   "start": 25.371,
+   "end": 25.511,
+   "speaker": "tony"
+  },
+  {
+   "word": "teeth.",
+   "start": 25.511,
+   "end": 25.671,
+   "speaker": "tony"
+  },
+  {
+   "word": "This",
+   "start": 26.999,
+   "end": 27.099,
+   "speaker": "mike"
+  },
+  {
+   "word": "is",
+   "start": 27.099,
+   "end": 27.179,
+   "speaker": "mike"
+  },
+  {
+   "word": "amazing!",
+   "start": 27.179,
+   "end": 27.419,
+   "speaker": "mike"
+  },
+  {
+   "word": "Wait...",
+   "start": 28.167,
+   "end": 28.327,
+   "speaker": "mike"
+  },
+  {
+   "word": "where",
+   "start": 28.467,
+   "end": 28.567,
+   "speaker": "mike"
+  },
+  {
+   "word": "are",
+   "start": 28.567,
+   "end": 28.747,
+   "speaker": "mike"
+  },
+  {
+   "word": "the",
+   "start": 28.747,
+   "end": 28.847,
+   "speaker": "mike"
+  },
+  {
+   "word": "brakes?!",
+   "start": 28.847,
+   "end": 29.007,
+   "speaker": "mike"
+  },
+  {
+   "word": "Brakes?",
+   "start": 29.874,
+   "end": 30.234,
+   "speaker": "tony"
+  },
+  {
+   "word": "I",
+   "start": 30.634,
+   "end": 30.694,
+   "speaker": "tony"
+  },
+  {
+   "word": "needed",
+   "start": 30.694,
+   "end": 30.834,
+   "speaker": "tony"
+  },
+  {
+   "word": "room",
+   "start": 30.834,
+   "end": 31.074,
+   "speaker": "tony"
+  },
+  {
+   "word": "for",
+   "start": 31.074,
+   "end": 31.254,
+   "speaker": "tony"
+  },
+  {
+   "word": "the",
+   "start": 31.254,
+   "end": 31.314,
+   "speaker": "tony"
+  },
+  {
+   "word": "rockets.",
+   "start": 31.314,
+   "end": 31.514,
+   "speaker": "tony"
+  },
+  {
+   "word": "Nice",
+   "start": 34.22,
+   "end": 34.4,
+   "speaker": "dev"
+  },
+  {
+   "word": "parallel",
+   "start": 34.4,
+   "end": 34.7,
+   "speaker": "dev"
+  },
+  {
+   "word": "parking.",
+   "start": 34.7,
+   "end": 35.18,
+   "speaker": "dev"
+  },
+  {
+   "word": "Five",
+   "start": 36.037,
+   "end": 36.317,
+   "speaker": "chloe"
+  },
+  {
+   "word": "days!",
+   "start": 36.317,
+   "end": 36.657,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 37.197,
+   "end": 37.377,
+   "speaker": "chloe"
+  },
+  {
+   "word": "can't",
+   "start": 37.377,
+   "end": 37.737,
+   "speaker": "chloe"
+  },
+  {
+   "word": "wait",
+   "start": 37.737,
+   "end": 37.877,
+   "speaker": "chloe"
+  },
+  {
+   "word": "to",
+   "start": 37.877,
+   "end": 38.157,
+   "speaker": "chloe"
+  },
+  {
+   "word": "see",
+   "start": 38.157,
+   "end": 38.337,
+   "speaker": "chloe"
+  },
+  {
+   "word": "your",
+   "start": 38.337,
+   "end": 38.577,
+   "speaker": "chloe"
+  },
+  {
+   "word": "big",
+   "start": 38.577,
+   "end": 38.757,
+   "speaker": "chloe"
+  },
+  {
+   "word": "house!",
+   "start": 38.757,
+   "end": 39.057,
+   "speaker": "chloe"
+  },
+  {
+   "word": "Fix",
+   "start": 39.97,
+   "end": 40.11,
+   "speaker": "dev"
+  },
+  {
+   "word": "it",
+   "start": 40.11,
+   "end": 40.27,
+   "speaker": "dev"
+  },
+  {
+   "word": "yourself,",
+   "start": 40.27,
+   "end": 40.65,
+   "speaker": "dev"
+  },
+  {
+   "word": "or",
+   "start": 40.65,
+   "end": 41.01,
+   "speaker": "dev"
+  },
+  {
+   "word": "borrow",
+   "start": 41.01,
+   "end": 41.19,
+   "speaker": "dev"
+  },
+  {
+   "word": "my",
+   "start": 41.19,
+   "end": 41.43,
+   "speaker": "dev"
+  },
+  {
+   "word": "uncle's",
+   "start": 41.43,
+   "end": 41.89,
+   "speaker": "dev"
+  },
+  {
+   "word": "mansion.",
+   "start": 41.89,
+   "end": 42.07,
+   "speaker": "dev"
+  },
+  {
+   "word": "There's",
+   "start": 42.714,
+   "end": 42.894,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 42.894,
+   "end": 42.974,
+   "speaker": "mike"
+  },
+  {
+   "word": "car",
+   "start": 42.974,
+   "end": 43.194,
+   "speaker": "mike"
+  },
+  {
+   "word": "in",
+   "start": 43.194,
+   "end": 43.414,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 43.414,
+   "end": 43.554,
+   "speaker": "mike"
+  },
+  {
+   "word": "bedroom!",
+   "start": 43.554,
+   "end": 43.874,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 56,
+   "name": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "f": 75,
+   "name": "trombone",
+   "vol": 0.34
+  },
+  {
+   "f": 104,
+   "name": "clang",
+   "vol": 0.6
+  },
+  {
+   "f": 190,
+   "name": "pop",
+   "vol": 0.6
+  },
+  {
+   "f": 253,
+   "name": "clang",
+   "vol": 0.8
+  },
+  {
+   "f": 253,
+   "name": "thud",
+   "vol": 0.5
+  },
+  {
+   "f": 326,
+   "name": "rev",
+   "vol": 0.3,
+   "dur": 0.6
+  },
+  {
+   "f": 330,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 417,
+   "name": "groove",
+   "vol": 0.2,
+   "dur": 4.44
+  },
+  {
+   "f": 420,
+   "name": "sparkle",
+   "vol": 0.35
+  },
+  {
+   "f": 448,
+   "name": "spray",
+   "vol": 0.4,
+   "dur": 0.42
+  },
+  {
+   "f": 484,
+   "name": "bolt",
+   "vol": 0.7,
+   "dur": 0.5
+  },
+  {
+   "f": 512,
+   "name": "buzz",
+   "vol": 0.4,
+   "dur": 0.4
+  },
+  {
+   "f": 538,
+   "name": "bolt",
+   "vol": 0.7,
+   "dur": 0.5
+  },
+  {
+   "f": 557,
+   "name": "bolt",
+   "vol": 0.8,
+   "dur": 0.42
+  },
+  {
+   "f": 619,
+   "name": "bolt",
+   "vol": 0.9
+  },
+  {
+   "f": 642,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 647,
+   "name": "choir",
+   "vol": 0.55
+  },
+  {
+   "f": 650,
+   "name": "pop",
+   "vol": 0.6
+  },
+  {
+   "f": 655,
+   "name": "rev",
+   "vol": 0.24
+  },
+  {
+   "f": 771,
+   "name": "choir",
+   "vol": 0.35,
+   "dur": 0.9
+  },
+  {
+   "f": 771,
+   "name": "sparkle",
+   "vol": 0.4
+  },
+  {
+   "f": 785,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 789,
+   "name": "rocket",
+   "vol": 0.3
+  },
+  {
+   "f": 843,
+   "name": "rocket",
+   "vol": 0.24
+  },
+  {
+   "f": 966,
+   "name": "rocket",
+   "vol": 0.22,
+   "dur": 0.85
+  },
+  {
+   "f": 978,
+   "name": "screech",
+   "vol": 0.22,
+   "dur": 0.42
+  },
+  {
+   "f": 991,
+   "name": "boom",
+   "vol": 1.0
+  },
+  {
+   "f": 994,
+   "name": "crash",
+   "vol": 0.5
+  },
+  {
+   "f": 1059,
+   "name": "buzz",
+   "vol": 0.45
+  },
+  {
+   "f": 1067,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 1185,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 1334,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1342,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1350,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1358,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  322,
+  609,
+  865,
+  1307
+ ],
+ "stamps": [
+  {
+   "f": 4,
+   "text": "YOU PICKED A ✅",
+   "color": "#2f7cf6",
+   "dur": 1.15,
+   "y": 1130,
+   "size": 108
+  },
+  {
+   "f": 448,
+   "text": "$900 🔥",
+   "color": "#ff5a1f",
+   "dur": 0.8,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 484,
+   "text": "$4,000 ✨",
+   "color": "#c9921a",
+   "dur": 0.8,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 512,
+   "text": "$700 💜",
+   "color": "#b026ff",
+   "dur": 0.8,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 538,
+   "text": "FREE 🛹",
+   "color": "#138f88",
+   "dur": 0.8,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 559,
+   "text": "ILLEGAL 🚀",
+   "color": "#d6282f",
+   "dur": 1.15,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 620,
+   "text": "VERY ILLEGAL 🚀",
+   "color": "#d6282f",
+   "dur": 0.8,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  },
+  {
+   "f": 650,
+   "text": "2 DAYS LATER",
+   "color": "#e0a100",
+   "dur": 1.1,
+   "x": 390,
+   "y": 236,
+   "size": 104
+  }
+ ],
+ "flashes": [
+  647
+ ],
+ "propKeys": [
+  {
+   "f": 57,
+   "id": "car",
+   "set": {
+    "tarp": false
+   }
+  },
+  {
+   "f": 97,
+   "id": "car",
+   "set": {
+    "bumper": false
+   }
+  },
+  {
+   "f": 189,
+   "id": "car",
+   "set": {
+    "hubcap": false
+   }
+  },
+  {
+   "f": 244,
+   "id": "car",
+   "set": {
+    "door": false
+   }
+  },
+  {
+   "f": 447,
+   "id": "car",
+   "set": {
+    "flames": true
+   }
+  },
+  {
+   "f": 484,
+   "id": "car",
+   "set": {
+    "rims": true
+   }
+  },
+  {
+   "f": 512,
+   "id": "car",
+   "set": {
+    "neon": true
+   }
+  },
+  {
+   "f": 538,
+   "id": "car",
+   "set": {
+    "spoiler": true
+   }
+  },
+  {
+   "f": 557,
+   "id": "car",
+   "set": {
+    "rockets": 1
+   }
+  },
+  {
+   "f": 619,
+   "id": "car",
+   "set": {
+    "rockets": 2
+   }
+  }
+ ],
+ "shakes": [
+  {
+   "f": 487,
+   "dur": 0.25,
+   "amp": 14
+  },
+  {
+   "f": 541,
+   "dur": 0.25,
+   "amp": 14
+  },
+  {
+   "f": 561,
+   "dur": 0.3,
+   "amp": 20
+  },
+  {
+   "f": 622,
+   "dur": 0.35,
+   "amp": 26
+  },
+  {
+   "f": 789,
+   "dur": 5,
+   "amp": 5,
+   "flat": true
+  },
+  {
+   "f": 991,
+   "dur": 0.95,
+   "amp": 46
+  }
+ ],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "REBUILD IT WITH YOUTUBE TUTORIALS 🔨",
+ "optionB": "PRETEND DEV'S UNCLE'S MANSION IS HIS 🏰",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 9"
+}

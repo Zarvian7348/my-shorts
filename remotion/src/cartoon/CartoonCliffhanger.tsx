@@ -5,7 +5,7 @@ import {Actor, ActorKey} from './rig/Actor';
 import {CharacterDesign, DESIGNS} from './rig/designs';
 import {clamp01, easeInOut} from './rig/library';
 import {Background, BackgroundName, BackgroundVariant, SceneShade} from './scenes/Backgrounds';
-import {Prop, SceneProp} from './scenes/Props';
+import {Prop, PropKey, SceneProp, propStateAt} from './scenes/Props';
 import {ChoiceEndCard, SeriesBadge, Stamps, Subtitles, TimedWord} from './ui/Overlays';
 
 loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
@@ -19,8 +19,8 @@ export type Shot =
   | {type: 'close'; on: string}
   | {type: 'spot'; x: number; y: number; zoom?: number}; // cutaway to a prop
 
-export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign};
-export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; props?: SceneProp[]; shot?: Shot; quiet?: boolean}; // quiet: a plain cut, no flash or whoosh
+export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign; z?: number; cropY?: number}; // z: draw order (default 1); cropY: hide everything below this height (someone sitting in a car)
+export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; props?: SceneProp[]; shot?: Shot; quiet?: boolean; subY?: number}; // quiet: a plain cut, no flash or whoosh
 export type EpisodeLine = {speaker: string; text: string; start: number; end: number; shot?: Shot; cut?: boolean};
 export type Episode = {
   slug: string;
@@ -38,8 +38,10 @@ export type Episode = {
   words: TimedWord[];
   sfx: {f: number; name: string; vol?: number; dur?: number}[];
   punches?: number[];
-  stamps?: {f: number; text: string; color?: string; dur?: number; y?: number}[];
+  stamps?: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number}[];
   flashes?: number[]; // blinding white flashes (e.g. glowing teeth)
+  propKeys?: PropKey[]; // cues that change a prop, like bolting a part onto the car
+  shakes?: {f: number; dur: number; amp: number; flat?: boolean}[]; // camera shake, amp in screen px; flat: a steady rumble
   music?: string;
   musicVolume?: number;
   vo: string;
@@ -119,7 +121,15 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
     if (d >= 0 && d < 12) punch = Math.max(punch, 1 + 0.05 * Math.sin((Math.PI * d) / 12));
   }
   const drift = {x: Math.sin(f / 70) * 5, y: Math.cos(f / 90) * 4};
-  const z = cam.zoom * punch;
+  let shake = 0;
+  for (const s of ep.shakes ?? []) {
+    const d = (f - s.f) / fps;
+    if (d >= 0 && d < s.dur) shake = Math.max(shake, s.amp * (s.flat ? 1 : 1 - d / s.dur));
+  }
+  drift.x += shake * Math.sin(f * 2.9);
+  drift.y += shake * Math.cos(f * 3.7);
+  // shaking needs overscan, or the clamp below would swallow it
+  const z = cam.zoom * punch * (1 + shake / 480);
   // clamp after adding the drift, so the edge of the set can never slide into frame
   const view = clampCam({cx: cam.cx - drift.x / z, cy: cam.cy - drift.y / z, zoom: z});
   const worldTransform = `translate(540 960) scale(${z}) translate(${-view.cx} ${-view.cy})`;
@@ -130,28 +140,39 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <g transform={worldTransform}>
           <Background name={scene.background} variant={scene.variant} t={f / fps} />
-          {(scene.props ?? []).filter((pr) => !pr.front).map((pr, i) => <Prop key={i} p={pr} t={f / fps} sceneT={(f - scene.from) / fps} />)}
-          {scene.actors.map((p, i) => {
-            const c = ep.cast[p.id];
-            const spk = ep.words.filter((w) => w.speaker === p.id);
-            const lines = ep.lines.filter((l) => l.speaker === p.id);
-            return (
-              <g key={p.id} transform={`translate(${p.x} ${p.y ?? FEET_Y}) scale(${(p.facing ?? 1) * (p.scale ?? 1)} ${p.scale ?? 1})`}>
-                <Actor
-                  design={design(p.design ?? c.design)}
-                  keys={ep.keys[p.id] ?? []}
-                  frame={f}
-                  speech={spk.map((w) => ({start: w.start, end: w.end, text: w.word}))}
-                  lines={lines}
-                  audioSrc={c.track ? a(c.track) : undefined}
-                  seed={i * 3.7 + 1}
-                  uid={`${scene.id}-${p.id}`}
-                  facing={p.facing ?? 1}
-                />
-              </g>
-            );
-          })}
-          {(scene.props ?? []).filter((pr) => pr.front).map((pr, i) => <Prop key={i} p={pr} t={f / fps} sceneT={(f - scene.from) / fps} />)}
+          {[
+            ...(scene.props ?? []).map((pr, i) => ({
+              z: pr.z ?? (pr.front ? 2 : 0),
+              node: <Prop key={`p${i}`} p={pr} t={f / fps} sceneT={(f - scene.from) / fps} uid={`${scene.id}-p${i}`} {...propStateAt(pr, ep.propKeys ?? [], scene.from, f, fps)} />,
+            })),
+            ...scene.actors.map((p, i) => {
+              const c = ep.cast[p.id];
+              const spk = ep.words.filter((w) => w.speaker === p.id);
+              return {
+                z: p.z ?? 1,
+                node: (
+                  <g key={p.id} clipPath={p.cropY === undefined ? undefined : `url(#crop-${scene.id}-${p.id})`}>
+                  {p.cropY === undefined ? null : <clipPath id={`crop-${scene.id}-${p.id}`}><rect x={-600} y={-400} width={2400} height={p.cropY + 400} /></clipPath>}
+                  <g transform={`translate(${p.x} ${p.y ?? FEET_Y}) scale(${(p.facing ?? 1) * (p.scale ?? 1)} ${p.scale ?? 1})`}>
+                    <Actor
+                      design={design(p.design ?? c.design)}
+                      keys={ep.keys[p.id] ?? []}
+                      frame={f}
+                      speech={spk.map((w) => ({start: w.start, end: w.end, text: w.word}))}
+                      lines={ep.lines.filter((l) => l.speaker === p.id)}
+                      audioSrc={c.track ? a(c.track) : undefined}
+                      seed={i * 3.7 + 1}
+                      uid={`${scene.id}-${p.id}`}
+                      facing={p.facing ?? 1}
+                    />
+                  </g>
+                  </g>
+                ),
+              };
+            }),
+          ]
+            .sort((m, n) => m.z - n.z)
+            .map((d) => d.node)}
         </g>
         <SceneShade />
       </svg>
@@ -165,7 +186,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
       {f - scene.from < 2 && scene.from > 0 && !frozen && !scene.quiet ? <AbsoluteFill style={{background: 'white', opacity: 0.5}} /> : null}
       <AbsoluteFill style={{filter: frozen ? 'none' : undefined}} />
       <Stamps stamps={ep.stamps ?? []} hideFrom={ep.freezeFrame} />
-      <Subtitles words={ep.words} hideFrom={ep.freezeFrame} cuts={ep.scenes.map((s) => s.from)} />
+      <Subtitles words={ep.words} hideFrom={ep.freezeFrame} cuts={ep.scenes.map((s) => s.from)} y={scene.subY ?? 1430} />
       <ChoiceEndCard freezeFrame={ep.freezeFrame} hero={ep.hero} optionA={ep.optionA} optionB={ep.optionB} cta={ep.cta} nextPart={ep.nextPart} />
       <SeriesBadge series={ep.series} part={ep.part} />
 

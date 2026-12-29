@@ -41,7 +41,7 @@ export const EXPRESSIONS: Record<ExpressionName, FaceParams> = {
   angry: {browAngle: -24, browY: 8, eyeOpen: 0.85, pupil: 0.85, smile: -0.6, mouthW: 32, mouthOpen: 0.2, sweat: 0, blush: 0.25, bags: 0, lidTilt: -6},
 };
 
-export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker' | 'burger' | 'cash';
+export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker' | 'burger' | 'cash' | 'pizza' | 'steering' | 'steerSide' | 'pedal';
 
 export type PoseName =
   | 'idle'
@@ -67,6 +67,11 @@ export type PoseName =
   | 'drink'
   | 'holdBurger'
   | 'holdCash'
+  | 'holdPizza'
+  | 'holdWheel'
+  | 'holdPedal'
+  | 'drive'
+  | 'present'
   | 'salute';
 
 /** bend: which way the elbow goes. 1 = out to the side (default), -1 = tucked in at the waist. It blends, so poses can swap sides.
@@ -156,6 +161,38 @@ export const POSES: Record<PoseName, Pose> = {
     R: {x: 232, y: -618, hand: 'cash', upright: 1},
     shoulderLift: 2, headTilt: 4, lean: 1,
     wiggle: {arm: 'R', ax: 10, ay: 7, hz: 1.5},
+  },
+  holdPizza: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 214, y: -606, hand: 'pizza', upright: 1},
+    shoulderLift: 0, headTilt: 2, lean: 0,
+    wiggle: {arm: 'R', ax: 3, ay: 5, hz: 0.7},
+  },
+  // both hands on a steering wheel that is no longer attached to anything
+  holdWheel: {
+    L: {x: -84, y: -462, hand: 'fist', front: true},
+    R: {x: 84, y: -462, hand: 'steering', front: true, upright: 1},
+    shoulderLift: 4, headTilt: 0, lean: 0,
+    wiggle: {arm: 'both', ax: 0, ay: 5, hz: 3},
+  },
+  holdPedal: {
+    L: {x: -205, y: -655, hand: 'phone', front: true},
+    R: {x: 222, y: -612, hand: 'pedal', upright: 1},
+    shoulderLift: 0, headTilt: -5, lean: 0,
+    wiggle: {arm: 'R', ax: 5, ay: 9, hz: 1.6},
+  },
+  // seated, seen from the side
+  drive: {
+    L: {x: 150, y: -640, hand: 'fist', front: true},
+    R: {x: 196, y: -664, hand: 'steerSide', front: true, upright: 1},
+    shoulderLift: 2, headTilt: 2, lean: 0,
+    wiggle: {arm: 'both', ax: 5, ay: 5, hz: 4},
+  },
+  present: {
+    L: {x: -150, y: -360, hand: 'fist'},
+    R: {x: 292, y: -520, hand: 'open', bend: -1},
+    shoulderLift: 2, headTilt: 4, lean: 2,
+    wiggle: {arm: 'R', ax: 10, ay: 12, hz: 1.4, whenTalking: true},
   },
   salute: {
     L: {x: -150, y: -300, hand: 'open'},

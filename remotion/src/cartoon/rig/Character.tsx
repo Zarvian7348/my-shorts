@@ -116,6 +116,63 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 18, 14, side * 4, 26, 13, 'th')}
       </g>
     );
+  if (shape === 'pizza')
+    return (
+      <g>
+        <g transform="translate(-6 8) rotate(-14)">
+          {/* slice, drooping toward his mouth, cheese and all */}
+          <path d="M 44 -54 Q 58 -4 40 40 L -88 6 Q -108 0 -100 -16 Z" fill="#ffd05a" stroke={OUTLINE} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M 42 -58 Q 70 -8 42 44 Q 62 52 72 34 Q 92 -8 70 -52 Q 58 -70 42 -58 Z" fill="#d98f45" stroke={OUTLINE} strokeWidth={5} strokeLinejoin="round" />
+          {[[10, -20, 13], [8, 16, 12], [-34, -6, 11], [-66, -4, 7]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#d6382f" stroke="#9c1f1f" strokeWidth={3} />)}
+          <path d="M -84 4 q -3 24 2 34 q 8 2 9 -10 q 1 -10 -1 -19 M -40 16 q 0 18 4 24 q 8 0 8 -18" fill="#ffd05a" stroke={OUTLINE} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+        <ellipse cx={26} cy={26} rx={24} ry={22} fill={skin} stroke={OUTLINE} strokeWidth={5} />
+        {finger(10, 10, 34, 2, 13, 'p1')}
+        {finger(8, 26, 38, 18, 13, 'p2')}
+      </g>
+    );
+  if (shape === 'steering' || shape === 'steerSide') {
+    const side3d = shape === 'steerSide';
+    const cx = side3d ? 0 : -84;
+    return (
+      <g>
+        <g transform={side3d ? 'rotate(16)' : ''}>
+          <ellipse cx={cx} cy={side3d ? 4 : 22} rx={side3d ? 22 : 92} ry={side3d ? 74 : 92} fill="none" stroke={OUTLINE} strokeWidth={31} />
+          <ellipse cx={cx} cy={side3d ? 4 : 22} rx={side3d ? 22 : 92} ry={side3d ? 74 : 92} fill="none" stroke="#7a4bff" strokeWidth={20} />
+          {!side3d && (
+            <>
+              <path d="M -164 22 H -4 M -84 22 V 104" stroke={OUTLINE} strokeWidth={26} />
+              <path d="M -164 22 H -4 M -84 22 V 104" stroke="#f3cf57" strokeWidth={15} />
+              <circle cx={-84} cy={22} r={29} fill="#d6282f" stroke={OUTLINE} strokeWidth={5} />
+              <text x={-84} y={33} textAnchor="middle" fontFamily="Anton" fontSize={29} fill="#fff">M</text>
+              {/* torn wires where the car used to be */}
+              <path d="M -100 50 q -22 60 8 92 M -74 52 q 24 50 0 104 M -88 52 q -4 60 -34 84" stroke="#2b2f3a" strokeWidth={7} fill="none" strokeLinecap="round" />
+              <path d="M -92 142 l -10 12 M -74 156 l 8 12 M -122 136 l -14 6" stroke="#e8a24a" strokeWidth={6} strokeLinecap="round" />
+              <circle cx={-168} cy={24} r={24} fill={skin} stroke={OUTLINE} strokeWidth={5} />
+              <path d="M -178 14 h 20 M -180 24 h 22 M -178 34 h 20" stroke={shade} strokeWidth={4} strokeLinecap="round" />
+            </>
+          )}
+        </g>
+        <circle cx={0} cy={side3d ? 10 : 24} r={24} fill={skin} stroke={OUTLINE} strokeWidth={5} />
+        <path d={side3d ? 'M -10 0 h 20 M -12 10 h 22 M -10 20 h 20' : 'M -10 14 h 20 M -12 24 h 22 M -10 34 h 20'} stroke={shade} strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (shape === 'pedal')
+    return (
+      <g>
+        <path d="M 4 40 L -6 -66" stroke={OUTLINE} strokeWidth={27} strokeLinecap="round" />
+        <path d="M 4 40 L -6 -66" stroke="#aab1bb" strokeWidth={16} strokeLinecap="round" />
+        <g transform="rotate(-7 -6 -112)">
+          <rect x={-72} y={-150} width={132} height={78} rx={12} fill="#2b2f3a" stroke={OUTLINE} strokeWidth={6} />
+          <rect x={-62} y={-140} width={112} height={58} rx={7} fill="none" stroke="#59606f" strokeWidth={4} />
+          <text x={-6} y={-95} textAnchor="middle" fontFamily="Anton" fontSize={42} letterSpacing={2} fill="#ff5468">BRAKE</text>
+        </g>
+        {palm}
+        <path d="M -14 22 Q -8 16 -2 22 M 2 22 Q 8 16 14 22" stroke={shade} strokeWidth={3} fill="none" />
+        {finger(side * 18, 14, side * 4, 26, 13, 'th')}
+      </g>
+    );
   if (shape === 'shaker')
     return (
       <g>
@@ -758,6 +815,12 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                 </g>
               </g>
             )}
+            {D.extras?.soot && (
+              <g fill="#3d3a40" opacity={0.5}>
+                <path d={`M ${hx + fx - 96} ${hy + 20} q 26 -16 44 2 q 6 18 -14 22 q -30 6 -30 -24 Z M ${hx + fx + 50} ${hy + 58} q 24 -12 38 4 q 2 18 -18 18 q -24 0 -20 -22 Z M ${hx + fx + 20} ${hy - 78} q 30 -10 44 6 q -2 16 -22 14 q -22 0 -22 -20 Z`} />
+                <path d={`M ${hx + fx - 20} ${hy + 120} q 20 -8 34 4 q -4 14 -18 12 q -16 0 -16 -16 Z`} />
+              </g>
+            )}
             {D.extras?.grease && (
               <g fill="#3a3a3a" opacity={0.55}>
                 <ellipse cx={hx + fx - 72} cy={hy + 30} rx={20} ry={9} transform={`rotate(-20 ${hx + fx - 72} ${hy + 30})`} />
@@ -777,6 +840,24 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                 <rect x={hx + fx - eyeDX - 36} y={eyeY - 34} width={72} height={64} rx={18} />
                 <rect x={hx + fx + eyeDX - 36} y={eyeY - 34} width={72} height={64} rx={18} />
                 <line x1={hx + fx - 10} y1={eyeY - 6} x2={hx + fx + 10} y2={eyeY - 6} />
+              </g>
+            )}
+            {D.extras?.sunglasses && (
+              <g strokeLinejoin="round">
+                <path d={`M ${hx - B.headRx + 6} ${eyeY - 22} L ${hx + fx - eyeDX - 30} ${eyeY - 14} M ${hx + B.headRx - 6} ${eyeY - 22} L ${hx + fx + eyeDX + 30} ${eyeY - 14}`} stroke={OUTLINE} strokeWidth={9} />
+                <path d={`M ${hx + fx - 14} ${eyeY - 14} Q ${hx + fx} ${eyeY - 24} ${hx + fx + 14} ${eyeY - 14}`} stroke={OUTLINE} strokeWidth={9} fill="none" />
+                {[-1, 1].map((sd) => {
+                  const cx = hx + fx + sd * eyeDX;
+                  return (
+                    <g key={sd}>
+                      <path d={`M ${cx - 40} ${eyeY - 28} L ${cx + 40} ${eyeY - 28} Q ${cx + 44} ${eyeY + 16} ${cx + 18} ${eyeY + 28} Q ${cx} ${eyeY + 34} ${cx - 18} ${eyeY + 28} Q ${cx - 44} ${eyeY + 16} ${cx - 40} ${eyeY - 28} Z`} fill="#14151c" stroke={OUTLINE} strokeWidth={6} />
+                      <path d={`M ${cx - 22} ${eyeY + 8} L ${cx - 2} ${eyeY - 20} M ${cx - 8} ${eyeY + 14} L ${cx + 14} ${eyeY - 18}`} stroke="#8fb7ff" strokeWidth={7} strokeLinecap="round" opacity={0.75} />
+                    </g>
+                  );
+                })}
+                <g transform={`translate(${hx + fx + eyeDX + 34} ${eyeY - 26}) scale(${0.3 + 0.8 * Math.pow(Math.abs(Math.sin(S.t * 2.2)), 6)}) rotate(${S.t * 50})`}>
+                  <path d="M 0 -30 L 6 -6 L 30 0 L 6 6 L 0 30 L -6 6 L -30 0 L -6 -6 Z" fill="#fff" stroke="#9cc9ff" strokeWidth={3} />
+                </g>
               </g>
             )}
             {/* nose */}
@@ -902,6 +983,17 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                 <rect x={hx + 4} y={hy - 182} width={10} height={20} rx={4} fill={D.extras.beret} stroke={OUTLINE} strokeWidth={4} />
               </g>
             )}
+
+            {D.extras?.dizzy &&
+              [0, 1, 2, 3].map((k) => {
+                const a = S.t * 4.6 + (k * Math.PI) / 2;
+                const near = Math.sin(a) > 0;
+                return (
+                  <g key={k} transform={`translate(${hx + Math.cos(a) * 128} ${hy - 196 + Math.sin(a) * 26}) scale(${near ? 0.95 : 0.66}) rotate(${S.t * 120 + k * 30})`} opacity={near ? 1 : 0.75}>
+                    <path d="M 0 -28 L 8 -9 L 28 -8 L 12 5 L 18 25 L 0 13 L -18 25 L -12 5 L -28 -8 L -8 -9 Z" fill="#ffd400" stroke={OUTLINE} strokeWidth={5} strokeLinejoin="round" />
+                  </g>
+                );
+              })}
 
             {/* sweat drops */}
             {F.sweat > 0.02 &&

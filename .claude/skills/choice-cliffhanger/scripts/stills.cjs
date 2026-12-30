@@ -26,6 +26,7 @@ const reuse = flag('--reuse');
 const lineup = flag('--lineup');
 const slug = lineup ? null : args.shift();
 const out = path.resolve(args.shift());
+process.chdir(R); // so Remotion reuses its own browser instead of downloading one into the current folder
 
 (async () => {
   // its own folders, so it can run while render_episode.sh is working

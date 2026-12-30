@@ -7,6 +7,7 @@ import {clamp01, easeInOut} from './rig/library';
 import {Background, BackgroundName, BackgroundVariant, SceneShade} from './scenes/Backgrounds';
 import {Prop, PropKey, SceneProp, propStateAt} from './scenes/Props';
 import {ChoiceEndCard, SeriesBadge, Stamps, Subtitles, TimedWord} from './ui/Overlays';
+import {PlayerBack, PlayerConfig, PlayerFront, playerTurn, VIDEO} from './ui/Player';
 
 loadFont({family: 'Fredoka', url: staticFile('fonts/Fredoka.woff2'), weight: '300 700'});
 loadFont({family: 'Anton', url: staticFile('fonts/Anton.woff2'), weight: '400'});
@@ -19,8 +20,8 @@ export type Shot =
   | {type: 'close'; on: string}
   | {type: 'spot'; x: number; y: number; zoom?: number}; // cutaway to a prop
 
-export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign; z?: number; cropY?: number}; // z: draw order (default 1); cropY: hide everything below this height (someone sitting in a car)
-export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; props?: SceneProp[]; shot?: Shot; quiet?: boolean; subY?: number}; // quiet: a plain cut, no flash or whoosh
+export type Placement = {id: string; x: number; y?: number; scale?: number; facing?: 1 | -1; design?: string | CharacterDesign; z?: number; cropY?: number; seed?: number}; // seed: when they blink (the builder picks one that avoids punchlines). z: draw order (default 1); cropY: hide everything below this height (someone sitting in a car)
+export type EpisodeScene = {id: string; from: number; to: number; background: BackgroundName; variant?: BackgroundVariant; actors: Placement[]; props?: SceneProp[]; shot?: Shot; quiet?: boolean; subY?: number; player?: PlayerConfig}; // quiet: a plain cut, no flash or whoosh. player: the scene is a video on a tablet
 export type EpisodeLine = {speaker: string; text: string; start: number; end: number; shot?: Shot; cut?: boolean};
 export type Episode = {
   slug: string;
@@ -38,7 +39,7 @@ export type Episode = {
   words: TimedWord[];
   sfx: {f: number; name: string; vol?: number; dur?: number}[];
   punches?: number[];
-  stamps?: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number}[];
+  stamps?: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number; soft?: boolean}[];
   flashes?: number[]; // blinding white flashes (e.g. glowing teeth)
   propKeys?: PropKey[]; // cues that change a prop, like bolting a part onto the car
   shakes?: {f: number; dur: number; amp: number; flat?: boolean}[]; // camera shake, amp in screen px; flat: a steady rumble
@@ -98,8 +99,9 @@ const cameraAt = (ep: Episode, scene: EpisodeScene, f: number, fps: number): Cam
       cut = !!l.cut;
     }
   }
-  const a = clampCam(camFor(prev, scene));
-  const b = clampCam(camFor(cur, scene));
+  const fit = scene.player ? (c: Cam) => c : clampCam;
+  const a = fit(camFor(prev, scene));
+  const b = fit(camFor(cur, scene));
   const k = cut ? 1 : easeInOut(clamp01((f - at) / SHOT_BLEND));
   return {cx: a.cx + (b.cx - a.cx) * k, cy: a.cy + (b.cy - a.cy) * k, zoom: a.zoom + (b.zoom - a.zoom) * k};
 };
@@ -121,23 +123,29 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
     if (d >= 0 && d < 12) punch = Math.max(punch, 1 + 0.05 * Math.sin((Math.PI * d) / 12));
   }
   const drift = {x: Math.sin(f / 70) * 5, y: Math.cos(f / 90) * 4};
+  const player = scene.player;
   let shake = 0;
   for (const s of ep.shakes ?? []) {
     const d = (f - s.f) / fps;
     if (d >= 0 && d < s.dur) shake = Math.max(shake, s.amp * (s.flat ? 1 : 1 - d / s.dur));
   }
-  drift.x += shake * Math.sin(f * 2.9);
-  drift.y += shake * Math.cos(f * 3.7);
+  const jolt = {x: shake * Math.sin(f * 2.9), y: shake * Math.cos(f * 3.7)};
+  if (player) shake = 0; // it's the tablet that shakes, not the video on it
+  else {
+    drift.x += jolt.x;
+    drift.y += jolt.y;
+  }
   // shaking needs overscan, or the clamp below would swallow it
   const z = cam.zoom * punch * (1 + shake / 480);
   // clamp after adding the drift, so the edge of the set can never slide into frame
-  const view = clampCam({cx: cam.cx - drift.x / z, cy: cam.cy - drift.y / z, zoom: z});
+  const aim = {cx: cam.cx - drift.x / z, cy: cam.cy - drift.y / z, zoom: z};
+  const view = player ? aim : clampCam(aim); // inside a video box there are no edges to protect
   const worldTransform = `translate(540 960) scale(${z}) translate(${-view.cx} ${-view.cy})`;
   const a = (n: string) => staticFile(`${ep.slug}/${n}`);
+  const pl = player ? propStateAt({id: 'player', state: player.state}, ep.propKeys ?? [], scene.from, f, fps) : null;
+  const turn = pl ? playerTurn(pl.state, pl.since) : null;
 
-  return (
-    <AbsoluteFill style={{backgroundColor: '#111'}}>
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+  const world = (
         <g transform={worldTransform}>
           <Background name={scene.background} variant={scene.variant} t={f / fps} />
           {[
@@ -161,7 +169,7 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
                       speech={spk.map((w) => ({start: w.start, end: w.end, text: w.word}))}
                       lines={ep.lines.filter((l) => l.speaker === p.id)}
                       audioSrc={c.track ? a(c.track) : undefined}
-                      seed={i * 3.7 + 1}
+                      seed={p.seed ?? i * 3.7 + 1}
                       uid={`${scene.id}-${p.id}`}
                       facing={p.facing ?? 1}
                     />
@@ -174,7 +182,27 @@ export const CartoonCliffhanger: React.FC<Episode> = (ep) => {
             .sort((m, n) => m.z - n.z)
             .map((d) => d.node)}
         </g>
-        <SceneShade />
+  );
+
+  return (
+    <AbsoluteFill style={{backgroundColor: '#111'}}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+        {player && pl && turn ? (
+          <>
+            <rect width={1080} height={1920} fill="#4a4470" />
+            <g transform={`translate(${540 + jolt.x + drift.x * 0.5} ${960 + jolt.y + drift.y * 0.5}) rotate(${turn.rot}) scale(${turn.k}) translate(-540 -960)`}>
+              <PlayerBack />
+              <clipPath id="player-video"><rect x={VIDEO.x} y={VIDEO.y} width={VIDEO.w} height={VIDEO.h} /></clipPath>
+              <g clipPath="url(#player-video)">{world}</g>
+              <PlayerFront cfg={player} state={pl.state} since={pl.since} t={f / fps} sceneT={(f - scene.from) / fps} />
+            </g>
+          </>
+        ) : (
+          <>
+            {world}
+            <SceneShade />
+          </>
+        )}
       </svg>
       {/* blinding flashes */}
       {(ep.flashes ?? []).map((fl) => {

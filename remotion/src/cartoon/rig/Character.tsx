@@ -34,7 +34,7 @@ const Capsule: React.FC<{d: string; w: number; color: string; outline?: number}>
   </>
 );
 
-const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -1; t: number}> = ({shape, skin, shade, side, t}) => {
+const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -1; t: number; facing: 1 | -1}> = ({shape, skin, shade, side, t, facing}) => {
   const finger = (x1: number, y1: number, x2: number, y2: number, w = 13, k?: string) => (
     <g key={k}>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={OUTLINE} strokeWidth={w + 8} strokeLinecap="round" />
@@ -173,6 +173,112 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
         {finger(side * 18, 14, side * 4, 26, 13, 'th')}
       </g>
     );
+  if (shape === 'tablet' || shape === 'tabletFlip' || shape === 'tabletCracked')
+    return (
+      <g>
+        <g transform={`translate(-34 -66) rotate(${shape === 'tabletFlip' ? 186 : 6})`} strokeLinejoin="round">
+          <rect x={-104} y={-138} width={208} height={276} rx={22} fill="#17181f" stroke={OUTLINE} strokeWidth={6} />
+          <rect x={-90} y={-120} width={180} height={232} rx={6} fill="#ffffff" />
+          {/* Handy Hank, pocket edition */}
+          <rect x={-90} y={-104} width={180} height={106} fill="#dba860" />
+          <path d="M -46 2 Q -44 -34 0 -36 Q 44 -34 46 2 Z" fill="#e2483d" />
+          <circle cx={0} cy={-62} r={26} fill="#f3bd98" />
+          <path d="M -27 -66 Q -28 -96 0 -94 Q 28 -96 27 -66 Q 14 -80 0 -80 Q -14 -80 -27 -66 Z M -27 -62 Q -26 -22 0 -20 Q 26 -22 27 -62 Q 12 -48 0 -50 Q -12 -48 -27 -62 Z" fill="#cf6a2e" />
+          <circle cx={-9} cy={-66} r={3.5} fill="#1d1b24" />
+          <circle cx={9} cy={-66} r={3.5} fill="#1d1b24" />
+          <rect x={-90} y={2} width={180} height={7} fill="#c9ccd4" />
+          <rect x={-90} y={2} width={84} height={7} fill="#f03030" />
+          <rect x={-78} y={22} width={140} height={13} rx={6} fill="#3a3d47" />
+          <rect x={-78} y={43} width={92} height={11} rx={5} fill="#a9adb8" />
+          <rect x={-78} y={66} width={66} height={28} rx={14} fill="#2f7cf6" />
+          <rect x={-2} y={66} width={50} height={28} rx={14} fill="#e3e6ec" />
+          <circle cx={0} cy={125} r={6} fill="#5a5e6b" />
+          {shape === 'tabletCracked' && (
+            <g fill="none" strokeLinecap="round">
+              <circle cx={-46} cy={80} r={17} fill="#17181f" stroke={OUTLINE} strokeWidth={4} />
+              <path d="M -46 80 L -92 20 M -46 80 L -20 -20 L -60 -110 M -46 80 L 44 10 L 88 -64 M -46 80 L 60 78 L 92 110 M -46 80 L -30 112 M -46 80 L -92 104 M -20 -20 L 44 10 M -92 20 L -20 -20 M 44 10 L 60 78" stroke="#1d1b24" strokeWidth={5} />
+              <path d="M -46 80 L -92 20 M -46 80 L -20 -20 L -60 -110 M -46 80 L 44 10 L 88 -64 M -46 80 L 60 78 L 92 110" stroke="#ffffff" strokeWidth={1.8} />
+            </g>
+          )}
+        </g>
+        <ellipse cx={8} cy={30} rx={25} ry={23} fill={skin} stroke={OUTLINE} strokeWidth={5} />
+        {finger(0, 18, -20, -2, 14, 'th')}
+        {finger(12, 14, 14, -6, 13, 'f2')}
+      </g>
+    );
+  if (shape === 'hammer')
+    return (
+      <g strokeLinejoin="round">
+        <path d="M 0 -6 L 0 158" stroke={OUTLINE} strokeWidth={28} strokeLinecap="round" />
+        <path d="M 0 -6 L 0 158" stroke="#d1914f" strokeWidth={17} strokeLinecap="round" />
+        <path d="M -4 40 L -4 130" stroke="#f0bd80" strokeWidth={5} strokeLinecap="round" />
+        <path d="M 26 134 Q 72 128 88 164 Q 60 152 26 172 Z" fill="#8d96a3" stroke={OUTLINE} strokeWidth={6} />
+        <path d="M -28 130 L 32 130 L 32 176 L -28 176 L -44 182 L -72 182 L -72 124 L -44 124 Z" fill="#b9c1cc" stroke={OUTLINE} strokeWidth={6} />
+        <path d="M -62 134 h 18 M -22 140 h 44" stroke="#eef2f7" strokeWidth={6} strokeLinecap="round" />
+        {palm}
+        <path d="M -16 14 h 30 M -18 24 h 32 M -16 34 h 30" stroke={shade} strokeWidth={4} strokeLinecap="round" />
+        {finger(side * 18, 14, side * 2, 24, 13, 'th')}
+      </g>
+    );
+  if (shape === 'cutters')
+    return (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M -10 -14 Q -30 42 -7 92 M 10 -14 Q 30 42 7 92" stroke={OUTLINE} strokeWidth={24} fill="none" />
+        <path d="M -10 -14 Q -30 42 -7 92 M 10 -14 Q 30 42 7 92" stroke="#e2483d" strokeWidth={14} fill="none" />
+        <path d="M -8 92 Q -36 118 -14 160 L -3 158 L -1 116 Z M 8 92 Q 36 118 14 160 L 3 158 L 1 116 Z" fill="#c3cad4" stroke={OUTLINE} strokeWidth={5} />
+        <circle cx={0} cy={98} r={13} fill="#8d96a3" stroke={OUTLINE} strokeWidth={5} />
+        {palm}
+        <path d="M -16 14 h 30 M -18 24 h 32 M -16 34 h 30" stroke={shade} strokeWidth={4} />
+        {finger(side * 20, 12, side * 6, 24, 13, 'th')}
+      </g>
+    );
+  if (shape === 'rocket')
+    return (
+      <g strokeLinejoin="round">
+        <g transform="translate(-4 -92) rotate(5)">
+          <path d="M -44 92 L -92 176 L -40 152 Z M 44 92 L 92 176 L 40 152 Z" fill="#d6282f" stroke={OUTLINE} strokeWidth={6} />
+          <path d="M -26 150 L -36 184 L 36 184 L 26 150 Z" fill="#5a606c" stroke={OUTLINE} strokeWidth={6} />
+          <rect x={-47} y={-128} width={94} height={284} rx={12} fill="#f4f1ea" stroke={OUTLINE} strokeWidth={6} />
+          <path d="M -47 -124 Q -40 -216 0 -244 Q 40 -216 47 -124 Z" fill="#d6282f" stroke={OUTLINE} strokeWidth={6} />
+          <path d="M -28 -140 Q -24 -192 -8 -212" stroke="#ff8a84" strokeWidth={8} fill="none" strokeLinecap="round" />
+          <g transform={`scale(${facing} 1)`}>
+            <text transform="translate(21 -4) rotate(-90)" textAnchor="middle" fontFamily="Anton" fontSize={58} letterSpacing={5} fill="#d6282f">YEET</text>
+          </g>
+          {[-112, 104].map((y) => <rect key={y} x={-53} y={y} width={106} height={22} rx={5} fill="#2b2f3a" stroke={OUTLINE} strokeWidth={4} />)}
+        </g>
+        {/* gripped like a surfboard */}
+        {[2, 17, 32, 47].map((y) => finger(-26, y, 34, y - 2, 15, `r${y}`))}
+        <path d="M -30 4 v 42" stroke={shade} strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
+  if (shape === 'earpiece') {
+    const on = Math.sin(t * 9) > -0.2;
+    return (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* one wireless earbud, extremely subtle */}
+        <g transform="translate(-2 -14) rotate(-8)">
+          <rect x={2} y={-62} width={34} height={104} rx={16} fill="#ffffff" stroke={OUTLINE} strokeWidth={6} />
+          <path d="M -30 -98 Q -62 -104 -68 -72 Q -66 -44 -30 -48 Z" fill="#c9d0db" stroke={OUTLINE} strokeWidth={6} />
+          <ellipse cx={-57} cy={-73} rx={6} ry={13} fill="#8d96a6" />
+          <path d="M -34 -74 Q -34 -112 4 -112 Q 40 -110 39 -72 Q 38 -46 34 -40 L 6 -40 Q -34 -38 -34 -74 Z" fill="#ffffff" stroke={OUTLINE} strokeWidth={6} />
+          <path d="M 8 -44 H 30" stroke="#ffffff" strokeWidth={12} />
+          <path d="M 10 -96 Q 24 -92 26 -78" stroke="#2b2f3a" strokeWidth={9} fill="none" />
+          <path d="M -20 -78 Q -18 -96 -4 -98" stroke="#dfe5ee" strokeWidth={8} fill="none" />
+          <path d="M 29 -30 V 14" stroke="#d3dae5" strokeWidth={6} fill="none" />
+          <circle cx={16} cy={-22} r={6} fill={on ? '#ff3b4e' : '#8f3a45'} />
+        </g>
+        {on && (
+          <g stroke="#ff3b4e" strokeWidth={8} fill="none">
+            <path d="M -86 -116 q -20 20 -14 46 M -110 -132 q -32 32 -22 76" />
+          </g>
+        )}
+        {finger(-22, 28, -8, 6, 14, 'e1')}
+        {finger(24, 26, 26, 4, 14, 'e2')}
+        {palm}
+        <path d="M -12 30 Q 0 36 12 30" stroke={shade} strokeWidth={3} fill="none" />
+      </g>
+    );
+  }
   if (shape === 'shaker')
     return (
       <g>
@@ -222,8 +328,78 @@ const Hand: React.FC<{shape: HandShape; skin: string; shade: string; side: 1 | -
   );
 };
 
+// ---------- electrocution: the character's own skeleton, posed like the rig ----------
+const INK = '#12152c';
+const BONE = '#f4fbff';
+/** The same person as a dark silhouette. Metal (and safety equipment) still shows up on an x-ray. */
+const silhouette = (d: CharacterDesign): CharacterDesign => ({
+  ...d,
+  skin: INK,
+  skinShade: INK,
+  hair: {...d.hair, color: INK, shade: INK},
+  top: {...d.top, color: INK, shade: INK, accent: INK},
+  bottom: {...d.bottom, color: INK, shade: INK},
+  shoes: INK,
+  extras: {hardHat: d.extras?.hardHat, chain: d.extras?.chain, watch: d.extras?.watch, toolBelt: d.extras?.toolBelt},
+});
+type XY = {x: number; y: number};
+const Bone: React.FC<{a: XY; b: XY; w?: number}> = ({a, b, w = 15}) => {
+  const p = along(a, b, 0.1);
+  const q = along(a, b, 0.9);
+  return (
+    <g fill={BONE}>
+      <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={BONE} strokeWidth={w} />
+      {[along(a, b, 0.07, -w * 0.5), along(a, b, 0.07, w * 0.5), along(a, b, 0.93, -w * 0.5), along(a, b, 0.93, w * 0.5)].map((k, i) => <circle key={i} cx={k.x} cy={k.y} r={w * 0.66} />)}
+    </g>
+  );
+};
+const HandBones: React.FC = () => (
+  <g stroke={BONE} strokeWidth={6} strokeLinecap="round">
+    {[-15, -5, 5, 15].map((x) => <path key={x} d={`M ${x * 0.7} 12 L ${x} 34 M ${x * 1.1} 42 L ${x * 1.35} ${62 - Math.abs(x) * 0.6}`} fill="none" />)}
+  </g>
+);
+const LegBones: React.FC<{gap: number}> = ({gap}) => (
+  <g>
+    {[-1, 1].map((sd) => (
+      <g key={sd}>
+        <Bone a={{x: sd * gap, y: -286}} b={{x: sd * (gap + 2), y: -168}} w={18} />
+        <Bone a={{x: sd * (gap + 2), y: -162}} b={{x: sd * (gap + 4), y: -44}} />
+        <path d={`M ${sd * (gap - 6)} -26 Q ${sd * (gap + 20)} -44 ${sd * (gap + 58)} -20`} stroke={BONE} strokeWidth={11} fill="none" strokeLinecap="round" />
+      </g>
+    ))}
+  </g>
+);
+const TorsoBones: React.FC<{sw: number; shY: number}> = ({sw, shY}) => (
+  <g fill="none" stroke={BONE} strokeLinecap="round">
+    {Array.from({length: 10}).map((_, i) => <rect key={i} x={-9} y={-606 + i * 29} width={18} height={20} rx={6} fill={BONE} stroke="none" />)}
+    <path d={`M -8 -586 Q ${-sw * 0.5} -604 ${-sw + 16} ${shY} M 8 -586 Q ${sw * 0.5} -604 ${sw - 16} ${shY}`} strokeWidth={11} />
+    {[0, 1, 2, 3].map((i) => {
+      const w = 84 - i * 9;
+      const y = -556 + i * 33;
+      return <path key={i} d={`M -9 ${y} C ${-w * 0.8} ${y - 14} ${-w * 1.05} ${y + 8} ${-w * 0.86} ${y + 26} M 9 ${y} C ${w * 0.8} ${y - 14} ${w * 1.05} ${y + 8} ${w * 0.86} ${y + 26}`} strokeWidth={10} />;
+    })}
+    <path d="M -12 -322 Q -66 -366 -82 -324 Q -78 -286 -34 -284 Q -8 -292 0 -304 Q 8 -292 34 -284 Q 78 -286 82 -324 Q 66 -366 12 -322 Z" fill={BONE} stroke="none" />
+  </g>
+);
+const Skull: React.FC<{x: number; y: number; fx: number}> = ({x, y, fx}) => (
+  <g transform={`translate(${x + fx * 0.6} ${y})`} fill={BONE}>
+    <path d="M -92 -14 C -94 -122 94 -122 92 -14 Q 92 26 66 42 L 62 80 Q 58 132 0 134 Q -58 132 -62 80 L -66 42 Q -92 26 -92 -14 Z" />
+    <g fill={INK}>
+      <ellipse cx={-40} cy={-10} rx={27} ry={31} />
+      <ellipse cx={40} cy={-10} rx={27} ry={31} />
+      <path d="M 0 22 L -13 48 Q 0 54 13 48 Z" />
+      <path d="M -48 70 Q 0 58 48 70 Q 50 106 0 112 Q -50 106 -48 70 Z" />
+    </g>
+    <path d="M -44 74 Q 0 63 44 74 L 42 86 Q 0 77 -42 86 Z M -40 97 Q 0 90 40 97 Q 30 106 0 108 Q -30 106 -40 97 Z" />
+    {[-28, -14, 0, 14, 28].map((d) => <path key={d} d={`M ${d} 64 V 108`} stroke={INK} strokeWidth={3} />)}
+  </g>
+);
+
 // ---------- the rig ----------
-export const Character: React.FC<{design: CharacterDesign; state: RigState; uid: string; facing?: 1 | -1}> = ({design: D, state: S, uid, facing = 1}) => {
+export const Character: React.FC<{design: CharacterDesign; state: RigState; uid: string; facing?: 1 | -1}> = ({design, state: S, uid, facing = 1}) => {
+  // about three slow flashes a second: enough to read, and well clear of strobing
+  const xr = !!design.extras?.xray && Math.floor(S.t * 30 + 0.01) % 10 < 6;
+  const D = xr ? silhouette(design) : design;
   const B = BODY[D.body];
   const P = S.pose;
   const F = S.face;
@@ -326,8 +502,15 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
           </g>
         )}
         <g transform={`translate(${hand.x} ${hand.y}) rotate(${rot})`}>
-          <Hand shape={tgt.hand} skin={D.skin} shade={D.skinShade} side={side === 'L' ? 1 : -1} t={S.t} />
+          <Hand shape={tgt.hand} skin={D.skin} shade={D.skinShade} side={side === 'L' ? 1 : -1} t={S.t} facing={facing} />
+          {xr && tgt.hand === 'open' && <HandBones />}
         </g>
+        {xr && (
+          <>
+            <Bone a={s} b={elbow} w={18} />
+            <Bone a={elbow} b={hand} />
+          </>
+        )}
       </g>
     );
   };
@@ -522,6 +705,21 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
           <path d={`M ${hx - 44} ${hy - 152} q 8 -12 24 -8 M ${hx + 6} ${hy - 170} q 14 -10 24 -2 M ${hx + 54} ${hy - 166} q 12 -4 18 6`} stroke="#fff" strokeOpacity={0.32} strokeWidth={6} fill="none" strokeLinecap="round" />
         </g>
       );
+    if (D.hair.style === 'frizz') {
+      // every hair standing on its own
+      const n = 27;
+      const pts = Array.from({length: n}).map((_, i) => {
+        const a = Math.PI * (1.08 - (1.16 * i) / (n - 1));
+        const r = i % 2 ? 214 + 40 * hash01(i, 8) + 5 * Math.sin(S.t * 9 + i) : 150 + 10 * hash01(i, 4);
+        return `${(hx + Math.cos(a) * r * 0.95).toFixed(1)} ${(hy - 20 - Math.sin(a) * r).toFixed(1)}`;
+      });
+      return (
+        <g strokeLinejoin="round">
+          <path d={`M ${hx - rx - 2} ${hy + 6} L ${pts.join(' L ')} L ${hx + rx + 2} ${hy + 6} Q ${hx + rx - 8} ${hy - 62} ${hx + 44} ${hy - 76} L ${hx + 26} ${hy - 58} L ${hx + 8} ${hy - 80} L ${hx - 14} ${hy - 60} L ${hx - 30} ${hy - 80} Q ${hx - rx + 6} ${hy - 62} ${hx - rx - 2} ${hy + 6} Z`} fill={c} stroke={OUTLINE} strokeWidth={5} />
+          <path d={Array.from({length: 9}).map((_, i) => { const a = Math.PI * (0.92 - 0.105 * i); return `M ${hx + Math.cos(a) * 122} ${hy - 20 - Math.sin(a) * 122} L ${hx + Math.cos(a) * 186} ${hy - 20 - Math.sin(a) * 190}`; }).join(' ')} stroke={shade} strokeWidth={6} fill="none" strokeLinecap="round" />
+        </g>
+      );
+    }
     if (D.hair.style === 'slick')
       return (
         <g>
@@ -626,6 +824,7 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
             </g>
           ))}
           {D.bottom.style !== 'shorts' && <path d={`M ${B.legGap + 30} -290 L ${B.legGap + 34} -60`} stroke={D.bottom.shade} strokeWidth={14} opacity={0.6} />}
+          {xr && <LegBones gap={B.legGap} />}
         </g>
 
         <g transform={`translate(0 ${S.bob})`}>
@@ -643,6 +842,15 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                 Array.from({length: 9}).map((_, i) => (
                   <rect key={i} x={-300} y={top + 20 + i * 38} width={600} height={16} fill={D.top.accent} opacity={0.9} />
                 ))}
+              {D.extras?.plaid && (
+                <g stroke={D.extras.plaid} fill="none">
+                  <path d={Array.from({length: 9}).map((_, i) => `M ${-168 + i * 42} ${top - 20} V -280`).join(' ')} strokeWidth={13} opacity={0.6} />
+                  <path d={Array.from({length: 9}).map((_, i) => `M -240 ${top + 26 + i * 40} H 240`).join(' ')} strokeWidth={13} opacity={0.6} />
+                  <path d={Array.from({length: 9}).map((_, i) => `M ${-147 + i * 42} ${top - 20} V -280`).join(' ')} strokeWidth={3} opacity={0.9} />
+                  <path d={`M 0 ${top} V -280`} stroke={D.top.shade} strokeWidth={22} />
+                  {[-520, -466, -412, -358].map((y) => <circle key={y} cx={0} cy={y} r={6} fill="#f4f1ea" stroke={OUTLINE} strokeWidth={3} />)}
+                </g>
+              )}
               {D.top.style === 'hoodie' && (
                 <>
                   <path d={`M ${-ww * 0.55} -330 Q ${-ww * 0.5} -410 ${-ww * 0.3} -410 L ${ww * 0.3} -410 Q ${ww * 0.5} -410 ${ww * 0.55} -330 Z`} fill={D.top.shade} stroke={OUTLINE} strokeWidth={4} />
@@ -749,6 +957,22 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
                 <path d={`M -10 ${top + 91} l 0 -13 l 7 8 l 7 -8 l 0 13`} stroke="#8a6414" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
               </g>
             )}
+            {D.extras?.toolBelt && (
+              <g strokeLinejoin="round" strokeLinecap="round">
+                <path d="M -86 -306 L -80 -196" stroke={OUTLINE} strokeWidth={20} />
+                <path d="M -86 -306 L -80 -196" stroke="#d1914f" strokeWidth={11} />
+                <path d={`M ${-hw - 3} -322 Q 0 -306 ${hw + 3} -322 L ${hw + 5} -288 Q 0 -272 ${-hw - 5} -288 Z`} fill="#8a5528" stroke={OUTLINE} strokeWidth={5} />
+                <rect x={-22} y={-316} width={44} height={36} rx={6} fill="#e8c14a" stroke={OUTLINE} strokeWidth={5} />
+                <rect x={-10} y={-306} width={20} height={16} rx={3} fill="#8a5528" />
+                <path d="M 56 -330 L 50 -350 L 62 -372 L 72 -350 L 68 -330 Z" fill="#ffc21a" stroke={OUTLINE} strokeWidth={4} />
+                <path d="M 86 -332 V -368" stroke={OUTLINE} strokeWidth={16} />
+                <path d="M 86 -332 V -366" stroke="#2f7cf6" strokeWidth={8} />
+                <path d="M 40 -306 H 106 L 100 -236 Q 72 -222 46 -236 Z" fill="#a8692f" stroke={OUTLINE} strokeWidth={5} />
+                <path d="M 42 -288 H 104" stroke="#6f4218" strokeWidth={5} />
+                <path d="M -112 -300 H -56 L -60 -262 Q -84 -252 -106 -262 Z" fill="#a8692f" stroke={OUTLINE} strokeWidth={5} />
+              </g>
+            )}
+            {xr && <TorsoBones sw={sw} shY={shY} />}
           </g>
 
           {backArms}
@@ -935,7 +1159,34 @@ export const Character: React.FC<{design: CharacterDesign; state: RigState; uid:
               </g>
             )}
 
+            {xr && (
+              <>
+                <path d={`M ${hx - B.headRx + 4} ${hy - 20} C ${hx - B.headRx + 4} ${hy - 150} ${hx + B.headRx - 4} ${hy - 150} ${hx + B.headRx - 4} ${hy - 20} L ${hx + B.headRx - 8} ${hy + 72} L ${hx + 58} ${hy + 156} H ${hx - 58} L ${hx - B.headRx + 8} ${hy + 72} Z`} fill={INK} />
+                <Skull x={hx} y={hy + 14} fx={fx} />
+              </>
+            )}
             <g transform={`rotate(${S.hairLag} ${hx} ${hy - 100})`}>{hairFront()}</g>
+            {D.extras?.hardHat && (
+              // sits on normal hair; perches on top of electrocuted hair
+              <g strokeLinejoin="round" transform={D.hair.style === 'frizz' ? `translate(34 -150) rotate(${15 + 2.5 * Math.sin(S.t * 5)} ${hx} ${hy - 90})` : ''}>
+                <path d={`M ${hx - B.headRx - 6} ${hy - 76} C ${hx - B.headRx - 10} ${hy - 258} ${hx + B.headRx + 10} ${hy - 258} ${hx + B.headRx + 6} ${hy - 76} Z`} fill={D.extras.hardHat} stroke={OUTLINE} strokeWidth={6} />
+                <path d={`M ${hx + fx * 0.6 - 25} ${hy - 206} Q ${hx + fx * 0.6} ${hy - 224} ${hx + fx * 0.6 + 25} ${hy - 206} L ${hx + fx + 30} ${hy - 92} H ${hx + fx - 30} Z`} fill="#ffd95e" stroke={OUTLINE} strokeWidth={5} />
+                <path d={`M ${hx - 92} ${hy - 110} Q ${hx - 86} ${hy - 164} ${hx - 58} ${hy - 186}`} stroke="#fff3c4" strokeWidth={10} fill="none" strokeLinecap="round" />
+                <path d={`M ${hx - B.headRx - 22} ${hy - 78} Q ${hx} ${hy - 122} ${hx + B.headRx + 34} ${hy - 78} Q ${hx + B.headRx + 44} ${hy - 54} ${hx + B.headRx + 14} ${hy - 55} Q ${hx} ${hy - 96} ${hx - B.headRx - 6} ${hy - 55} Q ${hx - B.headRx - 34} ${hy - 56} ${hx - B.headRx - 22} ${hy - 78} Z`} fill={D.extras.hardHat} stroke={OUTLINE} strokeWidth={6} />
+                <g transform={`translate(${hx + fx} ${hy - 140}) scale(${facing} 1)`}>
+                  <text textAnchor="middle" fontFamily="Anton" fontSize={21} fill="#1d1b24">
+                    <tspan x={0} y={-10}>SAFETY</tspan>
+                    <tspan x={0} y={15}>THIRD</tspan>
+                  </text>
+                </g>
+              </g>
+            )}
+            {D.extras?.smoke &&
+              [0, 1, 2, 3, 4].map((i) => {
+                const p = (S.t * 0.62 + i * 0.2) % 1;
+                const x = hx + (i - 2) * 68 + Math.sin(p * 7 + i * 2) * 20;
+                return <circle key={i} cx={x} cy={hy - 236 - p * 190} r={15 + 34 * p} fill="#aeb3bd" stroke="#7d828d" strokeWidth={4} opacity={0.85 * Math.sin(Math.PI * Math.min(1, p * 1.05))} />;
+              })}
             {D.extras?.cap && (
               <g>
                 <path d={`M ${hx - B.headRx - 4} ${hy - 52} Q ${hx - B.headRx} ${hy - 168} ${hx} ${hy - 166} Q ${hx + B.headRx} ${hy - 168} ${hx + B.headRx + 4} ${hy - 52} Z`} fill={D.extras.cap} stroke={OUTLINE} strokeWidth={5} />

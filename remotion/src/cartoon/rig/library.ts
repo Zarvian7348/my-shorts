@@ -41,7 +41,7 @@ export const EXPRESSIONS: Record<ExpressionName, FaceParams> = {
   angry: {browAngle: -24, browY: 8, eyeOpen: 0.85, pupil: 0.85, smile: -0.6, mouthW: 32, mouthOpen: 0.2, sweat: 0, blush: 0.25, bags: 0, lidTilt: -6},
 };
 
-export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker' | 'burger' | 'cash' | 'pizza' | 'steering' | 'steerSide' | 'pedal';
+export type HandShape = 'open' | 'fist' | 'point' | 'phone' | 'thumbsUp' | 'dumbbell' | 'wrench' | 'spray' | 'shaker' | 'burger' | 'cash' | 'pizza' | 'steering' | 'steerSide' | 'pedal' | 'tablet' | 'tabletFlip' | 'tabletCracked' | 'hammer' | 'cutters' | 'rocket' | 'earpiece';
 
 export type PoseName =
   | 'idle'
@@ -72,7 +72,15 @@ export type PoseName =
   | 'holdPedal'
   | 'drive'
   | 'present'
-  | 'salute';
+  | 'salute'
+  | 'holdTablet'
+  | 'holdBroken'
+  | 'showOff'
+  | 'cutWire'
+  | 'zapped'
+  | 'fistPump'
+  | 'holdRocket'
+  | 'holdEarpiece';
 
 /** bend: which way the elbow goes. 1 = out to the side (default), -1 = tucked in at the waist. It blends, so poses can swap sides.
  *  upright: 1 = keep the hand level (for held objects) instead of following the forearm. */
@@ -198,6 +206,56 @@ export const POSES: Record<PoseName, Pose> = {
     L: {x: -150, y: -300, hand: 'open'},
     R: {x: 128, y: -800, hand: 'open', front: true},
     shoulderLift: 6, headTilt: -2, lean: 0,
+  },
+  // tablet in one hand, hammer in the other: what could go wrong
+  holdTablet: {
+    L: {x: -238, y: -668, hand: 'hammer'},
+    R: {x: 240, y: -500, hand: 'tablet', front: true, bend: -1, upright: 1},
+    shoulderLift: 0, headTilt: 3, lean: 1,
+    wiggle: {arm: 'both', ax: 4, ay: 6, hz: 1.2},
+  },
+  holdBroken: {
+    L: {x: -238, y: -668, hand: 'hammer'},
+    R: {x: 240, y: -500, hand: 'tabletCracked', front: true, bend: -1, upright: 1},
+    shoulderLift: 0, headTilt: -3, lean: 0,
+    wiggle: {arm: 'both', ax: 3, ay: 5, hz: 1},
+  },
+  // presenting his life's work (the tablet is upside down)
+  showOff: {
+    L: {x: -232, y: -842, hand: 'open', handRot: 180},
+    R: {x: 240, y: -500, hand: 'tabletFlip', front: true, bend: -1, upright: 1},
+    shoulderLift: 6, headTilt: 3, lean: -2,
+    wiggle: {arm: 'L', ax: 10, ay: 8, hz: 1.6},
+  },
+  cutWire: {
+    L: {x: -150, y: -360, hand: 'fist', handRot: 40},
+    R: {x: 306, y: -610, hand: 'cutters'},
+    shoulderLift: 2, headTilt: 4, lean: 3,
+    wiggle: {arm: 'R', ax: 3, ay: 3, hz: 1.3},
+  },
+  zapped: {
+    L: {x: -262, y: -742, hand: 'open'},
+    R: {x: 306, y: -610, hand: 'cutters'},
+    shoulderLift: 26, headTilt: -5, lean: 3, // same lean as cutWire, so the cutters stay on the wire
+    wiggle: {arm: 'both', ax: 9, ay: 13, hz: 11},
+  },
+  fistPump: {
+    L: {x: -150, y: -360, hand: 'fist', handRot: 40},
+    R: {x: 196, y: -846, hand: 'fist'},
+    shoulderLift: 8, headTilt: 2, lean: 0,
+    wiggle: {arm: 'R', ax: 4, ay: 26, hz: 2.4},
+  },
+  holdRocket: {
+    L: {x: -150, y: -360, hand: 'fist', handRot: 40},
+    R: {x: 236, y: -500, hand: 'rocket', front: true, bend: -1, upright: 1},
+    shoulderLift: 0, headTilt: -4, lean: -1,
+    wiggle: {arm: 'R', ax: 2, ay: 6, hz: 0.9},
+  },
+  holdEarpiece: {
+    L: {x: -150, y: -300, hand: 'open'},
+    R: {x: 220, y: -622, hand: 'earpiece', upright: 1},
+    shoulderLift: 0, headTilt: 5, lean: 2,
+    wiggle: {arm: 'R', ax: 4, ay: 5, hz: 1.1},
   },
   spray: {
     L: {x: -150, y: -300, hand: 'open'},

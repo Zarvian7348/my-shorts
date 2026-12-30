@@ -175,6 +175,33 @@ def piper(text, voice, length_scale, out, speaker=None, pitch=0.0):
         os.remove(raw)
 
 
+def blinks(seed, until):
+    """Frames where a character with this seed has their eyes shut (a port of blinkAt in rig/library.ts)."""
+
+    def h(n, sd):
+        x = math.sin(n * 127.1 + sd * 311.7) * 43758.5453
+        return x - math.floor(x)
+
+    out, t, i = set(), 0, 0
+    while t < until + 10:
+        t += math.floor(FPS * (2 + 2.5 * h(i, seed)) + 0.5)
+        out |= set(range(t, t + 5))
+        if h(i, seed + 9) > 0.8:
+            out |= set(range(t + 8, t + 13))
+        i += 1
+    return out
+
+
+def wide_eyed(keys, a, b):
+    """Frames in [a, b) where this character looks shocked or panicked."""
+    out, cur, at = set(), None, 0
+    for k in [*sorted((k for k in keys if k.get("expr")), key=lambda k: k["f"]), {"f": b, "expr": None}]:
+        if cur in ("shocked", "panicked"):
+            out |= set(range(max(a, at), min(b, k["f"])))
+        cur, at = k["expr"], k["f"]
+    return out
+
+
 def place(files_starts, total, out, gains=None):
     """Mix line files at start times into one stereo 48 kHz track of `total` seconds."""
     if not files_starts:
@@ -340,7 +367,7 @@ def main():
             start_f = next_from - round(s["hold"] * FPS)
         next_from = start_f
         sc = {"id": s["id"], "from": start_f, "background": s["background"], "actors": s["actors"], "shot": s.get("shot", {"type": "wide"})}
-        for k in ("variant", "props", "quiet", "subY"):
+        for k in ("variant", "props", "quiet", "subY", "player"):
             if s.get(k):
                 sc[k] = s[k]
         scenes.insert(0, sc)
@@ -393,7 +420,7 @@ def main():
         keys[spk].append({kk: v for kk, v in k.items() if v is not None})
         if not l.get("hold"):
             keys[spk].append({"f": f1 + 8, "pose": l.get("after", "idle"), "_revert": True, "_owner": max(0, f0 - 4)})
-        for who, r in (l.get("react") or {}).items():
+        for who, r in [(who, r) for who, rs in (l.get("react") or {}).items() for r in many(rs)]:
             rf = f0 + round(r.get("delay", 0.25) * FPS)
             rk = {"f": rf, "expr": r.get("expr"), "pose": r.get("pose"), "jump": r.get("jump"), "look": r.get("look"), "turn": r.get("turn")}
             keys[who].append({kk: v for kk, v in rk.items() if v is not None})
@@ -414,7 +441,7 @@ def main():
             shakes.append({"f": max(0, cue(l, sh_.get("at", "start"), sh_.get("offset", 0.0))), "dur": sh_.get("dur", 0.3), "amp": sh_.get("amp", 12), **({"flat": True} if sh_.get("flat") else {})})
         for st in many(l.get("stamp")):
             ff = cue(l, st.get("at", "start"), st.get("offset", 0.0))
-            stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "x", "y", "size") if k in st}})
+            stamps.append({"f": max(0, ff), "text": st["text"], **{k: st[k] for k in ("color", "dur", "x", "y", "size", "soft") if k in st}})
             if st.get("sfx", "thud"):
                 sfx.append({"f": max(0, ff), "name": st.get("sfx", "thud"), "vol": st.get("vol", 0.6)})
         for tok, s, e in l["_words"]:
@@ -435,6 +462,20 @@ def main():
                 k = {kk: v for kk, v in k.items() if kk not in ("_revert", "_owner")}
             kept.append(k)
         keys[c] = kept
+    # nobody blinks through a wide-eyed moment, or into the freeze: pick each actor a blink seed that avoids those frames
+    prev = {}
+    for s in scenes:
+        for i, p in enumerate(s["actors"]):
+            if "seed" in p:
+                continue
+            wide = wide_eyed(keys[p["id"]], s["from"], min(s["to"], freeze_frame))
+            if s["to"] >= freeze_frame:
+                wide |= set(range(freeze_frame - 24, freeze_frame))
+            tries = [round(i * 3.7 + 1, 2), *([prev[p["id"]]] if p["id"] in prev else []), *(round(1.3 + 0.61 * k, 2) for k in range(60))]
+            best = min(tries, key=lambda sd: len(wide & blinks(sd, s["to"])))  # ties: the first one wins
+            if best != tries[0]:
+                p["seed"] = best
+            prev[p["id"]] = best
     for s in scenes[1:]:
         if s.get("quiet"):
             continue

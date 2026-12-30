@@ -1,0 +1,1956 @@
+{
+ "slug": "2026-12-30-operation-paris-part-9",
+ "series": "OPERATION PARIS",
+ "part": "PART 9",
+ "nextPart": "PART 10",
+ "hero": "Mike",
+ "fps": 30,
+ "durationInFrames": 1492,
+ "freezeFrame": 1342,
+ "cast": {
+  "mike": {
+   "design": "mikeBuilder",
+   "track": "track_mike.wav"
+  },
+  "dev": {
+   "design": "dev",
+   "track": "track_dev.wav"
+  },
+  "hank": {
+   "design": "hank",
+   "track": "track_hank.wav"
+  },
+  "doc": {
+   "design": "doc",
+   "track": "track_doc.wav"
+  },
+  "tony": {
+   "design": "tony",
+   "track": "track_tony.wav"
+  },
+  "chloe": {
+   "design": "chloe",
+   "track": "track_chloe.wav"
+  }
+ },
+ "scenes": [
+  {
+   "id": "room",
+   "from": 0,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 262,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 890,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 318,
+    "y": 1120,
+    "zoom": 1.7
+   },
+   "variant": "crashed",
+   "props": [
+    {
+     "name": "wallHole",
+     "x": 552,
+     "y": 1340,
+     "scale": 1.05,
+     "from": -9
+    },
+    {
+     "name": "carFront",
+     "x": 552,
+     "y": 1362,
+     "scale": 1.12,
+     "crash": true,
+     "from": -9,
+     "z": 0.1
+    },
+    {
+     "name": "rubble",
+     "x": 552,
+     "y": 1340,
+     "z": 0.9,
+     "from": -9
+    }
+   ],
+   "subY": 1500,
+   "to": 111
+  },
+  {
+   "id": "vid1",
+   "from": 111,
+   "background": "workshop",
+   "actors": [
+    {
+     "id": "hank",
+     "x": 540,
+     "facing": 1,
+     "seed": 1.3
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 540,
+    "y": 1517,
+    "zoom": 0.92
+   },
+   "quiet": true,
+   "subY": 1500,
+   "player": {
+    "title": [
+     "How to build a MANSION",
+     "in 5 days (EASY!!)"
+    ],
+    "channel": "Handy Hank",
+    "state": {},
+    "comment": [
+     "DevCoin_Dev",
+     "he's gonna use a hammer 💀"
+    ]
+   },
+   "to": 226
+  },
+  {
+   "id": "finger",
+   "from": 226,
+   "background": "bedroom",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 262,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 890,
+     "y": 1740,
+     "scale": 0.92,
+     "facing": -1,
+     "seed": 1.91
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "crashed",
+   "props": [
+    {
+     "name": "wallHole",
+     "x": 552,
+     "y": 1340,
+     "scale": 1.05,
+     "from": -9
+    },
+    {
+     "name": "carFront",
+     "x": 552,
+     "y": 1362,
+     "scale": 1.12,
+     "crash": true,
+     "from": -9,
+     "z": 0.1
+    },
+    {
+     "name": "rubble",
+     "x": 552,
+     "y": 1340,
+     "z": 0.9,
+     "from": -9
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "to": 275
+  },
+  {
+   "id": "vid2",
+   "from": 275,
+   "background": "workshop",
+   "actors": [
+    {
+     "id": "hank",
+     "x": 540,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 540,
+    "y": 1517,
+    "zoom": 0.92
+   },
+   "quiet": true,
+   "subY": 1500,
+   "player": {
+    "title": [
+     "How to build a MANSION",
+     "in 5 days (EASY!!)"
+    ],
+    "channel": "Handy Hank",
+    "state": {
+     "smash": true
+    },
+    "comment": [
+     "BigBuns_Barb",
+     "you still owe me 40 burgers 🍔"
+    ]
+   },
+   "to": 339
+  },
+  {
+   "id": "ad",
+   "from": 339,
+   "background": "clinic",
+   "actors": [
+    {
+     "id": "doc",
+     "x": 610,
+     "y": 1162,
+     "scale": 0.8,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 540,
+    "y": 909,
+    "zoom": 0.92
+   },
+   "quiet": true,
+   "subY": 1500,
+   "player": {
+    "ad": true,
+    "title": [
+     "LOOKSMAXX UNDERGROUND",
+     "Jawlines. Only jawlines."
+    ],
+    "channel": "Dr. Max",
+    "state": {
+     "smash": true
+    }
+   },
+   "to": 400
+  },
+  {
+   "id": "wire",
+   "from": 400,
+   "background": "fusebox",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 330,
+     "facing": 1,
+     "seed": 1.3
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 600,
+    "y": 1080,
+    "zoom": 1.3
+   },
+   "quiet": true,
+   "subY": 1430,
+   "to": 433
+  },
+  {
+   "id": "zap",
+   "from": 433,
+   "background": "fusebox",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 330,
+     "facing": 1,
+     "design": "mikeZap"
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 600,
+    "y": 1080,
+    "zoom": 1.3
+   },
+   "variant": "zap",
+   "props": [
+    {
+     "name": "zap",
+     "x": 760,
+     "y": 1010,
+     "layer": "back"
+    },
+    {
+     "name": "zap",
+     "x": 760,
+     "y": 1010,
+     "layer": "front",
+     "z": 2
+    }
+   ],
+   "quiet": true,
+   "to": 455
+  },
+  {
+   "id": "fried",
+   "from": 455,
+   "background": "fusebox",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 330,
+     "facing": 1,
+     "design": "mikeFried"
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 600,
+    "y": 1080,
+    "zoom": 1.3
+   },
+   "variant": "burnt",
+   "quiet": true,
+   "subY": 1430,
+   "to": 498
+  },
+  {
+   "id": "build",
+   "from": 498,
+   "background": "yard",
+   "actors": [],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "timelapse",
+   "props": [
+    {
+     "name": "shack",
+     "x": 540,
+     "y": 1240,
+     "dur": 0.7
+    },
+    {
+     "name": "buildCloud",
+     "x": 540,
+     "y": 1240,
+     "from": 0.45
+    }
+   ],
+   "quiet": true,
+   "to": 573
+  },
+  {
+   "id": "reveal",
+   "from": 573,
+   "background": "yard",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 215,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 880,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "mansion",
+     "id": "house",
+     "x": 540,
+     "y": 1240,
+     "state": {
+      "upside": true
+     }
+    },
+    {
+     "name": "poof",
+     "x": 540,
+     "y": 1240,
+     "z": 2
+    }
+   ],
+   "subY": 1500,
+   "to": 727
+  },
+  {
+   "id": "tab",
+   "from": 727,
+   "background": "yard",
+   "actors": [],
+   "shot": {
+    "type": "spot",
+    "x": 540,
+    "y": 1386,
+    "zoom": 0.92
+   },
+   "props": [
+    {
+     "name": "mansion",
+     "x": 540,
+     "y": 1240,
+     "scale": 0.68,
+     "state": {
+      "lit": true
+     }
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "player": {
+    "title": [
+     "STEP 99: Enjoy your mansion!",
+     ""
+    ],
+    "channel": "Handy Hank",
+    "state": {
+     "smash": true,
+     "upside": true
+    },
+    "comment": [
+     "Tony_Fixes",
+     "needs more rockets 🚀"
+    ]
+   },
+   "to": 778
+  },
+  {
+   "id": "plan",
+   "from": 778,
+   "background": "yard",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 165,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 398,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": -1,
+     "seed": 5.57
+    },
+    {
+     "id": "tony",
+     "x": 920,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "mansion",
+     "id": "house",
+     "x": 540,
+     "y": 1240,
+     "state": {
+      "upside": true
+     }
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "to": 930
+  },
+  {
+   "id": "flip",
+   "from": 930,
+   "background": "yard",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 150,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": 1
+    },
+    {
+     "id": "dev",
+     "x": 385,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": 1,
+     "seed": 6.79
+    },
+    {
+     "id": "tony",
+     "x": 930,
+     "y": 1650,
+     "scale": 0.62,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "props": [
+    {
+     "name": "mansion",
+     "id": "house",
+     "x": 540,
+     "y": 1240,
+     "state": {
+      "upside": true,
+      "rockets": 2
+     }
+    }
+   ],
+   "quiet": true,
+   "subY": 1500,
+   "to": 1092
+  },
+  {
+   "id": "paris",
+   "from": 1092,
+   "background": "airport",
+   "actors": [
+    {
+     "id": "chloe",
+     "x": 440,
+     "facing": 1
+    }
+   ],
+   "shot": {
+    "type": "spot",
+    "x": 575,
+    "y": 1170,
+    "zoom": 1.5
+   },
+   "variant": "landed",
+   "props": [
+    {
+     "name": "suitcase",
+     "x": 752,
+     "y": 1745
+    }
+   ],
+   "to": 1162
+  },
+  {
+   "id": "end",
+   "from": 1162,
+   "background": "yard",
+   "actors": [
+    {
+     "id": "mike",
+     "x": 300,
+     "y": 1730,
+     "scale": 0.8,
+     "facing": 1,
+     "design": "mikeRich"
+    },
+    {
+     "id": "dev",
+     "x": 790,
+     "y": 1730,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "shot": {
+    "type": "wide"
+   },
+   "variant": "evening",
+   "props": [
+    {
+     "name": "mansion",
+     "id": "house",
+     "x": 540,
+     "y": 1240,
+     "state": {
+      "lit": true,
+      "door": false
+     }
+    }
+   ],
+   "to": 1492
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "mike",
+   "text": "You guys picked A!",
+   "start": 0.15,
+   "end": 1.467
+  },
+  {
+   "speaker": "mike",
+   "text": "YouTube, teach me to build a mansion!",
+   "start": 1.667,
+   "end": 3.613,
+   "shot": {
+    "type": "wide"
+   },
+   "cut": true
+  },
+  {
+   "speaker": "hank",
+   "text": "Step one: smash that like button!",
+   "start": 4.063,
+   "end": 6.218
+  },
+  {
+   "speaker": "dev",
+   "text": "With your FINGER, bro!",
+   "start": 7.868,
+   "end": 9.005
+  },
+  {
+   "speaker": "hank",
+   "text": "Step two: never cut the red...",
+   "start": 9.405,
+   "end": 11.281
+  },
+  {
+   "speaker": "doc",
+   "text": "Do you hate your jaw? Call me!",
+   "start": 11.601,
+   "end": 13.248
+  },
+  {
+   "speaker": "mike",
+   "text": "The red WHAT?!",
+   "start": 13.648,
+   "end": 14.266
+  },
+  {
+   "speaker": "hank",
+   "text": "...wire!",
+   "start": 15.566,
+   "end": 16.145
+  },
+  {
+   "speaker": "mike",
+   "text": "Feast your eyes on my mansion!",
+   "start": 19.895,
+   "end": 21.352
+  },
+  {
+   "speaker": "dev",
+   "text": "Mike... turn the tablet around.",
+   "start": 22.502,
+   "end": 24.178,
+   "shot": {
+    "type": "spot",
+    "x": 835,
+    "y": 1225,
+    "zoom": 2.5
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "...Oh no.",
+   "start": 25.178,
+   "end": 25.767
+  },
+  {
+   "speaker": "mike",
+   "text": "Fine! We're flipping a house!",
+   "start": 26.217,
+   "end": 27.693,
+   "shot": {
+    "type": "spot",
+    "x": 290,
+    "y": 1235,
+    "zoom": 2.0
+   },
+   "cut": true
+  },
+  {
+   "speaker": "dev",
+   "text": "That's NOT what that means!",
+   "start": 27.973,
+   "end": 29.241,
+   "shot": {
+    "type": "spot",
+    "x": 400,
+    "y": 1225,
+    "zoom": 2.3
+   },
+   "cut": true
+  },
+  {
+   "speaker": "tony",
+   "text": "Somebody say rockets?",
+   "start": 29.591,
+   "end": 30.858,
+   "shot": {
+    "type": "spot",
+    "x": 850,
+    "y": 1210,
+    "zoom": 2.25
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Now THAT'S a mansion!",
+   "start": 34.358,
+   "end": 35.355
+  },
+  {
+   "speaker": "chloe",
+   "text": "Mike! I just landed!",
+   "start": 36.755,
+   "end": 38.572
+  },
+  {
+   "speaker": "mike",
+   "text": "She's HERE?! How do I act?!",
+   "start": 39.072,
+   "end": 40.349
+  },
+  {
+   "speaker": "dev",
+   "text": "Be yourself. Or wear my earpiece.",
+   "start": 40.549,
+   "end": 42.485,
+   "shot": {
+    "type": "spot",
+    "x": 740,
+    "y": 1230,
+    "zoom": 1.75
+   },
+   "cut": true
+  },
+  {
+   "speaker": "mike",
+   "text": "Myself?! She's never MET him!",
+   "start": 42.735,
+   "end": 44.381,
+   "shot": {
+    "type": "spot",
+    "x": 330,
+    "y": 1190,
+    "zoom": 1.8
+   },
+   "cut": true
+  }
+ ],
+ "keys": {
+  "mike": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "idle"
+   },
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "thumbsUp",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 46,
+    "expr": "grin",
+    "pose": "holdTablet",
+    "look": [
+     0.5,
+     0.2
+    ],
+    "turn": 0.35
+   },
+   {
+    "f": 224,
+    "expr": "grin",
+    "pose": "holdBroken"
+   },
+   {
+    "f": 391,
+    "expr": "neutral",
+    "pose": "cutWire"
+   },
+   {
+    "f": 405,
+    "expr": "panicked",
+    "pose": "cutWire"
+   },
+   {
+    "f": 431,
+    "expr": "shocked",
+    "pose": "zapped"
+   },
+   {
+    "f": 454,
+    "expr": "neutral",
+    "pose": "idle",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 494,
+    "pose": "idle"
+   },
+   {
+    "f": 570,
+    "expr": "grin",
+    "pose": "showOff",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 593,
+    "expr": "grin",
+    "pose": "showOff"
+   },
+   {
+    "f": 751,
+    "expr": "shocked",
+    "pose": "talk"
+   },
+   {
+    "f": 783,
+    "expr": "angry",
+    "pose": "fistPump"
+   },
+   {
+    "f": 929,
+    "expr": "grin",
+    "pose": "fistPump",
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   {
+    "f": 1027,
+    "expr": "grin",
+    "pose": "armsUp"
+   },
+   {
+    "f": 1083,
+    "expr": "neutral",
+    "pose": "idle",
+    "look": [
+     1,
+     0.1
+    ]
+   },
+   {
+    "f": 1168,
+    "expr": "panicked",
+    "pose": "panicHead"
+   },
+   {
+    "f": 1278,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "jump": true,
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 1332,
+    "expr": "shocked",
+    "pose": "armsUp"
+   }
+  ],
+  "dev": [
+   {
+    "f": 0,
+    "expr": "neutral",
+    "pose": "idle"
+   },
+   {
+    "f": 38,
+    "expr": "smug",
+    "pose": "holdPizza"
+   },
+   {
+    "f": 232,
+    "expr": "shocked",
+    "pose": "point"
+   },
+   {
+    "f": 570,
+    "expr": "neutral",
+    "pose": "idle",
+    "look": [
+     0.6,
+     -0.8
+    ]
+   },
+   {
+    "f": 651,
+    "pose": "idle"
+   },
+   {
+    "f": 671,
+    "expr": "neutral",
+    "pose": "idle",
+    "look": [
+     0.3,
+     0
+    ]
+   },
+   {
+    "f": 733,
+    "pose": "idle"
+   },
+   {
+    "f": 775,
+    "expr": "neutral",
+    "pose": "idle"
+   },
+   {
+    "f": 835,
+    "expr": "shocked",
+    "pose": "explain"
+   },
+   {
+    "f": 885,
+    "pose": "idle"
+   },
+   {
+    "f": 941,
+    "expr": "shocked",
+    "pose": "clutchChest",
+    "look": [
+     0.3,
+     -1
+    ]
+   },
+   {
+    "f": 1154,
+    "expr": "smug",
+    "pose": "hips"
+   },
+   {
+    "f": 1212,
+    "expr": "smug",
+    "pose": "holdEarpiece"
+   }
+  ],
+  "hank": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "idle"
+   },
+   {
+    "f": 118,
+    "expr": "happy",
+    "pose": "thumbsUp",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 188,
+    "expr": "shocked",
+    "pose": "armsUp",
+    "jump": true
+   },
+   {
+    "f": 278,
+    "expr": "neutral",
+    "pose": "explain",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "f": 463,
+    "expr": "happy",
+    "pose": "talk"
+   },
+   {
+    "f": 492,
+    "pose": "idle"
+   }
+  ],
+  "doc": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 344,
+    "expr": "smug",
+    "pose": "phone",
+    "look": [
+     0,
+     0
+    ],
+    "turn": 0
+   }
+  ],
+  "tony": [
+   {
+    "f": 0,
+    "expr": "smug",
+    "pose": "idle"
+   },
+   {
+    "f": 775,
+    "expr": "smug",
+    "pose": "holdRocket"
+   },
+   {
+    "f": 884,
+    "expr": "smug",
+    "pose": "holdRocket"
+   },
+   {
+    "f": 929,
+    "expr": "happy",
+    "pose": "hips",
+    "look": [
+     0.3,
+     -1
+    ]
+   }
+  ],
+  "chloe": [
+   {
+    "f": 0,
+    "expr": "happy",
+    "pose": "phone"
+   },
+   {
+    "f": 1099,
+    "expr": "happy",
+    "pose": "phone"
+   }
+  ]
+ },
+ "words": [
+  {
+   "word": "You",
+   "start": 0.15,
+   "end": 0.25,
+   "speaker": "mike"
+  },
+  {
+   "word": "guys",
+   "start": 0.25,
+   "end": 0.47,
+   "speaker": "mike"
+  },
+  {
+   "word": "picked",
+   "start": 0.47,
+   "end": 0.83,
+   "speaker": "mike"
+  },
+  {
+   "word": "A!",
+   "start": 0.83,
+   "end": 1.27,
+   "speaker": "mike"
+  },
+  {
+   "word": "YouTube,",
+   "start": 1.667,
+   "end": 1.907,
+   "speaker": "mike"
+  },
+  {
+   "word": "teach",
+   "start": 2.327,
+   "end": 2.447,
+   "speaker": "mike"
+  },
+  {
+   "word": "me",
+   "start": 2.447,
+   "end": 2.667,
+   "speaker": "mike"
+  },
+  {
+   "word": "to",
+   "start": 2.667,
+   "end": 2.787,
+   "speaker": "mike"
+  },
+  {
+   "word": "build",
+   "start": 2.787,
+   "end": 2.967,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 2.967,
+   "end": 3.087,
+   "speaker": "mike"
+  },
+  {
+   "word": "mansion!",
+   "start": 3.087,
+   "end": 3.347,
+   "speaker": "mike"
+  },
+  {
+   "word": "Step",
+   "start": 4.063,
+   "end": 4.303,
+   "speaker": "hank"
+  },
+  {
+   "word": "one:",
+   "start": 4.303,
+   "end": 4.623,
+   "speaker": "hank"
+  },
+  {
+   "word": "smash",
+   "start": 4.763,
+   "end": 5.043,
+   "speaker": "hank"
+  },
+  {
+   "word": "that",
+   "start": 5.043,
+   "end": 5.363,
+   "speaker": "hank"
+  },
+  {
+   "word": "like",
+   "start": 5.363,
+   "end": 5.623,
+   "speaker": "hank"
+  },
+  {
+   "word": "button!",
+   "start": 5.623,
+   "end": 5.983,
+   "speaker": "hank"
+  },
+  {
+   "word": "With",
+   "start": 7.868,
+   "end": 8.008,
+   "speaker": "dev"
+  },
+  {
+   "word": "your",
+   "start": 8.008,
+   "end": 8.108,
+   "speaker": "dev"
+  },
+  {
+   "word": "FINGER,",
+   "start": 8.108,
+   "end": 8.348,
+   "speaker": "dev"
+  },
+  {
+   "word": "bro!",
+   "start": 8.668,
+   "end": 8.808,
+   "speaker": "dev"
+  },
+  {
+   "word": "Step",
+   "start": 9.405,
+   "end": 9.665,
+   "speaker": "hank"
+  },
+  {
+   "word": "two:",
+   "start": 9.665,
+   "end": 9.945,
+   "speaker": "hank"
+  },
+  {
+   "word": "never",
+   "start": 10.125,
+   "end": 10.305,
+   "speaker": "hank"
+  },
+  {
+   "word": "cut",
+   "start": 10.305,
+   "end": 10.545,
+   "speaker": "hank"
+  },
+  {
+   "word": "the",
+   "start": 10.545,
+   "end": 10.765,
+   "speaker": "hank"
+  },
+  {
+   "word": "red...",
+   "start": 10.765,
+   "end": 11.005,
+   "speaker": "hank"
+  },
+  {
+   "word": "Do",
+   "start": 11.601,
+   "end": 11.701,
+   "speaker": "doc"
+  },
+  {
+   "word": "you",
+   "start": 11.701,
+   "end": 11.781,
+   "speaker": "doc"
+  },
+  {
+   "word": "hate",
+   "start": 11.781,
+   "end": 11.881,
+   "speaker": "doc"
+  },
+  {
+   "word": "your",
+   "start": 11.881,
+   "end": 12.041,
+   "speaker": "doc"
+  },
+  {
+   "word": "jaw?",
+   "start": 12.041,
+   "end": 12.241,
+   "speaker": "doc"
+  },
+  {
+   "word": "Call",
+   "start": 12.661,
+   "end": 12.801,
+   "speaker": "doc"
+  },
+  {
+   "word": "me!",
+   "start": 12.801,
+   "end": 13.021,
+   "speaker": "doc"
+  },
+  {
+   "word": "The",
+   "start": 13.648,
+   "end": 13.708,
+   "speaker": "mike"
+  },
+  {
+   "word": "red",
+   "start": 13.708,
+   "end": 13.868,
+   "speaker": "mike"
+  },
+  {
+   "word": "WHAT?!",
+   "start": 13.868,
+   "end": 14.068,
+   "speaker": "mike"
+  },
+  {
+   "word": "...wire!",
+   "start": 15.566,
+   "end": 15.826,
+   "speaker": "hank"
+  },
+  {
+   "word": "Feast",
+   "start": 19.895,
+   "end": 20.015,
+   "speaker": "mike"
+  },
+  {
+   "word": "your",
+   "start": 20.015,
+   "end": 20.195,
+   "speaker": "mike"
+  },
+  {
+   "word": "eyes",
+   "start": 20.195,
+   "end": 20.395,
+   "speaker": "mike"
+  },
+  {
+   "word": "on",
+   "start": 20.395,
+   "end": 20.615,
+   "speaker": "mike"
+  },
+  {
+   "word": "my",
+   "start": 20.615,
+   "end": 20.735,
+   "speaker": "mike"
+  },
+  {
+   "word": "mansion!",
+   "start": 20.735,
+   "end": 21.095,
+   "speaker": "mike"
+  },
+  {
+   "word": "Mike...",
+   "start": 22.502,
+   "end": 22.702,
+   "speaker": "dev"
+  },
+  {
+   "word": "turn",
+   "start": 22.962,
+   "end": 23.162,
+   "speaker": "dev"
+  },
+  {
+   "word": "the",
+   "start": 23.162,
+   "end": 23.322,
+   "speaker": "dev"
+  },
+  {
+   "word": "tablet",
+   "start": 23.322,
+   "end": 23.542,
+   "speaker": "dev"
+  },
+  {
+   "word": "around.",
+   "start": 23.542,
+   "end": 23.922,
+   "speaker": "dev"
+  },
+  {
+   "word": "...Oh",
+   "start": 25.178,
+   "end": 25.278,
+   "speaker": "mike"
+  },
+  {
+   "word": "no.",
+   "start": 25.278,
+   "end": 25.498,
+   "speaker": "mike"
+  },
+  {
+   "word": "Fine!",
+   "start": 26.217,
+   "end": 26.397,
+   "speaker": "mike"
+  },
+  {
+   "word": "We're",
+   "start": 26.397,
+   "end": 26.717,
+   "speaker": "mike"
+  },
+  {
+   "word": "flipping",
+   "start": 26.717,
+   "end": 26.957,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 26.957,
+   "end": 27.217,
+   "speaker": "mike"
+  },
+  {
+   "word": "house!",
+   "start": 27.217,
+   "end": 27.417,
+   "speaker": "mike"
+  },
+  {
+   "word": "That's",
+   "start": 27.973,
+   "end": 28.233,
+   "speaker": "dev"
+  },
+  {
+   "word": "NOT",
+   "start": 28.233,
+   "end": 28.353,
+   "speaker": "dev"
+  },
+  {
+   "word": "what",
+   "start": 28.353,
+   "end": 28.553,
+   "speaker": "dev"
+  },
+  {
+   "word": "that",
+   "start": 28.553,
+   "end": 28.713,
+   "speaker": "dev"
+  },
+  {
+   "word": "means!",
+   "start": 28.713,
+   "end": 28.913,
+   "speaker": "dev"
+  },
+  {
+   "word": "Somebody",
+   "start": 29.591,
+   "end": 29.911,
+   "speaker": "tony"
+  },
+  {
+   "word": "say",
+   "start": 29.911,
+   "end": 30.171,
+   "speaker": "tony"
+  },
+  {
+   "word": "rockets?",
+   "start": 30.171,
+   "end": 30.451,
+   "speaker": "tony"
+  },
+  {
+   "word": "Now",
+   "start": 34.358,
+   "end": 34.498,
+   "speaker": "mike"
+  },
+  {
+   "word": "THAT'S",
+   "start": 34.498,
+   "end": 34.798,
+   "speaker": "mike"
+  },
+  {
+   "word": "a",
+   "start": 34.798,
+   "end": 34.858,
+   "speaker": "mike"
+  },
+  {
+   "word": "mansion!",
+   "start": 34.858,
+   "end": 34.998,
+   "speaker": "mike"
+  },
+  {
+   "word": "Mike!",
+   "start": 36.755,
+   "end": 36.995,
+   "speaker": "chloe"
+  },
+  {
+   "word": "I",
+   "start": 37.395,
+   "end": 37.595,
+   "speaker": "chloe"
+  },
+  {
+   "word": "just",
+   "start": 37.595,
+   "end": 37.815,
+   "speaker": "chloe"
+  },
+  {
+   "word": "landed!",
+   "start": 37.815,
+   "end": 38.215,
+   "speaker": "chloe"
+  },
+  {
+   "word": "She's",
+   "start": 39.072,
+   "end": 39.272,
+   "speaker": "mike"
+  },
+  {
+   "word": "HERE?!",
+   "start": 39.272,
+   "end": 39.432,
+   "speaker": "mike"
+  },
+  {
+   "word": "How",
+   "start": 39.652,
+   "end": 39.732,
+   "speaker": "mike"
+  },
+  {
+   "word": "do",
+   "start": 39.732,
+   "end": 39.852,
+   "speaker": "mike"
+  },
+  {
+   "word": "I",
+   "start": 39.852,
+   "end": 40.012,
+   "speaker": "mike"
+  },
+  {
+   "word": "act?!",
+   "start": 40.012,
+   "end": 40.212,
+   "speaker": "mike"
+  },
+  {
+   "word": "Be",
+   "start": 40.549,
+   "end": 40.669,
+   "speaker": "dev"
+  },
+  {
+   "word": "yourself.",
+   "start": 40.669,
+   "end": 40.889,
+   "speaker": "dev"
+  },
+  {
+   "word": "Or",
+   "start": 41.309,
+   "end": 41.489,
+   "speaker": "dev"
+  },
+  {
+   "word": "wear",
+   "start": 41.489,
+   "end": 41.649,
+   "speaker": "dev"
+  },
+  {
+   "word": "my",
+   "start": 41.649,
+   "end": 41.809,
+   "speaker": "dev"
+  },
+  {
+   "word": "earpiece.",
+   "start": 41.809,
+   "end": 42.169,
+   "speaker": "dev"
+  },
+  {
+   "word": "Myself?!",
+   "start": 42.735,
+   "end": 43.075,
+   "speaker": "mike"
+  },
+  {
+   "word": "She's",
+   "start": 43.335,
+   "end": 43.595,
+   "speaker": "mike"
+  },
+  {
+   "word": "never",
+   "start": 43.595,
+   "end": 43.775,
+   "speaker": "mike"
+  },
+  {
+   "word": "MET",
+   "start": 43.775,
+   "end": 43.995,
+   "speaker": "mike"
+  },
+  {
+   "word": "him!",
+   "start": 43.995,
+   "end": 44.215,
+   "speaker": "mike"
+  }
+ ],
+ "sfx": [
+  {
+   "f": 4,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 189,
+   "name": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "f": 198,
+   "name": "crash",
+   "vol": 0.6,
+   "dur": 1.0
+  },
+  {
+   "f": 202,
+   "name": "ding",
+   "vol": 0.3,
+   "dur": 0.9
+  },
+  {
+   "f": 202,
+   "name": "pop",
+   "vol": 0.6
+  },
+  {
+   "f": 339,
+   "name": "jingle",
+   "vol": 0.4
+  },
+  {
+   "f": 430,
+   "name": "snip",
+   "vol": 0.8
+  },
+  {
+   "f": 432,
+   "name": "zap",
+   "vol": 0.3,
+   "dur": 0.76
+  },
+  {
+   "f": 500,
+   "name": "build",
+   "vol": 0.55
+  },
+  {
+   "f": 501,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "f": 516,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "f": 531,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "f": 546,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "f": 561,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "f": 569,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 575,
+   "name": "choir",
+   "vol": 0.35,
+   "dur": 1.2
+  },
+  {
+   "f": 644,
+   "name": "thud",
+   "vol": 0.6
+  },
+  {
+   "f": 645,
+   "name": "crickets",
+   "vol": 0.3
+  },
+  {
+   "f": 735,
+   "name": "whoosh",
+   "vol": 0.55,
+   "dur": 0.5
+  },
+  {
+   "f": 935,
+   "name": "rocket",
+   "vol": 0.32
+  },
+  {
+   "f": 953,
+   "name": "slide_up",
+   "vol": 0.3
+  },
+  {
+   "f": 979,
+   "name": "slide_down",
+   "vol": 0.3
+  },
+  {
+   "f": 999,
+   "name": "boom",
+   "vol": 0.8
+  },
+  {
+   "f": 1016,
+   "name": "choir",
+   "vol": 0.3
+  },
+  {
+   "f": 1017,
+   "name": "ding",
+   "vol": 0.6
+  },
+  {
+   "f": 1077,
+   "name": "clang",
+   "vol": 0.6
+  },
+  {
+   "f": 1082,
+   "name": "buzz",
+   "vol": 0.4
+  },
+  {
+   "f": 1088,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 1106,
+   "name": "thud",
+   "vol": 0.6
+  },
+  {
+   "f": 1158,
+   "name": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "f": 1342,
+   "name": "bassdrop",
+   "vol": 1.0
+  },
+  {
+   "f": 1350,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1358,
+   "name": "pop",
+   "vol": 0.7
+  },
+  {
+   "f": 1366,
+   "name": "ding",
+   "vol": 0.5
+  }
+ ],
+ "punches": [
+  905,
+  1320
+ ],
+ "stamps": [
+  {
+   "f": 4,
+   "text": "YOU PICKED A ✅",
+   "color": "#2f7cf6",
+   "dur": 1.15,
+   "y": 1130,
+   "size": 108
+  },
+  {
+   "f": 202,
+   "text": "YOU TOO 👀",
+   "color": "#2f7cf6",
+   "dur": 1.3,
+   "x": 610,
+   "y": 1012,
+   "size": 92,
+   "soft": true
+  },
+  {
+   "f": 501,
+   "text": "5 DAYS LEFT",
+   "color": "#1f9d55",
+   "dur": 0.5,
+   "x": 390,
+   "y": 236,
+   "size": 100,
+   "soft": true
+  },
+  {
+   "f": 516,
+   "text": "4 DAYS LEFT",
+   "color": "#7a9a12",
+   "dur": 0.5,
+   "x": 390,
+   "y": 236,
+   "size": 100,
+   "soft": true
+  },
+  {
+   "f": 531,
+   "text": "3 DAYS LEFT",
+   "color": "#d18b00",
+   "dur": 0.5,
+   "x": 390,
+   "y": 236,
+   "size": 100,
+   "soft": true
+  },
+  {
+   "f": 546,
+   "text": "2 DAYS LEFT",
+   "color": "#e2632a",
+   "dur": 0.5,
+   "x": 390,
+   "y": 236,
+   "size": 100,
+   "soft": true
+  },
+  {
+   "f": 561,
+   "text": "1 DAY LEFT",
+   "color": "#d6282f",
+   "dur": 0.5,
+   "x": 390,
+   "y": 236,
+   "size": 100,
+   "soft": true
+  },
+  {
+   "f": 644,
+   "text": "NAILED IT 🔨",
+   "color": "#1f9d55",
+   "dur": 0.95,
+   "x": 390,
+   "y": 236,
+   "size": 100
+  },
+  {
+   "f": 1017,
+   "text": "HOUSE FLIPPED ✅",
+   "color": "#1f9d55",
+   "dur": 1.7,
+   "x": 345,
+   "y": 250,
+   "size": 76
+  },
+  {
+   "f": 1106,
+   "text": "0 DAYS LEFT 😱",
+   "color": "#d6282f",
+   "dur": 1.5,
+   "x": 345,
+   "y": 232,
+   "size": 82
+  }
+ ],
+ "flashes": [],
+ "propKeys": [
+  {
+   "f": 190,
+   "id": "player",
+   "set": {
+    "smash": true
+   }
+  },
+  {
+   "f": 736,
+   "id": "player",
+   "set": {
+    "upside": false
+   }
+  },
+  {
+   "f": 935,
+   "id": "house",
+   "set": {
+    "flip": true
+   }
+  },
+  {
+   "f": 1009,
+   "id": "house",
+   "set": {
+    "lit": true
+   }
+  },
+  {
+   "f": 1067,
+   "id": "house",
+   "set": {
+    "door": false
+   }
+  }
+ ],
+ "shakes": [
+  {
+   "f": 198,
+   "dur": 0.4,
+   "amp": 26
+  },
+  {
+   "f": 433,
+   "dur": 0.75,
+   "amp": 12,
+   "flat": true
+  },
+  {
+   "f": 511,
+   "dur": 2.0,
+   "amp": 5,
+   "flat": true
+  },
+  {
+   "f": 935,
+   "dur": 2.0,
+   "amp": 6,
+   "flat": true
+  },
+  {
+   "f": 999,
+   "dur": 0.7,
+   "amp": 44
+  }
+ ],
+ "music": "music.wav",
+ "musicVolume": 0.1,
+ "vo": "vo.wav",
+ "optionA": "JUST BE HIMSELF 😬",
+ "optionB": "WEAR DEV'S SECRET EARPIECE 🎧",
+ "cta": "COMMENT WHAT MIKE SHOULD DO FOR PART 10"
+}

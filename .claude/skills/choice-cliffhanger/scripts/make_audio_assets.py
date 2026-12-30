@@ -217,6 +217,73 @@ def sfx(out, rng):
     for b in (3.5, 7, 7.5):
         put(anvil, b, 0.33)
     write(f"{out}/groove.wav", gr[: int(SR * bt * 8)] * env(int(SR * bt * 8), 0.002, 0.03))
+    # electric shock: a snap, then mains hum torn up by crackle
+    t = t_(0.95)
+    nz = noise(0.95)
+    stutter = np.repeat(rng.random(len(t) // 1100 + 1) > 0.3, 1100)[: len(t)]
+    spit = np.repeat(rng.random(len(t) // 260 + 1) > 0.52, 260)[: len(t)]
+    zp = (np.sign(np.sin(2 * np.pi * 58 * t)) + saw(np.full(len(t), 116.7))) * (0.3 + 0.7 * stutter) + (nz - lowpass(nz, 2400)) * spit * 1.5
+    zp[: int(SR * 0.03)] += noise(0.03) * 3
+    write(f"{out}/zap.wav", np.tanh(zp * 0.8) * env(len(t), 0.001, 0.12))
+    # wire cutters: click, clack
+    sn = np.zeros(int(SR * 0.22))
+    for at, fr, v in ((0, 2900, 0.7), (0.075, 2100, 1)):
+        d = t_(0.1)
+        n0 = noise(0.1)
+        s0 = int(SR * at)
+        sn[s0 : s0 + len(d)] += ((n0 - lowpass(n0, 1500)) * np.exp(-d * 190) * 1.6 + np.sin(2 * np.pi * fr * d) * np.exp(-d * 60)) * v
+    write(f"{out}/snip.wav", sn)
+    # building site, 4.5 beats at 108 BPM: hammer, handsaw, drill
+    bs = np.zeros(int(SR * bt * 4.5) + SR)
+
+    def site(sig, beat_, v):
+        s0 = int(SR * bt * beat_)
+        bs[s0 : s0 + len(sig)] += sig[: len(bs) - s0] * v
+
+    d = t_(0.14)
+    knock = (np.sin(2 * np.pi * np.cumsum(330 + 260 * np.exp(-d * 60)) / SR) + 0.5 * np.sin(2 * np.pi * 1240 * d) + lowpass(noise(0.14), 2600) * 1.4) * np.exp(-d * 38)
+    for k, b in enumerate((0, 0.5, 0.75, 1, 1.5, 2, 2.25, 2.5, 3, 3.5, 3.75, 4, 4.25)):
+        site(knock, b, 1.0 if k % 3 else 0.75)
+    for b in (0.25, 0.75, 2.75, 3.25):
+        d = t_(0.24)
+        n0 = noise(0.24)
+        site((lowpass(n0, 5200) - lowpass(n0, 1500)) * np.sin(np.pi * d / 0.24) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 75 * d))), b, 1.1)
+    d = t_(0.5)
+    site((saw(190 + 60 * d) * 0.5 + lowpass(noise(0.5), 3000) * 0.4) * env(len(d), 0.03, 0.06), 1.5, 0.45)
+    write(f"{out}/build.wav", bs[: int(SR * bt * 4.5)] * env(int(SR * bt * 4.5), 0.002, 0.05))
+    # "ba-da-ba-BING": an ad has interrupted your video
+    jg = np.zeros(int(SR * 1.0))
+    for k, m_ in enumerate((79, 76, 79, 84)):
+        d = t_(0.55)
+        fr = 440 * 2 ** ((m_ - 69) / 12)
+        s0 = int(SR * k * 0.1)
+        jg[s0 : s0 + len(d)] += (np.sin(2 * np.pi * fr * d) + 0.45 * np.sin(2 * np.pi * fr * 4 * d) * np.exp(-d * 24) + 0.25 * np.sin(2 * np.pi * fr * 2 * d)) * np.exp(-d * 9) * (1.25 if k == 3 else 0.9)
+    write(f"{out}/jingle.wav", jg)
+    # crickets: nobody is laughing
+    ck_ = np.zeros(int(SR * 1.5))
+    for at in (0, 0.44, 0.88):
+        for k in range(4):
+            d = t_(0.034)
+            s0 = int(SR * (at + k * 0.052))
+            ck_[s0 : s0 + len(d)] += (np.sin(2 * np.pi * 4350 * d) + 0.35 * np.sin(2 * np.pi * 4810 * d)) * np.sin(np.pi * d / 0.034) * (0.55 + 0.15 * k)
+    write(f"{out}/crickets.wav", ck_)
+    # everything indoors that wasn't nailed down: thumps, crockery, one last plate rolling
+    ct = np.zeros(int(SR * 1.7))
+    for i in range(15):
+        at = 0.02 + 0.95 * (i / 15) ** 0.9 + rng.uniform(0, 0.04)
+        d = t_(0.26)
+        s0 = int(SR * at)
+        if i % 3 == 2:
+            hit = sum(np.sin(2 * np.pi * rng.uniform(1900, 5200) * d) * np.exp(-d * 30) for _ in range(3)) * 0.4
+        else:
+            hit = (np.sin(2 * np.pi * rng.uniform(85, 210) * d) * 1.3 + lowpass(noise(0.26), 1400) * 1.6) * np.exp(-d * 24)
+        ct[s0 : s0 + len(d)] += hit[: len(ct) - s0] * rng.uniform(0.6, 1)
+    for k in range(9):
+        at = 1.05 + 0.4 * (1 - 0.72**k) * 1.05
+        d = t_(0.05)
+        s0 = int(SR * at)
+        ct[s0 : s0 + len(d)] += np.sin(2 * np.pi * 2480 * d) * np.exp(-d * 90) * (0.55 - k * 0.045)
+    write(f"{out}/clatter.wav", ct)
     # ship horn: two low reedy notes, slow attack, long tail
     t = t_(2.0)
     hn = sum(np.sin(2 * np.pi * fr * h * t + h) / h ** 0.8 for fr in (98.0, 98.7, 123.5) for h in range(1, 13))

@@ -1,10 +1,11 @@
 import React from 'react';
 import {OUTLINE} from '../rig/designs';
+import {FuseBox, Workshop, Yard} from './HouseSets';
 
 // All backgrounds are drawn in a 1080x1920 world. Floor/ground line is around y=1330,
 // characters stand with their feet around y=1700-1760.
-export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym' | 'garage' | 'burger' | 'harbor' | 'lot' | 'bay' | 'nightDrive';
-export type BackgroundVariant = 'normal' | 'trashed' | 'hiring' | 'delayed' | 'show' | 'crashed';
+export type BackgroundName = 'bedroom' | 'bathroom' | 'cafe' | 'street' | 'airport' | 'clinic' | 'gym' | 'garage' | 'burger' | 'harbor' | 'lot' | 'bay' | 'nightDrive' | 'yard' | 'workshop' | 'fusebox';
+export type BackgroundVariant = 'normal' | 'trashed' | 'hiring' | 'delayed' | 'show' | 'crashed' | 'landed' | 'timelapse' | 'evening' | 'zap' | 'burnt';
 
 const O = {stroke: OUTLINE, strokeWidth: 6, strokeLinejoin: 'round' as const};
 
@@ -668,7 +669,7 @@ const Harbor: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const Airport: React.FC<{t: number}> = ({t}) => (
+const Airport: React.FC<{t: number; landed?: boolean}> = ({t, landed}) => (
   <g>
     <rect width={1080} height={1920} fill="#dfe6ee" />
     <rect width={1080} height={1330} fill="#e9eef4" />
@@ -690,6 +691,17 @@ const Airport: React.FC<{t: number}> = ({t}) => (
         <rect x={640} y={970 + i * 56} width={250} height={36} rx={4} fill={i === 0 ? '#2fd27a' : '#2c3242'} opacity={i === 0 ? 0.9 : 1} />
       </g>
     ))}
+    {landed && (
+      <g fontFamily="Anton" letterSpacing={2}>
+        <text x={320} y={938} textAnchor="middle" fontSize={34} fill="#111">ARRIVALS</text>
+        {[['PARIS', 'LANDED'], ['ROME', 'ON TIME'], ['OSLO', 'LOST'], ['TOKYO', 'ON TIME']].map(([a, b], i) => (
+          <g key={a} fontSize={32}>
+            <text x={206} y={1000 + i * 56} fill={i ? '#c9d1e0' : '#ffffff'}>{a}</text>
+            <text x={765} y={1000 + i * 56} textAnchor="middle" fill={i ? '#c9d1e0' : '#0d2d1a'}>{b}</text>
+          </g>
+        ))}
+      </g>
+    )}
     <rect y={1330} width={1080} height={590} fill="#c7cfd8" />
     {Array.from({length: 6}).map((_, i) => (
       <rect key={i} x={0} y={1360 + i * 100} width={1080} height={6} fill="#b3bcc7" />
@@ -960,7 +972,10 @@ export const Background: React.FC<{name: BackgroundName; t: number; variant?: Ba
     {name === 'bathroom' && <Bathroom t={t} />}
     {name === 'cafe' && <Cafe t={t} />}
     {name === 'street' && <Street t={t} />}
-    {name === 'airport' && (variant === 'delayed' ? <AirportDelayed t={t} /> : <Airport t={t} />)}
+    {name === 'airport' && (variant === 'delayed' ? <AirportDelayed t={t} /> : <Airport t={t} landed={variant === 'landed'} />)}
+    {name === 'yard' && <Yard t={t} mode={variant === 'timelapse' || variant === 'evening' ? variant : 'day'} />}
+    {name === 'workshop' && <Workshop t={t} />}
+    {name === 'fusebox' && <FuseBox t={t} mode={variant === 'zap' || variant === 'burnt' ? variant : 'normal'} />}
   </g>
 );
 

@@ -103,7 +103,7 @@ const Wheel: React.FC<{x: number; r: number; kind: 'steel' | 'donut' | 'gold'; s
   </g>
 );
 
-const Rocket: React.FC<{y: number; burn: boolean; t: number; k: number}> = ({y, burn, t, k}) => (
+export const Rocket: React.FC<{y: number; burn: boolean; t: number; k: number}> = ({y, burn, t, k}) => (
   <g transform={`translate(-70 ${y})`}>
     {burn && (
       <g transform="translate(-172 0)">

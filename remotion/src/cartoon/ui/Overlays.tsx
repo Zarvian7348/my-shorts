@@ -170,7 +170,7 @@ const ChoiceCard: React.FC<{tag: string; text: string; color: string; top: numbe
 };
 
 /** Big rubber-stamp callout ("YOU PICKED A ✅", "BANNED 🚫") that slams in, holds, then fades. */
-export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number}[]; hideFrom: number}> = ({stamps, hideFrom}) => {
+export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string; dur?: number; x?: number; y?: number; size?: number; soft?: boolean}[]; hideFrom: number}> = ({stamps, hideFrom}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (frame >= hideFrom) return null;
@@ -197,7 +197,7 @@ export const Stamps: React.FC<{stamps: {f: number; text: string; color?: string;
                 borderRadius: 26 * k,
                 padding: `${6 * k}px ${40 * k}px 0`,
                 background: 'rgba(255,255,255,0.92)',
-                transform: `rotate(${i % 2 ? 6 : -7}deg) scale(${Math.max(0.88, 2.6 - 1.6 * s)})`,
+                transform: `rotate(${i % 2 ? 6 : -7}deg) scale(${st.soft ? 1.25 - 0.25 * s : Math.max(0.88, 2.6 - 1.6 * s)})`,
                 boxShadow: '0 12px 0 rgba(0,0,0,0.45)',
               }}
             >

@@ -1,6 +1,6 @@
 // Character designs: pure data, so a new character is a new entry here (or inline in episode.json).
 
-export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick' | 'fade';
+export type HairStyle = 'messy' | 'long' | 'bob' | 'short' | 'bun' | 'bald' | 'slick' | 'fade' | 'frizz'; // frizz: hair after an electric shock
 export type TopStyle = 'hoodie' | 'tee' | 'stripes' | 'blazer' | 'dress' | 'labcoat' | 'tank';
 export type BodyType = 'slim' | 'average' | 'chubby' | 'muscular';
 
@@ -53,6 +53,11 @@ export type CharacterDesign = {
     sunglasses?: boolean;
     soot?: boolean; // smudged after an explosion
     dizzy?: boolean; // stars circling the head
+    hardHat?: string; // builder's helmet colour
+    toolBelt?: boolean;
+    plaid?: string; // second colour of a checked shirt
+    smoke?: boolean; // smoke curling off the hair
+    xray?: boolean; // being electrocuted: flickers between the character and their skeleton
   };
 };
 
@@ -247,6 +252,36 @@ export const DESIGNS: Record<string, CharacterDesign> = {
     shoes: '#ffffff',
     extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a', soot: true, dizzy: true},
   },
+  // Part 9: rebuilding the house from a YouTube tutorial
+  mikeBuilder: {
+    id: 'mikeBuilder',
+    name: 'Mike',
+    body: 'muscular',
+    jaw: 'chiseled',
+    teeth: '#ffffff',
+    skin: '#f2c19d',
+    skinShade: '#d99c78',
+    eye: '#5b3b22',
+    hair: {style: 'fade', color: '#3a2a20', shade: '#241912'},
+    top: {style: 'tee', color: '#2a2d38', shade: '#1b1d26'},
+    bottom: {color: '#4a6a94', shade: '#3a5478'},
+    shoes: '#b9793c',
+    extras: {teethGlow: true, abs: true, chain: true, watch: '#e8c14a', hardHat: '#ffc21a', toolBelt: true},
+  },
+  // Handy Hank: the man in the tutorial. Makes everything look easy.
+  hank: {
+    id: 'hank',
+    name: 'Handy Hank',
+    body: 'average',
+    skin: '#f3bd98',
+    skinShade: '#d99a75',
+    eye: '#3f6b4a',
+    hair: {style: 'slick', color: '#cf6a2e', shade: '#9a4717'},
+    top: {style: 'tee', color: '#e2483d', shade: '#b8362d'},
+    bottom: {color: '#4a6a94', shade: '#3a5478'},
+    shoes: '#b9793c',
+    extras: {beard: '#cf6a2e', plaid: '#7d1f1a', toolBelt: true},
+  },
   // Barb: runs the burger place, has seen it all
   barb: {
     id: 'barb',
@@ -360,6 +395,15 @@ export const DESIGNS: Record<string, CharacterDesign> = {
 
 // On the job as a lighthouse: same clothes, but a grin throws a beam
 DESIGNS.mikeLight = {...DESIGNS.mikeBuffTee, id: 'mikeLight', extras: {...DESIGNS.mikeBuffTee.extras, teethBeam: true}};
+
+// Part 9: he cut the red wire
+DESIGNS.mikeZap = {...DESIGNS.mikeBuilder, id: 'mikeZap', extras: {...DESIGNS.mikeBuilder.extras, xray: true}};
+DESIGNS.mikeFried = {
+  ...DESIGNS.mikeBuilder,
+  id: 'mikeFried',
+  hair: {...DESIGNS.mikeBuilder.hair, style: 'frizz'},
+  extras: {...DESIGNS.mikeBuilder.extras, soot: true, smoke: true},
+};
 
 // headLift raises the head to show a neck (the other bodies sit their head right on the shoulders)
 export const BODY = {
